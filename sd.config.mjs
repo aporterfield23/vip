@@ -208,8 +208,21 @@ for (const [key, t] of light) {
   // "on-" colours (text on a fill) keep their value; the fill under them gets stronger instead.
   const onColor = /^on-/.test(parts[parts.length - 1]);
   const keep = onColor || isNeutral(parts);
-  const hcLight = keep ? valueOf(t) : highContrast(valueOf(t), lightSurfaces);
-  const hcDark = keep ? darkVal : highContrast(darkVal, darkSurfaces);
+  let hcLight = keep ? valueOf(t) : highContrast(valueOf(t), lightSurfaces);
+  let hcDark = keep ? darkVal : highContrast(darkVal, darkSurfaces);
+  // An "on-" colour must still reach 7:1 on its fill once the fill gets stronger. White on the
+  // lighter Dark + Increase Contrast green is only 2.05:1, so switch to the mode's background colour.
+  if (onColor) {
+    const fillKey = key.replace(/on-/, '');
+    const fill = (m, surfaces) => (m.get(fillKey) ? highContrast(valueOf(m.get(fillKey)), surfaces) : null);
+    const pick = (value, fillHc, bgKey, m) => {
+      if (!fillHc || contrast(value, fillHc) >= 7) return value;
+      const alt = valueOf(m.get(bgKey)) ?? '#000000';
+      return contrast(alt, fillHc) > contrast(value, fillHc) ? alt : value;
+    };
+    hcLight = pick(valueOf(t), fill(light, lightSurfaces), 'color.text-primary', light);
+    hcDark = pick(darkVal, fill(dark, darkSurfaces), 'color.background', dark);
+  }
   const colors = [
     { idiom: 'universal', color: comps(valueOf(t)) },
     { idiom: 'universal', appearances: [{ appearance: 'contrast', value: 'high' }], color: comps(hcLight) },

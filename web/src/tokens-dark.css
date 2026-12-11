@@ -154,6 +154,7 @@
 @media (prefers-contrast: more) {
   [data-mode="dark"] {
     --color-accent: #6EC6A0;
+    --color-on-accent: #11182c;
     --color-text-secondary: #C2C4C9;
     --color-destructive: #FEA2A6;
     --color-success: #7DCC8F;
@@ -165,6 +166,7 @@
 @media (prefers-color-scheme: dark) and (prefers-contrast: more) {
   :root:not([data-mode="light"]) {
     --color-accent: #6EC6A0;
+    --color-on-accent: #11182c;
     --color-text-secondary: #C2C4C9;
     --color-destructive: #FEA2A6;
     --color-success: #7DCC8F;

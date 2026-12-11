@@ -8,7 +8,7 @@ extension Color {
         static let accent = Color("Accent")
         /// Brand-owned. Light #006642, dark #80ccb1. Increase Contrast: #02482E / #80ccb1.
         static let accentStrong = Color("AccentStrong")
-        /// Brand-owned. Light #ffffff, dark #ffffff. Increase Contrast: #ffffff / #ffffff.
+        /// Brand-owned. Light #ffffff, dark #ffffff. Increase Contrast: #ffffff / #11182c.
         static let onAccent = Color("OnAccent")
         /// Brand-owned. Light #ffffff, dark #11182c. Increase Contrast: #ffffff / #11182c.
         static let background = Color("Background")

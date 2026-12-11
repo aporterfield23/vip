@@ -27,7 +27,7 @@
     "light": "#ffffff",
     "dark": "#ffffff",
     "highContrastLight": "#ffffff",
-    "highContrastDark": "#ffffff"
+    "highContrastDark": "#11182c"
   },
   {
     "token": "color.background",
