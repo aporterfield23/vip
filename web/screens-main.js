@@ -16,7 +16,7 @@ const seq = () => {
   return items.sort((x, y) => x.date.localeCompare(y.date) || x.t - y.t);
 };
 const asgEntry = (a) => `<button class="entry" data-act="openAsg" data-arg="${a.id}"><div class="top">${glyph(a.kind, true)}<div class="grow"><div class="t-head">${timeRange(a)}</div><div class="t-sub sec">${esc(a.type)}</div><div class="t-sub sec">${esc(a.org)} · ${esc(a.city.split(',')[0])}</div></div>${I.chev}</div>${chipsFor(a) ? `<div class="chips">${chipsFor(a)}</div>` : ''}</button>`;
-const offEntry = (o) => `<button class="entry" data-act="openOff" data-arg="${o.id}"><div class="top"><div><div class="t-head">Time Off</div><div class="t-sub sec">${esc(o.part)}</div></div>${I.chev}</div><div class="chips">${chip('Approved', 'green')}</div></button>`;
+const offEntry = (o) => `<button class="entry" data-act="openOff" data-arg="${o.id}"><div class="top"><div><div class="t-head">Time Off</div><div class="t-sub sec">${esc(o.part)}</div></div>${I.chev}</div><div class="chips">${chip('Approved', 'accent')}</div></button>`;
 
 SCREENS.schedule = () => {
   const past = S.asg.some((a) => a.date < TODAY && isEnded(a) && !complete(a));

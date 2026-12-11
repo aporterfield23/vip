@@ -34,7 +34,7 @@ const ICON_PDF = '<span style="border:1px solid var(--color-text-secondary);colo
 const docTile = '<span style="width:44px;height:44px;border-radius:22px;background:color-mix(in srgb,var(--color-text-primary) 8%,transparent);display:grid;place-items:center;flex:none">' + I.doc + '</span>';
 
 const chip = (label, kind = '') => `<span class="chip ${kind}"><i></i>${esc(label)}</span>`;
-const statusChip = (s) => chip(s, { Pending: 'orange', Approved: 'green', Paid: 'green', Denied: 'red', Cancelled: 'red', New: 'accent', Complete: 'green' }[s] || '');
+const statusChip = (s) => chip(s, { Pending: 'orange', Approved: 'accent', Paid: 'green', Denied: 'red', Cancelled: 'red', New: 'accent', Complete: 'green' }[s] || '');
 const btn = (label, o = {}) => `<button class="btn ${o.kind || 'primary'} ${o.small ? 'small' : ''}" ${o.act ? `data-act="${o.act}"` : ''} ${o.arg != null ? `data-arg="${esc(o.arg)}"` : ''} ${o.disabled ? 'disabled' : ''}>${o.icon ? `<i class="bi" aria-hidden="true">${I[o.icon]}</i>` : ''}${esc(label)}</button>`;
 const row = (o) => {
   const tag = o.act ? 'button' : 'div';
