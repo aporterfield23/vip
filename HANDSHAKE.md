@@ -1,4 +1,4 @@
-# Brand iOS App — Developer Handoff
+# Brand iOS App — Developer Handshake
 
 Approved version: not yet approved or tagged (add a Git tag, e.g. `design-v1.0`, when the design is signed off)
 Demo: https://vip-eta-six.vercel.app
