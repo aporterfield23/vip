@@ -62,3 +62,7 @@ SwiftUI notes for the Assignment Details screen and the nine design decisions, w
 
 ## Contact
 Alan Porterfield
+
+## Component specs
+
+See `web/component-specs.html` (https://vip-eta-six.vercel.app/component-specs.html): system components mapped to SwiftUI, full specs for the custom components, and shared patterns. Accessibility labels in it are proposed and untested until the iOS app is built.
