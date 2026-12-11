@@ -1,8 +1,8 @@
 # Brand iOS App — Developer Handoff
 
-Approved version: (tag, e.g. brand-v1.0)
-Demo: (Vercel production URL)
-Figma: (file link, page "Screens")
+Approved version: not yet approved or tagged (add a Git tag, e.g. `design-v1.0`, when the design is signed off)
+Demo: https://vip-eta-six.vercel.app
+Figma: https://www.figma.com/design/JwPYZIyCV0DVkTjrR6EuCs (page "Screens")
 
 ## Design tokens
 Generated from `tokens/tokens.json` by `npm install && npm run tokens` (Node 22+). Do not edit the generated files by hand.
