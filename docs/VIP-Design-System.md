@@ -6,7 +6,7 @@ Reference for designing the VIP photo app (Visual Image Photography, vipis.com) 
 
 | What | Where |
 |---|---|
-| Figma file (design source) | https://www.figma.com/design/UKJs1nj5C7wh3un3tjd4wm/vip-photo-app-iOS (built on the iOS 27 Builder kit) |
+| Figma file (design source) | https://www.figma.com/design/JwPYZIyCV0DVkTjrR6EuCs (built on the iOS 27 Builder kit) |
 | Code repo (token source of truth) | https://github.com/aporterfield23/vip (`tokens/tokens.json`) |
 | Live web demo | https://vip-eta-six.vercel.app |
 | Brand Token Spec (values + contrast checks) | https://claude.ai/artifact/WuPpMdpEbdxHoN3peaR9wB |
@@ -100,5 +100,5 @@ Standard screen margin: md (16). Nested corners: inner radius = outer radius min
 
 ## For a developer or a website
 
-- iOS: `ios/DesignSystem/*.swift` and `ios/Assets.xcassets` from the repo (AccentColor is the app tint). Encode Sans font files must be bundled. See `HANDOFF.md`.
+- iOS: `ios/DesignSystem/*.swift` and `ios/Assets.xcassets` from the repo (AccentColor is the app tint). Encode Sans font files must be bundled. See `HANDSHAKE.md`.
 - Web: `web/src/fonts.css`, `tokens.css`, `tokens-dark.css` (follows system dark mode) and `web/tailwind.preset.js`.

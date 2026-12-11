@@ -1,6 +1,6 @@
 # VIP Photographer App: SwiftUI implementation notes
 
-For the developer building the screens. Read `HANDOFF.md` first: it covers the tokens, fonts and asset catalog. This file covers how the design decisions map to SwiftUI, what to ignore, and what still needs checking.
+For the developer building the screens. Read `HANDSHAKE.md` first: it covers the tokens, fonts and asset catalog. This file covers how the design decisions map to SwiftUI, what to ignore, and what still needs checking.
 
 **Status: first version, written without Xcode.** Nothing here has been compiled or run on a device. The SwiftUI is a sketch of the approach, not tested code. The one thing that has been checked is colour contrast, which is calculated from the token values in `ios/DesignSystem/Colors.swift`.
 
@@ -102,4 +102,4 @@ Use `.buttonStyle(.bordered)` with `.tint(Color.Brand.accentStrong)` and do not 
 
 ## Where this file is linked from
 
-`HANDOFF.md` (Screens in scope), `README.md` (file table) and the Design Decisions page (a SwiftUI line on each change).
+`HANDSHAKE.md` (Screens in scope), `README.md` (file table) and the Design Decisions page (a SwiftUI line on each change).
