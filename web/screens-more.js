@@ -66,7 +66,7 @@ SCREENS.account = () => {
   <div class="sectionhead">App settings</div>${card(
     row({ title: 'Notifications', sub: nsub, trail: I.chev, act: 'toNotif' }),
     row({ title: 'Appearance', sub: S.appearance, trail: I.chev, act: 'toAppearance' }),
-    row({ title: 'Show assignment icons', sub: 'School and sports icons', trail: toggle(S.icons, 'toggleIcons') }))}
+    row({ title: 'Show assignment icons', sub: 'School and sports icons', trail: toggle(S.icons, 'toggleIcons', '', false, 'Show assignment icons') }))}
   <div style="height:16px"></div>${card(`<button class="row" data-act="signOut"><span class="ttl danger">Sign out</span></button>`)}</div>`;
 };
 SCREENS.appearance = () => `${toolbar({ back: true, title: 'Appearance' })}<div class="page" style="padding-top:12px">${card(...[['System default', 'Match your iPhone setting'], ['Light', 'Always use light'], ['Dark', 'Always use dark']].map(([t, s]) => row({ title: t, sub: s, trail: S.appearance === t ? I.check : '', act: 'appear', arg: t })))}<p class="note">The choice applies to the whole app right away.</p></div>`;
@@ -95,7 +95,7 @@ SCREENS.notif = () => {
   const types = [['assignments', 'New or changed assignments', 'Schedule changes and new assignments'], ['soon', 'Assignment starting soon', 'Before you need to travel'], ['photos', 'Photo upload reminders', 'After you log End Assignment'], ['approved', 'Timesheet approved', 'When time and mileage are approved'], ['timeoff', 'Time off decisions', 'Approved or denied requests']];
   return `${toolbar({ back: true, title: 'Notifications' })}<div class="page" style="padding-top:12px">
   ${n.denied ? `<div class="card" style="padding:16px;margin-bottom:16px"><div class="t-head">Notifications are off for VIP</div><p class="t-sub sec" style="margin:4px 0 12px">You won’t get schedule changes or reminders. Turn notifications on in iPhone Settings.</p><button class="btn bordered small" data-act="openSettings">Open Settings</button></div>` : ''}
-  ${card(row({ title: 'Allow notifications', trail: toggle(n.on && !n.denied, 'notifMaster', '', n.denied) }))}
-  <div class="sectionhead">What to notify me about</div><div class="${dis ? 'dim' : ''}">${card(...types.map(([k, t, s]) => row({ title: t, sub: s, trail: toggle(n.types[k], 'notifType', k, dis) })))}</div>
+  ${card(row({ title: 'Allow notifications', trail: toggle(n.on && !n.denied, 'notifMaster', '', n.denied, 'Allow notifications') }))}
+  <div class="sectionhead">What to notify me about</div><div class="${dis ? 'dim' : ''}">${card(...types.map(([k, t, s]) => row({ title: t, sub: s, trail: toggle(n.types[k], 'notifType', k, dis, t) })))}</div>
   <p class="note">${n.denied ? 'Turn notifications on in iPhone Settings to choose what you’re notified about.' : 'Notifications are sent only for your own assignments and requests. You can change this any time.'}</p></div>`;
 };

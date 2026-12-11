@@ -41,7 +41,7 @@ const row = (o) => {
   return `<${tag} class="row" ${o.act ? `data-act="${o.act}" data-arg="${esc(o.arg ?? '')}"` : ''}><div class="grow"><div class="ttl ${o.cls || ''}">${o.title}</div>${o.sub != null ? `<div class="sub">${o.sub}</div>` : ''}</div>${o.trail != null ? `<div class="trail">${o.trail}</div>` : ''}</${tag}>`;
 };
 const card = (...rows) => `<div class="card">${rows.join('')}</div>`;
-const toggle = (on, act, arg, disabled) => `<button class="toggle" role="switch" aria-checked="${!!on}" data-act="${act}" data-arg="${esc(arg ?? '')}" ${disabled ? 'disabled' : ''}></button>`;
+const toggle = (on, act, arg, disabled, label) => `<button class="toggle" role="switch" aria-checked="${!!on}" ${label ? `aria-label="${esc(label)}"` : ''} data-act="${act}" data-arg="${esc(arg ?? '')}" ${disabled ? 'disabled' : ''}></button>`;
 const seg = (act, opts, sel, cls = '', dot) => `<div class="seg ${cls}" role="tablist">${opts.map((o) => `<button role="tab" aria-selected="${o === sel}" data-act="${act}" data-arg="${esc(o)}">${esc(o)}${dot === o ? '<span class="dotbadge"></span>' : ''}</button>`).join('')}</div>`;
 // Phone entry: (312) 555-0123 as you type. Up to 15 digits are kept so "too many" can be reported on save.
 const phoneDigits = (v) => { let d = String(v || '').replace(/\D/g, ''); if (d.length === 11 && d[0] === '1') d = d.slice(1); return d.slice(0, 15); };
