@@ -85,7 +85,7 @@ Check long Encode Sans titles at the largest accessibility text sizes (Typograph
 | Radius | none 0 | xs 5 | s 8 | m 12 | l 16 | bubble 18 | xl 20 | xxl 26 | sheet 38 | full |
 |---|---|---|---|---|---|---|---|---|---|---|
 
-One scale, three places: Figma `Layout` collection (source), Figma `Brand` `space/*` and `radius/*` (aliases to Layout), and code (`--space-l`, `Spacing.l`, `Radius.sheet`). Names changed in Dec 2026: the old `md` (16) is now `l`, `lg` (24) is `xl`, `xl` (32) is `xxl`; radius `lg` (20) is `xl`. Do not reuse the old names.---|
+One scale, three places: Figma `Layout` collection (source), Figma `Brand` `space/*` and `radius/*` (aliases to Layout), and code (`--space-l`, `Spacing.l`, `Radius.sheet`). Names changed in Dec 2026: the old `md` (16) is now `l`, `lg` (24) is `xl`, `xl` (32) is `xxl`; radius `lg` (20) is `xl`. Do not reuse the old names.
 
 Standard screen margin: l (16). Nested corners: inner radius = outer radius minus padding.
 
