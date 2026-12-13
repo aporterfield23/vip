@@ -54,9 +54,9 @@ The kit's own background, label and separator variables (Backgrounds/*, Labels/P
 
 ### Increase Contrast
 
-Every brand color has a stronger variant (at least 7:1) that iOS and browsers switch to automatically; colours already at 7:1 keep their value. Do not design separate high-contrast screens. Example: accent becomes #045D3C (Light) / #6EC6A0 (Dark).
+Every brand color has a stronger variant (at least 7:1) that iOS and browsers switch to automatically; colours already at 7:1 keep their value. Do not design separate high-contrast screens. Example: accent becomes #015D42 (Light) / #6EC6A0 (Dark).
 
-Text on a green fill follows the fill. In Light, on-accent stays white (7.97:1 on #045D3C). In Dark the stronger fill is lighter, so on-accent switches to #11182C (8.61:1); white there would be 2.05:1. The token build (`sd.config.mjs`) does this automatically for any `on-` token.
+Text on a green fill follows the fill. In Light, on-accent stays white (7.97:1 on #015D42). In Dark the stronger fill is lighter, so on-accent switches to #11182C (8.61:1); white there would be 2.05:1. The token build (`sd.config.mjs`) does this automatically for any `on-` token.
 
 ## Typography
 

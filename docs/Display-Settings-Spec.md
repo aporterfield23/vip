@@ -19,10 +19,10 @@ VIP builds on iOS 27 system components (toolbars, tab bars, sheets, alerts, menu
 
 | Token | Light | Light, Increase Contrast | Dark | Dark, Increase Contrast |
 |---|---|---|---|---|
-| accent (fills, tint) | #278462 | #045D3C | #278462 | #6EC6A0 |
+| accent (fills, tint) | #278462 | #015D42 | #278462 | #6EC6A0 |
 | accent-strong (green text, glyphs) | #006642 | #02482E | #80CCB1 | #80CCB1 (already above 7:1) |
 | on-accent (label on green) | #FFFFFF | #FFFFFF | #FFFFFF | #11182C |
-| destructive | #C4121F | #A70118 | #EB737D | #FEA2A6 |
+| destructive | #C4121F | #950312 | #EB737D | #FEA2A6 |
 | text-secondary | #4A4E57 | unchanged | #9EA0A4 | #C2C4C9 |
 | success / warning / secondary / brand-navy | see tokens | stronger variants in `tokens.css` and `tokens-dark.css` | | |
 
