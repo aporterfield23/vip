@@ -77,9 +77,9 @@
 
 @media (prefers-contrast: more) {
   :root, [data-mode="light"] {
-    --color-accent: #045D3C;
+    --color-accent: #015D42;
     --color-accent-strong: #02482E;
-    --color-destructive: #A70118;
+    --color-destructive: #950312;
     --color-success: #245C34;
     --color-warning: #873B02;
     --color-secondary: #175A57;

@@ -4,7 +4,7 @@ import UIKit
 
 extension Color {
     enum Brand {
-        /// Brand-owned. Light #278462, dark #278462. Increase Contrast: #045D3C / #6EC6A0.
+        /// Brand-owned. Light #278462, dark #278462. Increase Contrast: #015D42 / #6EC6A0.
         static let accent = Color("Accent")
         /// Brand-owned. Light #006642, dark #80ccb1. Increase Contrast: #02482E / #80ccb1.
         static let accentStrong = Color("AccentStrong")
@@ -22,7 +22,7 @@ extension Color {
         static let textSecondary = Color("TextSecondary")
         /// Brand-owned. Light #e2e2e2, dark #2e3b60. Increase Contrast: #e2e2e2 / #2e3b60.
         static let separator = Color("Separator")
-        /// Brand-owned. Light #c4121f, dark #eb737d. Increase Contrast: #A70118 / #FEA2A6.
+        /// Brand-owned. Light #c4121f, dark #eb737d. Increase Contrast: #950312 / #FEA2A6.
         static let destructive = Color("Destructive")
         /// Brand-owned. Light #41794f, dark #5aa86e. Increase Contrast: #245C34 / #7DCC8F.
         static let success = Color("Success")

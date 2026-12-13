@@ -6,7 +6,7 @@
     "colorset": "Assets.xcassets/Accent.colorset",
     "light": "#278462",
     "dark": "#278462",
-    "highContrastLight": "#045D3C",
+    "highContrastLight": "#015D42",
     "highContrastDark": "#6EC6A0"
   },
   {
@@ -96,7 +96,7 @@
     "colorset": "Assets.xcassets/Destructive.colorset",
     "light": "#c4121f",
     "dark": "#eb737d",
-    "highContrastLight": "#A70118",
+    "highContrastLight": "#950312",
     "highContrastDark": "#FEA2A6"
   },
   {
