@@ -198,9 +198,8 @@ body.full .cta { top: max(10px, env(safe-area-inset-top)); bottom: auto; left: a
 @media (max-width: 440px) { .cta { display: none; } }
 @media (max-height: 940px) { body { padding-top: 12px; padding-bottom: 64px; } }
 
-/* Green used as text on the page background: the darker brand green fails AA on dark surfaces, so dark mode uses accent-strong. */
-.phone { --accent-text: var(--color-accent); }
-.phone[data-mode="dark"] { --accent-text: var(--color-accent-strong); }
+/* Green used as text or glyphs on the page: accent-strong in both modes (the fill green is 4.6:1 on white and fails on tinted buttons and dark surfaces). */
+.phone { --accent-text: var(--color-accent-strong); }
 
 /* Large title collapses into the navigation bar on scroll (set by navTitle in ui.js). */
 .toolbar { --nav-k: 0; transition: box-shadow .15s; }

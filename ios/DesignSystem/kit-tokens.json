@@ -4,7 +4,7 @@
     "class": "own",
     "swift": "Color(\"Accent\")",
     "colorset": "Assets.xcassets/Accent.colorset",
-    "light": "#007e52",
+    "light": "#278462",
     "dark": "#278462",
     "highContrastLight": "#045D3C",
     "highContrastDark": "#6EC6A0"

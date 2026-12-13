@@ -27,9 +27,9 @@ Figma variable names are in the Colors collection under `Brand/`. Swift: `Color.
 
 | Token | Swift | Light | Dark | Use |
 |---|---|---|---|---|
-| accent | `accent` | #007E52 | #278462 | VIP Green. App tint: fills (buttons, toggles, selection) and icons. Not for text in Dark (see rule 4) |
+| accent | `accent` | #278462 | #278462 | VIP Green. App tint: fills (buttons, toggles, selection) and icons. Not for text in Dark (see rule 4) |
 | accent-strong | `accentStrong` | #006642 | #80CCB1 | Green text and glyphs on the page, links, pressed states (at least 6.3:1 in Light, 7.8:1 in Dark) |
-| on-accent | `onAccent` | #FFFFFF | #FFFFFF | Text and icons on green fills (5.11:1 Light, 4.60:1 Dark). Increase Contrast, Dark only: #11182C |
+| on-accent | `onAccent` | #FFFFFF | #FFFFFF | Text and icons on green fills (4.60:1 in both modes, a narrow pass). Increase Contrast, Dark only: #11182C |
 | brand-navy | `brandNavy` | #202944 | #8993AE | Headers, brand accents |
 | secondary | `secondary` | #397874 | #62A39E | VIP Teal: secondary actions, tags |
 | success | `success` | #41794F | #5AA86E | Confirmations |

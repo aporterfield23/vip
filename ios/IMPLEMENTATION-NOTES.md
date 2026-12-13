@@ -14,15 +14,15 @@ Where the decisions come from: [design-decisions.html](../web/design-decisions.h
 
 ## Accent colour: which token
 
-`Color.Brand.accent` is the fill colour (Light #007e52, Dark #278462). `Color.Brand.accentStrong` is the text and glyph colour (Light #006642, Dark #80ccb1).
+`Color.Brand.accent` is the fill colour (#278462 in Light and Dark). `Color.Brand.accentStrong` is the text and glyph colour (Light #006642, Dark #80ccb1).
 
 | Use | Token | Contrast |
 |---|---|---|
-| Fill of the primary button (white label) | `accent` | Light 5.11:1, Dark 4.60:1 |
+| Fill of the primary button (white label) | `accent` | 4.60:1 in both modes |
 | Glyphs and text in the accent colour on a page (map icon, back, previous, next, plain rows) | `accentStrong` | Light 7.05:1, Dark 9.4:1 |
 | Same glyphs using `accent` in Dark | not recommended | 3.83:1, fails AA for text and icons that carry meaning |
 
-The demo uses #007e52 for glyphs in Light, which is `accent`. Using `accentStrong` in both modes is darker in Light and matches in Dark. That is a small deviation from the demo; confirm with Alan.
+Glyphs and text in the accent colour use `accentStrong` in both modes (Figma screens updated Dec 13, 2026), which is darker in Light than `accent` (#006642 vs #278462).
 
 ## Per decision
 
