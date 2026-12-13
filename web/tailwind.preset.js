@@ -27,19 +27,27 @@ export default {
         "surface-tertiary": "var(--color-surface-tertiary)"
       },
       "spacing": {
+        "none": "var(--space-none)",
         "xxs": "var(--space-xxs)",
         "xs": "var(--space-xs)",
-        "sm": "var(--space-sm)",
-        "md": "var(--space-md)",
-        "lg": "var(--space-lg)",
+        "s": "var(--space-s)",
+        "m": "var(--space-m)",
+        "l": "var(--space-l)",
         "xl": "var(--space-xl)",
-        "xxl": "var(--space-xxl)"
+        "xxl": "var(--space-xxl)",
+        "xxxl": "var(--space-xxxl)"
       },
       "borderRadius": {
-        "sm": "var(--radius-sm)",
-        "md": "var(--radius-md)",
-        "lg": "var(--radius-lg)",
-        "xl": "var(--radius-xl)"
+        "none": "var(--radius-none)",
+        "xs": "var(--radius-xs)",
+        "s": "var(--radius-s)",
+        "m": "var(--radius-m)",
+        "l": "var(--radius-l)",
+        "bubble": "var(--radius-bubble)",
+        "xl": "var(--radius-xl)",
+        "xxl": "var(--radius-xxl)",
+        "sheet": "var(--radius-sheet)",
+        "full": "var(--radius-full)"
       },
       "fontFamily": {
         "display": [

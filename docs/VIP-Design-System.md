@@ -79,19 +79,21 @@ Check long Encode Sans titles at the largest accessibility text sizes (Typograph
 
 ## Spacing and radius (points)
 
-| Spacing | xxs 2 | xs 4 | sm 8 | md 16 | lg 24 | xl 32 | xxl 48 |
-|---|---|---|---|---|---|---|---|
+| Spacing | none 0 | xxs 2 | xs 4 | s 8 | m 12 | l 16 | xl 24 | xxl 32 | xxxl 48 |
+|---|---|---|---|---|---|---|---|---|---|
 
-| Radius | sm 8 | md 12 | lg 20 | xl 28 |
-|---|---|---|---|---|
+| Radius | none 0 | xs 5 | s 8 | m 12 | l 16 | bubble 18 | xl 20 | xxl 26 | sheet 38 | full |
+|---|---|---|---|---|---|---|---|---|---|---|
 
-Standard screen margin: md (16). Nested corners: inner radius = outer radius minus padding.
+One scale, three places: Figma `Layout` collection (source), Figma `Brand` `space/*` and `radius/*` (aliases to Layout), and code (`--space-l`, `Spacing.l`, `Radius.sheet`). Names changed in Dec 2026: the old `md` (16) is now `l`, `lg` (24) is `xl`, `xl` (32) is `xxl`; radius `lg` (20) is `xl`. Do not reuse the old names.---|
+
+Standard screen margin: l (16). Nested corners: inner radius = outer radius minus padding.
 
 ## Rules that keep designs accurate and accessible
 
 1. **Use components, not drawings.** Build screens from iOS 27 Builder components (toolbars, tab bars, lists, sheets, buttons). Don't detach them; their descriptions name the SwiftUI API the developer will use.
 2. **Buttons on green:** labels use on-accent, which is white in Light and in Dark (4.60:1 on the Dark green is a narrow pass). Both Bordered Prominent and Glass Prominent buttons are VIP Green. Do not hand-colour labels black in Dark.
-3. **Leave iOS's own accents alone:** link blue and system red/green/orange stay Apple's. Destructive system actions (Delete in alerts, swipe actions) use iOS red.
+3. **System accents map to brand:** in the library, `Accents/Red`, `Green` and `Orange` now alias Brand Destructive, Success and Warning, so Builder components that use them stay on brand. `Labels/Link` and `Sidebar Text - Selected` alias Accent Strong. Because link text is now green, links must also carry a non-colour cue (underline or an icon). Yellow, Pink, Purple and Indigo remain only for Builder chart and row-tile components; do not use them on VIP screens.
 4. **Contrast targets (WCAG AA):** 4.5:1 for text, 3:1 for icons and large text. Every token meets its target for its role on every VIP background and surface in both modes, with one limit: **Dark accent (#278462) is a fill and icon colour only**. On Dark surfaces it measures 3.18 to 3.83:1, which passes for icons and graphics but not for text. Green text and glyphs that carry meaning on the page use accent-strong in Dark (and in Light, where accent is 4.61 to 5.11:1 and also passes). If a new color is needed, add it as a token and check it against every background and surface value in both modes.
 5. **Appearance is a variable mode.** Set Light or Dark on the frame; never duplicate screens with recolored layers.
 6. **Photos first.** Prefer full-bleed imagery, neutral surfaces around it, and green reserved for the primary action on a screen.

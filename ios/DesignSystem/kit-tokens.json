@@ -220,6 +220,12 @@
     "swift": "Font.caption.weight(.regular)"
   },
   {
+    "token": "space.none",
+    "class": "own",
+    "swift": "Spacing.none",
+    "value": 0
+  },
+  {
     "token": "space.xxs",
     "class": "own",
     "swift": "Spacing.xxs",
@@ -232,57 +238,99 @@
     "value": 4
   },
   {
-    "token": "space.sm",
+    "token": "space.s",
     "class": "own",
-    "swift": "Spacing.sm",
+    "swift": "Spacing.s",
     "value": 8
   },
   {
-    "token": "space.md",
+    "token": "space.m",
     "class": "own",
-    "swift": "Spacing.md",
-    "value": 16
+    "swift": "Spacing.m",
+    "value": 12
   },
   {
-    "token": "space.lg",
+    "token": "space.l",
     "class": "own",
-    "swift": "Spacing.lg",
-    "value": 24
+    "swift": "Spacing.l",
+    "value": 16
   },
   {
     "token": "space.xl",
     "class": "own",
     "swift": "Spacing.xl",
-    "value": 32
+    "value": 24
   },
   {
     "token": "space.xxl",
     "class": "own",
     "swift": "Spacing.xxl",
+    "value": 32
+  },
+  {
+    "token": "space.xxxl",
+    "class": "own",
+    "swift": "Spacing.xxxl",
     "value": 48
   },
   {
-    "token": "radius.sm",
+    "token": "radius.none",
     "class": "own",
-    "swift": "Radius.sm",
+    "swift": "Radius.none",
+    "value": 0
+  },
+  {
+    "token": "radius.xs",
+    "class": "own",
+    "swift": "Radius.xs",
+    "value": 5
+  },
+  {
+    "token": "radius.s",
+    "class": "own",
+    "swift": "Radius.s",
     "value": 8
   },
   {
-    "token": "radius.md",
+    "token": "radius.m",
     "class": "own",
-    "swift": "Radius.md",
+    "swift": "Radius.m",
     "value": 12
   },
   {
-    "token": "radius.lg",
+    "token": "radius.l",
     "class": "own",
-    "swift": "Radius.lg",
-    "value": 20
+    "swift": "Radius.l",
+    "value": 16
+  },
+  {
+    "token": "radius.bubble",
+    "class": "own",
+    "swift": "Radius.bubble",
+    "value": 18
   },
   {
     "token": "radius.xl",
     "class": "own",
     "swift": "Radius.xl",
-    "value": 28
+    "value": 20
+  },
+  {
+    "token": "radius.xxl",
+    "class": "own",
+    "swift": "Radius.xxl",
+    "value": 26
+  },
+  {
+    "token": "radius.sheet",
+    "class": "own",
+    "swift": "Radius.sheet",
+    "value": 38
+  },
+  {
+    "token": "radius.full",
+    "class": "own",
+    "swift": "Radius.full",
+    "value": 1000
   }
 ]

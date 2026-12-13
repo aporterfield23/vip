@@ -2,18 +2,26 @@
 import CoreGraphics
 
 enum Spacing {
+    static let none: CGFloat = 0
     static let xxs: CGFloat = 2
     static let xs: CGFloat = 4
-    static let sm: CGFloat = 8
-    static let md: CGFloat = 16
-    static let lg: CGFloat = 24
-    static let xl: CGFloat = 32
-    static let xxl: CGFloat = 48
+    static let s: CGFloat = 8
+    static let m: CGFloat = 12
+    static let l: CGFloat = 16
+    static let xl: CGFloat = 24
+    static let xxl: CGFloat = 32
+    static let xxxl: CGFloat = 48
 }
 
 enum Radius {
-    static let sm: CGFloat = 8
-    static let md: CGFloat = 12
-    static let lg: CGFloat = 20
-    static let xl: CGFloat = 28
+    static let none: CGFloat = 0
+    static let xs: CGFloat = 5
+    static let s: CGFloat = 8
+    static let m: CGFloat = 12
+    static let l: CGFloat = 16
+    static let bubble: CGFloat = 18
+    static let xl: CGFloat = 20
+    static let xxl: CGFloat = 26
+    static let sheet: CGFloat = 38
+    static let full: CGFloat = 1000
 }

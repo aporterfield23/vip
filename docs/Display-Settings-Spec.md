@@ -90,3 +90,19 @@ Caveat: glass is translucent, so real contrast depends on what scrolls behind it
 2. Run with Reduce Transparency on. No blur or see-through surface remains on any VIP screen.
 3. Run with Differentiate Without Color on. Every state in section 3 is still distinguishable in greyscale.
 4. Run with Bold Text on and the largest Dynamic Type sizes. Nothing clips.
+
+## Increase Contrast: low-contrast text roles (added Dec 2026)
+
+The Figma `Colors` collection now lifts the alpha and vibrant label tokens in the HC modes (they were identical to standard before):
+
+| Token | Light HC | Dark HC | Contrast |
+|---|---|---|---|
+| Labels/Tertiary and Placeholder Text | #5D616A | #A3A7B0 | 5.6 to 6.2:1 (Light), 6.1 to 7.3:1 (Dark) |
+| Labels/Quaternary (disabled, decorative) | #7F848F | #6B7080 | about 3.4:1 (Light), 3.6:1 (Dark) |
+| Labels - Vibrant Secondary / Controls Secondary | #595959 | #B0B0B0 | text-grade |
+| Labels - Vibrant Tertiary / Controls Tertiary | #707070 | #A0A0A0 | at least 4.5:1 on opaque fallback |
+| Labels - Vibrant Quaternary | #8C8C8C | #707070 | 3:1 (decorative) |
+
+Toggles in HC: knob gets a 1 pt Labels/Primary ring, the OFF track uses Labels/Secondary, and in Dark HC the knob is dark (Backgrounds/Primary) so it separates from the mint ON track. These are library variables (`Miscellaneous/Toggle Knob`, `Toggle Knob Ring`, `Toggle Off Track`).
+
+In code, map the same roles to the Increase Contrast variants of the colour assets; the opaque vibrant values apply when Reduce Transparency is on.
