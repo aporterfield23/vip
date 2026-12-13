@@ -67,7 +67,7 @@ button { font: inherit; color: inherit; }
 /* controls */
 .seg { display: flex; background: color-mix(in srgb, var(--color-text-primary) 10%, transparent); border-radius: 10px; padding: 2px; margin: 8px 16px; }
 .seg button { flex: 1; border: 0; background: none; border-radius: 8px; padding: 6px 4px; font-size: 14px; font-weight: 500; cursor: pointer; color: var(--color-text-primary); }
-.seg button[aria-selected="true"] { background: var(--color-surface-raised); font-weight: 600; box-shadow: inset 0 0 0 2px var(--color-text-primary); }
+.seg button[aria-selected="true"] { background: var(--color-surface-raised); font-weight: 600; box-shadow: inset 0 0 0 1.5px var(--color-text-secondary); }
 .seg.pinned { position: sticky; top: 54px; z-index: 3; margin: 0; padding: 4px 18px 6px; border-radius: 0; background: var(--color-background-secondary); }
 
 .btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 50px; border: 0; border-radius: 26px; font-size: 17px; font-weight: 600; cursor: pointer; padding: 0 20px; }
@@ -216,8 +216,8 @@ body.full .cta { top: max(10px, env(safe-area-inset-top)); bottom: auto; left: a
 .seg.pinned { padding: 6px 18px 8px; }
 .seg.pinned::before { content: ""; position: absolute; z-index: -1; inset: 4px 16px 6px; border-radius: 10px; background: color-mix(in srgb, var(--color-text-primary) 10%, transparent); }
 .seg.pinned button { position: relative; margin: 2px; }
-/* Selected segment: 2px text-primary outline (3:1+ against the track) plus semibold label; Dark also keeps a lighter fill. */
-.phone[data-mode="dark"] .seg button[aria-selected="true"] { background: color-mix(in srgb, var(--color-text-primary) 26%, var(--color-background-secondary)); box-shadow: inset 0 0 0 2px var(--color-text-primary); }
+/* Selected segment: 1.5px text-secondary outline (3:1+ against the track) plus semibold label; Dark also keeps a lighter fill. */
+.phone[data-mode="dark"] .seg button[aria-selected="true"] { background: color-mix(in srgb, var(--color-text-primary) 26%, var(--color-background-secondary)); box-shadow: inset 0 0 0 1.5px var(--color-text-secondary); }
 
 /* Form fields: resting border >= 3:1 against the field and the page (WCAG 1.4.11); focus border >= 3:1 too. */
 .phone { --field-fill: var(--color-surface-raised); --field-border: color-mix(in srgb, var(--color-text-primary) 55%, var(--color-surface-raised)); --focus-line: var(--color-accent); }
