@@ -22,7 +22,7 @@ extension Color {
         static let textSecondary = Color("TextSecondary")
         /// Brand-owned. Light #e2e2e2, dark #2e3b60. Increase Contrast: #e2e2e2 / #2e3b60.
         static let separator = Color("Separator")
-        /// Brand-owned. Light #da1528, dark #eb737d. Increase Contrast: #A70118 / #FEA2A6.
+        /// Brand-owned. Light #c4121f, dark #eb737d. Increase Contrast: #A70118 / #FEA2A6.
         static let destructive = Color("Destructive")
         /// Brand-owned. Light #41794f, dark #5aa86e. Increase Contrast: #245C34 / #7DCC8F.
         static let success = Color("Success")

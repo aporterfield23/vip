@@ -94,7 +94,7 @@
     "class": "own",
     "swift": "Color(\"Destructive\")",
     "colorset": "Assets.xcassets/Destructive.colorset",
-    "light": "#da1528",
+    "light": "#c4121f",
     "dark": "#eb737d",
     "highContrastLight": "#A70118",
     "highContrastDark": "#FEA2A6"
