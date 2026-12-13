@@ -34,7 +34,7 @@ Figma variable names are in the Colors collection under `Brand/`. Swift: `Color.
 | secondary | `secondary` | #397874 | #62A39E | VIP Teal: secondary actions, tags |
 | success | `success` | #41794F | #5AA86E | Confirmations |
 | warning | `warning` | #B25000 | #FFB340 | Warnings |
-| destructive | `destructive` | #C4121F | #EB737D | Errors in custom UI (system delete buttons stay iOS red) |
+| destructive | `destructive` | #C4121F | #EB737D | Errors in custom UI (system delete buttons stay iOS red). Light darkened from #DA1528 on Dec 13, 2026 so red text on tinted buttons reaches 4.5:1 |
 
 ### Neutrals (VIP's own, from vipis.com)
 
