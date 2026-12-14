@@ -37,6 +37,8 @@ button { font: inherit; color: inherit; }
 .t-cap { font-size: 12px; line-height: 16px; }
 .sec { color: var(--color-text-secondary); }
 .link { color: var(--accent-text); }
+/* Links are green text with no container, so they also carry a non-colour cue: underline. Toolbar and sheet-bar actions (Cancel, Done) are system convention and stay plain. */
+.link, .btn.plain:not(.sh-bar *):not(.toolbar *) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .danger { color: var(--color-destructive); }
 .center { text-align: center; }
 .nl { white-space: pre-line; }
