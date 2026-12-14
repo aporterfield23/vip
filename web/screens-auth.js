@@ -8,8 +8,8 @@ const pwChecks = (v = '') => [[v.length >= 12, 'At least 12 characters'], [/\d/.
 const pwList = (v) => `<div class="req" aria-live="polite">${pwChecks(v).map(([m, l]) => `<div class="${m ? 'met' : 'unmet'}">${m ? I.ok : I.no}<span>${l}</span></div>`).join('')}</div>`;
 
 SCREENS.welcome = () => `<div class="col"><div style="flex:1;padding:0 16px"><div class="logo" role="img" aria-label="VIP logo placeholder">VIP</div>
-  <h1 class="t-title1 center">VIP Photographer</h1><p class="t-body sec center" style="margin:8px 0 0">Your schedule, time tracking and photo upload in one place. This app is by invitation only.</p></div>
-  <div class="footer"><div class="stack">${btn('Enter invite code', { act: 'toInvite' })}${btn('I already have an account', { kind: 'plain', act: 'toSignin' })}</div></div></div>`;
+  <h1 class="t-title1 center">Welcome to VIP</h1><p class="t-body sec center" style="margin:8px 0 0">VIP is invite only. Use the invite from your scheduler to set up your account.</p></div>
+  <div class="footer"><div class="stack">${btn('Enter invite code', { act: 'toInvite' })}${btn('I already have an account', { kind: 'plain', act: 'toSignin' })}<p class="note center" style="margin:0">Need an invite? Contact your scheduler.</p></div></div></div>`;
 
 SCREENS.invite = () => {
   const bad = F.inviteErr; const v = (F.invite || '').trim();
@@ -27,7 +27,7 @@ SCREENS.code = () => { const d = (F.code || '').padEnd(6, ' ').split(''); return
   <div class="codeboxes">${d.map((c, i) => `<input data-bind="c${i}" inputmode="numeric" maxlength="1" value="${c.trim()}" aria-label="Digit ${i + 1}">`).join('')}</div>
   <button class="btn plain small" data-act="resend" style="padding:0">Resend code</button><p class="note">Demo: any 6 digits work.</p>`, btn(S.signingIn ? 'Sign in' : 'Verify', { act: 'verify', disabled: (F.code || '').length < 6 })); };
 SCREENS.notifprime = () => authPage(`<div class="iconTile">${I.bell.replace('<svg', '<svg')}</div><h1 class="t-title1">Stay up to date</h1><p class="t-body sec" style="margin:8px 0 20px">Turn on notifications so you don’t miss changes to your schedule.</p>
-  ${card(row({ title: 'New or changed assignments' }), row({ title: 'Assignment starting soon' }), row({ title: 'Photo upload reminders' }), row({ title: 'Timesheet approved' }))}`,
+  ${card(row({ title: 'New or changed assignments', sub: 'Know right away when your schedule changes' }), row({ title: 'Assignment starting soon', sub: 'A reminder before you need to travel' }), row({ title: 'Photo upload reminders', sub: 'After you log End Assignment' }), row({ title: 'Timesheet approved', sub: 'When your time and mileage are approved' }))}`,
   btn('Turn on notifications', { act: 'askNotif' }) + btn('Not now', { kind: 'plain', act: 'skipNotif' }));
 SCREENS.allset = () => `<div class="col"><div style="flex:1" class="hero"><div class="iconTile">${I.tick}</div><h1 class="t-title1">You’re all set</h1><p class="t-body sec" style="margin:8px 0 0">Your schedule shows your upcoming assignments as soon as your scheduler publishes them. ${S.notif.on ? 'We’ll notify you about changes.' : 'You can turn notifications on any time in Account.'}</p></div><div class="footer">${btn('Go to Schedule', { act: 'enter' })}</div></div>`;
 SCREENS.signin = () => authPage(`<h1 class="t-title1">Sign in</h1><p class="t-body sec" style="margin:8px 0 20px">Use the email and password for your VIP account.</p>${field('siEmail', 'Email', { type: 'email' })}${field('siPw', 'Password', { type: 'password' })}<p class="note">Demo: any email and password.</p>`, btn('Continue', { act: 'signinNext', disabled: !(F.siEmail && F.siPw) }));
