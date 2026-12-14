@@ -329,7 +329,10 @@ body.full .jumpwrap { top: 48px; left: max(24px, calc(50% - 215px - 336px)); }
   .tabbar, .menu, .alert { border: 1px solid var(--color-text-secondary); }
   .circle-btn:not(.toolbar *) { box-shadow: inset 0 0 0 1px var(--color-text-secondary); }
   .toggle:not([aria-checked="true"]) { background: var(--color-text-secondary); }
-  .toggle[aria-checked="true"]::after { box-shadow: 0 0 0 1px var(--color-text-primary); }
+  .toggle::after, .toggle[aria-checked="true"]::after { box-shadow: 0 0 0 1px var(--color-text-primary); }
+  .phone[data-mode="dark"] .toggle::after { background: var(--color-background); }
+  .phone input::placeholder, .phone textarea::placeholder { color: #5d616a; opacity: 1; }
+  .phone[data-mode="dark"] input::placeholder, .phone[data-mode="dark"] textarea::placeholder { color: #a3a7b0; }
   .seg:not(.pinned), .seg.pinned::before { box-shadow: inset 0 0 0 1px var(--color-text-secondary); }
   .seg button[aria-selected="true"] { box-shadow: inset 0 0 0 2px var(--color-text-primary); }
 }
