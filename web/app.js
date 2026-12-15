@@ -55,8 +55,10 @@ const ACT = {
   startNow: () => { const a = asgOf(curAsgId()); clearTimeout(S.remindT); S.overlay = null; a.log.startAsg = a.start + 2; a.step = 'active'; render(); },
   endAsg: () => { const a = asgOf(curAsgId()); a.log.endAsg = a.end + 4; a.step = 'ended'; if (S.notif.on && S.notif.types.photos) setTimeout(() => { if (asgOf(a.id).photos === 'none') flash('Upload your photos', 'Photos from ' + a.org + ' are ready to upload.', 'none'); }, 12000); render(); },
   upload: () => { const a = asgOf(curAsgId()); a.photos = 'uploading'; a.upFailed = false; S.upload = { id: a.id, pct: 0 }; render(); clearInterval(S.upT); S.upT = setInterval(() => { if (!S.upload) return clearInterval(S.upT); S.upload.pct = Math.min(100, S.upload.pct + 9); if (S.upload.pct >= 100) { clearInterval(S.upT); finishUpload(a); } else render(); }, 260); },
-  tsSheet: (id) => { F.toll = ''; const la = asgOf(id || curAsgId()).log; F.tsAfter = la && la.afterHrs != null ? String(la.afterHrs) : ''; F.tsAfterTried = false; open('tsSheet', { id: id || curAsgId() }); },
-  addToll: () => { const a = asgOf(S.overlay.id); a.log = a.log || {}; (a.log.tolls = a.log.tolls || []).push(parseFloat(F.toll)); F.toll = ''; render(); },
+  tsSheet: (id) => { F.toll = ''; F.receipt = false; const la = asgOf(id || curAsgId()).log; F.tsAfter = la && la.afterHrs != null ? String(la.afterHrs) : ''; F.tsAfterTried = false; open('tsSheet', { id: id || curAsgId() }); },
+  attachReceipt: () => { F.receipt = true; render(); },
+  removeReceipt: () => { F.receipt = false; render(); },
+  addToll: () => { const a = asgOf(S.overlay.id); a.log = a.log || {}; (a.log.tolls = a.log.tolls || []).push(parseFloat(F.toll)); if (F.receipt) a.log.receipts = (a.log.receipts || 0) + 1; F.receipt = false; F.toll = ''; render(); },
   submitTs: (id) => { const a = asgOf(id); if (!(parseFloat(F.tsAfter) >= 0)) { F.tsAfterTried = true; S.focusNext = 'tsAfter'; render(); return; } a.log = a.log || {}; a.log.afterHrs = parseFloat(F.tsAfter); const d = tsData(a); a.ts = true; if (a.photos === 'done') a.step = 'done';
     S.ts.push({ id: 'n' + a.id, org: a.org, sub: `${a.type} · ${fmtShortDate(a)}`, place: a.city, date: a.date, photo: d.assign, miles: d.miles, drive: Math.round((d.trav + d.after) * 100) / 100, driveTo: d.trav, driveAfter: d.after, tolls: d.tolls.reduce((t, x) => t + x, 0), reason: d.reason, status: 'Pending' }); closeOverlay(); },
   qrSheet: () => open('qr', { id: curAsgId() }), noteSheet: () => { F.noteText = ''; open('note', { id: curAsgId() }); },
