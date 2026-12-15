@@ -45,7 +45,7 @@ function actionsFor(a) {
   const cant = { label: 'Can’t attend', act: 'cantAttend', icon: 'calMinus' }, rep = { label: 'Report issue', act: 'report', icon: 'stopBang' }, tsb = { label: 'Timesheet', act: 'tsSheet', arg: a.id, icon: 'clock' };
   const note = null; // Add note now lives at the top of the Notes tab (lead only)
   if (a.step === 'scheduled') { if (todayDay) primary = { label: 'Start Travel', act: 'startTravel' }; sec.push(cant, rep, note); }
-  else if (a.step === 'traveling') { primary = { label: 'Arrived', act: 'arrived' }; sec.push(cant, rep, tsb, note); }
+  else if (a.step === 'traveling') { primary = { label: 'Confirm Arrival', act: 'arrived' }; sec.push(cant, rep, tsb, note); }
   else if (a.step === 'arrived') { primary = { label: 'Start Assignment', act: 'startAsg' }; sec.push(cant, rep, tsb, note); }
   else if (a.step === 'active') { primary = { label: 'End Assignment', act: 'endAsg' }; sec.push(rep, tsb, note); }
   else if (isEnded(a)) {
