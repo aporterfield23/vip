@@ -20,18 +20,18 @@ SCREENS.timesheets = () => {
   <div class="page" style="padding-top:8px">${extra}${es.length ? groupByDate(es) : '<div class="empty">No timesheets here yet</div>'}</div>`;
 };
 // Open timesheet entry: read-only values, one Edit button, one form (see decision 102).
-const TS_FIELDS = [['tsMiles', 'Driving miles', 'miles'], ['tsDrive', 'Driving time (hours)', 'drive'], ['tsTolls', 'Tolls ($)', 'tolls']];
+const TS_FIELDS = [['tsDriveTo', 'Travel to assignment (hours)', (e) => travelSplit(e)[0]], ['tsDriveAfter', 'Travel after assignment (hours)', (e) => travelSplit(e)[1]], ['tsMiles', 'Travel distance (miles)', (e) => e.miles], ['tsTolls', 'Tolls ($)', (e) => e.tolls]];
 const tsErrors = (e) => { const er = {}; for (const [k] of TS_FIELDS) if (!(parseFloat(F[k]) >= 0)) er[k] = 'Enter a number, 0 or more.';
   if (!(F.tsReason || '').trim()) er.tsReason = 'Enter a reason for the change.';
-  if (!Object.keys(er).length && TS_FIELDS.every(([k, , f]) => parseFloat(F[k]) === +e[f])) er.none = 'Change at least one value to save.'; return er; };
+  if (!Object.keys(er).length && TS_FIELDS.every(([k, , f]) => parseFloat(F[k]) === +f(e))) er.none = 'Change at least one value to save.'; return er; };
 SCREENS.tsEdit = (c) => { const e = tsOf(c.id); const er = F.tsTried ? tsErrors(e) : {};
-  return `${toolbar({ back: true, title: 'Edit entry', sub: esc(e.org) })}<div class="page" style="padding-top:12px">
+  return `${toolbar({ back: true, title: 'Edit timesheet', sub: esc(e.org) })}<div class="page" style="padding-top:12px">
   <p class="t-body sec" style="margin:0 0 ${er.none ? 8 : 18}px">Correct any value that’s wrong. Photography time can’t be changed after you submit. Payroll sees the original values, your changes and the reason.</p>${er.none ? `<p class="err" style="color:var(--color-destructive);font-size:13px;margin:0 0 14px" role="alert">${er.none}</p>` : ''}
   ${TS_FIELDS.map(([k, l]) => field(k, l, { type: 'number', err: er[k] || '' })).join('')}${field('tsReason', 'Reason for the change (required)', { area: true, ph: 'For example: the drive took longer because of a detour', err: er.tsReason || '' })}</div>
-  <div class="footer" style="padding-bottom:120px">${btn('Save changes', { act: 'tsSave' })}</div>`; };
+  <div class="footer" style="position:sticky;bottom:0;background:var(--color-background-secondary)">${btn('Save changes', { act: 'tsSave' })}</div>`; };
 SCREENS.tsEntry = (c) => {
   const e = tsOf(c.id); const edit = e.status === 'Pending';
-  const rows = [['Photography time', hrs(e.photo)], ['Driving miles', e.miles + ' mi'], ['Driving time', hrs(e.drive)], ['Tolls', money(+e.tolls)]];
+  const [toH, afterH] = travelSplit(e); const rows = [['Photography time', hrs(e.photo)], ['Travel to assignment', hrs(toH)], ['Travel after assignment', hrs(afterH)], ['Travel distance', e.miles + ' mi'], ['Tolls', money(+e.tolls)]];
   const titles = { Pending: 'Open entry', Approved: 'Approved entry', Paid: 'Paid entry' };
   const sub = { Pending: 'Pending approval', Approved: 'Approved ' + (e.approved || ''), Paid: 'Paid ' + fmtShort(e.paid || TODAY) }[e.status];
   const stmt = e.status === 'Paid' ? (() => { const p = PERIODS.find((p) => p.paid === e.paid && e.date >= p.from && e.date <= p.to); return p ? '<div style="height:12px"></div>' + card(`<button class="row" data-act="openStatement" data-arg="${p.id}">${docTile}<span class="grow"><span class="ttl" style="display:block">In payment statement · ${fmtShort(p.paid)}</span><span class="sub" style="display:block">${p.label} · PDF</span></span>${ICON_PDF}</button>`) : ''; })() : '';

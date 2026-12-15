@@ -98,7 +98,7 @@ function render() {
   const prevScroll = p.querySelector('.screen') ? p.querySelector('.screen').scrollTop : 0; const prevKey = p.dataset.screenKey;
   let body = '', tabs = false, key;
   if (!S.authed) { const n = S.auth[S.auth.length - 1]; key = 'auth-' + n; body = SCREENS[n](); }
-  else { const c = cur(); key = S.tab + '-' + c.n + '-' + (c.id || ''); body = SCREENS[c.n](c); tabs = true; }
+  else { const c = cur(); key = S.tab + '-' + c.n + '-' + (c.id || ''); body = SCREENS[c.n](c); tabs = c.n !== 'tsEdit'; } // the Edit timesheet form hides the tab bar so Save stays reachable (decision 114)
   p.dataset.screenKey = key;
   p.innerHTML = statusbar() + `<div class="screen ${tabs ? 'pad-tab' : ''}" id="screen">${body}</div>` + (tabs ? tabbar() + uploadBar() : '') + overlayHtml() + toastHtml() + '<div class="home-indicator"></div>';
   const sc = p.querySelector('.screen'); if (prevKey === key) sc.scrollTop = prevScroll;

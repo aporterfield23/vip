@@ -68,6 +68,8 @@ const TS = [
   { id: 's12', org: 'Rich Township High School', sub: _sub('School Pictures', addDays(PREV_MONTH_START, -10)), place: 'Olympia Fields, IL', date: addDays(PREV_MONTH_START, -10), photo: 6.0, miles: 31, drive: 1.0, tolls: 2.4, status: 'Paid', paid: addDays(PREV_MONTH_START, -5) },
   ...[['s13', 'Elk Grove High School', 'School Pictures', 'Elk Grove Village, IL', '-03-14', 6.5, 40, 1.25, 4.8], ['s14', 'Maple Elementary', 'School Pictures', 'Skokie, IL', '-06-09', 6.0, 22, 0.5, 0], ['s15', 'Townhall Elementary', 'School Pictures', 'Oak Park, IL', '-11-04', 5.5, 16, 0.5, 0]].map(([id, org, type, place, md, photo, miles, drive, tolls]) => { const date = LAST_YEAR + md; return { id, org, sub: _sub(type, date), place, date, photo, miles, drive, tolls, status: 'Paid', paid: addDays(date, 7) }; }),
 ];
+// Travel is paid as one total (drive); the entry screens show it split into to and after the assignment.
+const travelSplit = (e) => { if (e.driveTo != null) return [e.driveTo, e.driveAfter]; const to = Math.ceil(e.drive / 2 * 4) / 4; return [to, Math.round((e.drive - to) * 100) / 100]; };
 const earn = (e) => ({ photo: e.photo * RATES.photo, drive: e.drive * RATES.drive, miles: e.miles * RATES.mile, tolls: e.tolls });
 const total = (e) => { const x = earn(e); return x.photo + x.drive + x.miles + x.tolls; };
 const INVITE = 'VIP-4829-KQ';
