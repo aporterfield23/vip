@@ -55,10 +55,12 @@ const ACT = {
   startNow: () => { const a = asgOf(curAsgId()); clearTimeout(S.remindT); S.overlay = null; a.log.startAsg = a.start + 2; a.step = 'active'; render(); },
   endAsg: () => { const a = asgOf(curAsgId()); a.log.endAsg = a.end + 4; a.step = 'ended'; if (S.notif.on && S.notif.types.photos) setTimeout(() => { if (asgOf(a.id).photos === 'none') flash('Upload your photos', 'Photos from ' + a.org + ' are ready to upload.', 'none'); }, 12000); render(); },
   upload: () => { const a = asgOf(curAsgId()); a.photos = 'uploading'; a.upFailed = false; S.upload = { id: a.id, pct: 0 }; render(); clearInterval(S.upT); S.upT = setInterval(() => { if (!S.upload) return clearInterval(S.upT); S.upload.pct = Math.min(100, S.upload.pct + 9); if (S.upload.pct >= 100) { clearInterval(S.upT); finishUpload(a); } else render(); }, 260); },
-  tsSheet: (id) => { F.toll = ''; F.receipt = false; const la = asgOf(id || curAsgId()).log; F.tsAfter = la && la.afterHrs != null ? String(la.afterHrs) : ''; F.tsAfterTried = false; open('tsSheet', { id: id || curAsgId() }); },
+  tsSheet: (id) => { F.toll = ''; F.rcAmt = ''; F.rcType = 'Parking'; F.receipt = false; const la = asgOf(id || curAsgId()).log; F.tsAfter = la && la.afterHrs != null ? String(la.afterHrs) : ''; F.tsAfterTried = false; open('tsSheet', { id: id || curAsgId() }); },
   attachReceipt: () => { F.receipt = true; render(); },
   removeReceipt: () => { F.receipt = false; render(); },
-  addToll: () => { const a = asgOf(S.overlay.id); a.log = a.log || {}; (a.log.tolls = a.log.tolls || []).push(parseFloat(F.toll)); if (F.receipt) a.log.receipts = (a.log.receipts || 0) + 1; F.receipt = false; F.toll = ''; render(); },
+  rcType: (t) => { F.rcType = t; render(); },
+  addReceipt: () => { const a = asgOf(S.overlay.id); a.log = a.log || {}; (a.log.receipts = a.log.receipts || []).push({ type: F.rcType || 'Parking', amt: parseFloat(F.rcAmt) }); F.rcAmt = ''; F.receipt = false; render(); },
+  addToll: () => { const a = asgOf(S.overlay.id); a.log = a.log || {}; (a.log.tolls = a.log.tolls || []).push(parseFloat(F.toll)); F.toll = ''; render(); },
   submitTs: (id) => { const a = asgOf(id); if (!(parseFloat(F.tsAfter) >= 0)) { F.tsAfterTried = true; S.focusNext = 'tsAfter'; render(); return; } a.log = a.log || {}; a.log.afterHrs = parseFloat(F.tsAfter); const d = tsData(a); a.ts = true; if (a.photos === 'done') a.step = 'done';
     S.ts.push({ id: 'n' + a.id, org: a.org, sub: `${a.type} · ${fmtShortDate(a)}`, place: a.city, date: a.date, photo: d.assign, miles: d.miles, drive: Math.round((d.trav + d.after) * 100) / 100, driveTo: d.trav, driveAfter: d.after, tolls: d.tolls.reduce((t, x) => t + x, 0), reason: d.reason, status: 'Pending' }); closeOverlay(); },
   qrSheet: () => open('qr', { id: curAsgId() }), noteSheet: () => { F.noteText = ''; open('note', { id: curAsgId() }); },
@@ -124,7 +126,7 @@ document.addEventListener('click', (e) => {
   if (!t || t.disabled) return; const act = t.dataset.act; if (!act) return;
   if (!t.closest('#phone') && !t.closest('.controls')) return; const fn = ACT[act]; if (fn) { e.preventDefault(); fn(t.dataset.arg); }
 });
-const NUMERIC_BINDS = ['tsxAssign', 'tlHrs', 'tlMiles', 'toll', 'tsxTrav', 'tsxAfter', 'tsAfter', 'tsxMiles', 'tsxTolls', 'tsDriveTo', 'tsDriveAfter', 'tsMiles', 'tsTolls']; // amounts: digits and one decimal point only
+const NUMERIC_BINDS = ['rcAmt', 'tsxAssign', 'tlHrs', 'tlMiles', 'toll', 'tsxTrav', 'tsxAfter', 'tsAfter', 'tsxMiles', 'tsxTolls', 'tsDriveTo', 'tsDriveAfter', 'tsMiles', 'tsTolls']; // amounts: digits and one decimal point only
 document.addEventListener('input', (e) => {
   const t = e.target; if (t.id === 'eqFile') return; const b = t.dataset && t.dataset.bind; if (!b) return;
   if (/^c\d$/.test(b)) { const i = +b[1]; const d = t.value.replace(/\D/g, '').slice(-1); const cur = (F.code || '').padEnd(6, ' ').split(''); cur[i] = d || ' '; F.code = cur.join('').replace(/ +$/, ''); S.focusNext = d && i < 5 ? 'c' + (i + 1) : b; render(); return; }
