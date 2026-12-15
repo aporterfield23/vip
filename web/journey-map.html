@@ -112,7 +112,7 @@ ol.take li{margin-bottom:8px}
 .titlerow{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .pdfbtn{flex:none;display:inline-flex;align-items:center;gap:6px;font:600 13px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--accent);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer}
 .pdfbtn:hover{border-color:var(--accent)}.pdfbtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-@media print{@page{size:landscape;margin:12mm}.pdfbtn{display:none}.scroll,.chart{overflow:visible}table.j{min-width:0;font-size:10.5px}.lane{min-width:0}.chart svg{min-width:0}.card,.low{break-inside:avoid}h2{break-after:avoid}body{background:#fff}}
+@media print{@page{size:landscape;margin:12mm}.pdfbtn{display:none}.scroll,.chart{overflow:visible}table.j{min-width:0;font-size:10.5px}.lane{min-width:0}.chart svg{min-width:0}.card,.low,table.j tr{break-inside:avoid}h2{break-after:avoid}body{background:#fff}}
 .ref{color:var(--muted);font-size:.78rem}
 .changes{margin-top:48px}
 .changes ul{margin:8px 0 0 18px;padding:0;color:var(--muted);font-size:.92rem}
@@ -288,7 +288,7 @@ footer{margin-top:24px;color:var(--muted);font-size:.85rem}
   <h2 id="s2b">Around the journey: getting started and looking after your account</h2>
   <p class="sec-note">Two things happen outside the assignment day. Neither is a stage of it, but the app has to cover both. <span class="ref">PRD 8.1, 8.11, 8.15</span></p>
   <div class="intersect">
-    <div class="card"><h3>Getting started (once)</h3><p>An invited photographer enters the invite code, checks the details the scheduler pre-filled, creates a password, confirms with a text-message code and chooses whether to allow notifications. The app opens on the Schedule. There is no public sign-up and no authenticator app. Signing back in after signing out uses the password and a text-message code. <span class="ref">PRD 8.1</span></p></div>
+    <div class="card"><h3>Getting started (once)</h3><p>An invited photographer enters the invite code, checks the details the scheduler pre-filled, creates a password, confirms with a text-message code and chooses whether to allow notifications. The app opens on the Schedule. There is no public sign-up and no authenticator app. Signing back in after signing out asks for the email, the password and a text-message code. How often the code is asked for is still open: the sign-out alert says every sign-in, while the Verify it’s you screen says on a new device. <span class="ref">PRD 8.1</span></p></div>
     <div class="card"><h3>Looking after your account (any time)</h3><p>Update the photo, name, job title, address, phone number or email (a new phone number or email takes effect only after it is confirmed), change the password (other devices are signed out), choose which notifications to receive, and pick System default, Light or Dark. Allowing notifications matters most before the first assignment day, because upload reminders and schedule changes arrive that way. <span class="ref">PRD 8.11, 8.15</span></p></div>
   </div>
 </section>
