@@ -126,7 +126,7 @@ footer{margin-top:24px;color:var(--muted);font-size:.85rem}
 
 <header>
   <div class="titlerow"><div>
-  <span class="ver">Version 2</span>
+  <span class="ver">Version 2.1</span>
   <h1>The Photographer's Day: Journey and Empathy Map</h1>
   <p class="byline">VIP Photographer App · work in progress · Alan Porterfield</p>
   </div>
@@ -171,8 +171,8 @@ footer{margin-top:24px;color:var(--muted);font-size:.85rem}
         <td>Starts the assignment, shows the QR code (Sports), photographs on site, reports problems.</td>
         <td>Records completion and begins the photo-upload process.</td>
         <td class="par">Connects the memory card adapter, watches progress, handles failures or skips for now.</td>
-        <td class="par">Travels on to the next assignment or home. Reviews time, miles, tolls and parking receipts, then submits.</td>
-        <td>Checks approved timesheets, the earnings breakdown and payment status.</td></tr>
+        <td class="par">Travels on to the next assignment or home, logging that trip with Start Travel and Confirm Arrival. Reviews time, miles, tolls and parking receipts, enters travel after the assignment, corrects anything that is wrong (with a note), then submits.</td>
+        <td>Checks approved and paid timesheets, the earnings breakdown, payment statements and year totals. Can still correct an entry until it is paid.</td></tr>
       <tr><th scope="row">Needs to know</th>
         <td>Where do I need to be, and when?</td>
         <td>Am I on time? Will my drive time and costs be counted?</td>
@@ -194,12 +194,12 @@ footer{margin-top:24px;color:var(--muted);font-size:.85rem}
         <td class="pain">Separate pay rates make totals hard to check.</td></tr>
       <tr><th scope="row">How the app responds</th>
         <td>Weekly schedule with time off.<br><span class="ref">PRD 8.2, 8.11, 8.13</span></td>
-        <td>Start Travel and Arrived, each a two-step confirmation.<br><span class="ref">PRD 8.4</span></td>
+        <td>Start Travel and Confirm Arrival, each a two-step confirmation.<br><span class="ref">PRD 8.4</span></td>
         <td>Assignment details, one-tap calling, equipment reports, lead notes.<br><span class="ref">PRD 8.3, 8.7, 8.9, 8.10</span></td>
         <td>End Assignment, with Upload Photos as the primary action and Skip upload for now.<br><span class="ref">PRD 8.3, 8.4</span></td>
-        <td class="par">Upload reminder, progress bar on every tab, recent-uploads list.<br><span class="ref">PRD 8.8, 8.14</span></td>
-        <td class="par">Pre-filled timesheet, submitted before, during or after upload.<br><span class="ref">PRD 8.5</span></td>
-        <td>Earnings by category; timesheet status.<br><span class="ref">PRD 8.6</span></td></tr>
+        <td class="par">Upload reminder, progress bar on every tab, Past 5 days list.<br><span class="ref">PRD 8.8, 8.14</span></td>
+        <td class="par">Pre-filled timesheet with travel after the assignment entered before submitting; any correction needs a note and is flagged for payroll; submitted before, during or after upload.<br><span class="ref">PRD 8.5</span></td>
+        <td>Earnings by category; timesheet status; pay periods, payment statement PDF, year to date and last year totals; edit until paid.<br><span class="ref">PRD 8.6</span></td></tr>
       <tr><th scope="row">Who else is involved <span class="chip rec">Reconstructed</span></th>
         <td>Scheduler</td><td>Scheduler (if running late)</td><td>Lead photographer, client, account coordinator, equipment coordinator; Check-in person and school helper on some jobs (see work streams)</td><td>Lead photographer</td>
         <td class="par">App support, if an upload fails</td><td class="par">Payroll</td><td>Payroll</td></tr>
@@ -283,6 +283,16 @@ footer{margin-top:24px;color:var(--muted);font-size:.85rem}
   </div>
 </section>
 
+<!-- 2b. GETTING STARTED AND ACCOUNT -->
+<section aria-labelledby="s2b">
+  <h2 id="s2b">Around the journey: getting started and looking after your account</h2>
+  <p class="sec-note">Two things happen outside the assignment day. Neither is a stage of it, but the app has to cover both. <span class="ref">PRD 8.1, 8.11, 8.15</span></p>
+  <div class="intersect">
+    <div class="card"><h3>Getting started (once)</h3><p>An invited photographer enters the invite code, checks the details the scheduler pre-filled, creates a password, confirms with a text-message code and chooses whether to allow notifications. The app opens on the Schedule. There is no public sign-up and no authenticator app. Signing back in after signing out uses the password and a text-message code. <span class="ref">PRD 8.1</span></p></div>
+    <div class="card"><h3>Looking after your account (any time)</h3><p>Update the photo, name, job title, address, phone number or email (a new phone number or email takes effect only after it is confirmed), change the password (other devices are signed out), choose which notifications to receive, and pick System default, Light or Dark. Allowing notifications matters most before the first assignment day, because upload reminders and schedule changes arrive that way. <span class="ref">PRD 8.11, 8.15</span></p></div>
+  </div>
+</section>
+
 <!-- 3. EMOTION CURVE -->
 <section aria-labelledby="s3">
   <h2 id="s3">Emotion curve</h2>
@@ -299,7 +309,7 @@ footer{margin-top:24px;color:var(--muted);font-size:.85rem}
     <div class="card low"><h3><span>Low · Stage 6</span> Complete timesheet</h3>
       <p style="margin:0"><span class="chip hyp">Hypothesis: annoyed, worried about disputes</span></p>
       <dl><dt>Why it may happen</dt><dd>Travel time, miles and tolls must be tracked separately and are usually recalled at the end of the day.</dd>
-      <dt>Design response</dt><dd>Time and distance captured as they happen and pre-filled; tolls and receipts added in one sheet; submit without waiting for upload.</dd></dl></div>
+      <dt>Design response</dt><dd>Time and distance captured as they happen and pre-filled; travel after the assignment entered before submitting; any correction explained in a note; tolls and receipts added in one sheet; submit without waiting for upload.</dd></dl></div>
     <div class="card low high"><h3><span>High · Stage 3</span> Prepare and shoot</h3>
       <p style="margin:0"><span class="chip hyp">Hypothesis: focused and confident</span></p>
       <dl><dt>Why it may happen</dt><dd>It is the work photographers came to do.</dd>
@@ -342,6 +352,14 @@ footer{margin-top:24px;color:var(--muted);font-size:.85rem}
 </section>
 
 <section class="changes card" aria-labelledby="s6">
+  <h3 id="s6b">What changed in version 2.1 (December 15, 2026)</h3>
+  <ul>
+    <li>Arrival is now confirmed with a Confirm Arrival button (it was Arrived).</li>
+    <li>Timesheet stage: travel after the assignment is entered before submitting; photography time and other values can be corrected before submitting with a note; edits are flagged for payroll.</li>
+    <li>Getting paid stage: pay periods, the payment statement PDF, year to date and last year totals, and editing an entry until it is paid.</li>
+    <li>New section on getting started and looking after your account (sign-in, profile, password, notifications, appearance).</li>
+    <li>The recent-uploads list is called Past 5 days, as in the PRD.</li>
+  </ul>
   <h3 id="s6">What changed from version 1</h3>
   <ul>
     <li>Six stages became seven; "Deliver photos" is now "Upload photos", and upload and timesheet run in parallel after a new End Assignment stage.</li>
@@ -364,7 +382,7 @@ footer{margin-top:24px;color:var(--muted);font-size:.85rem}
   </ul>
 </section>
 <p class="ref" style="margin-top:24px">Sources: PRD sections 2, 3, 5, 7, 8 and 10; the PRD addendum on photo data capture (8.16); the case study's process notes. Feelings and the emotion curve are hypotheses.</p>
-<footer>Version 2, November 17, 2026. <a href="archive/journey-map-v1.html">Previous version (v1, archived)</a>.</footer>
+<footer>Version 2.1, December 15, 2026 (version 2: November 17, 2026). <a href="archive/journey-map-v1.html">Previous version (v1, archived)</a>.</footer>
 </div>
 
 <script>
