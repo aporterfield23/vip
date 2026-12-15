@@ -43,10 +43,10 @@ const ACT = {
     const st = S.stacks[S.tab]; if (st.length > 1) st.pop(); render(); flash('Changes saved', 'Sent for approval again.', 'none'); },
   tlEdit: () => { const a = asgOf(curAsgId()); F.tlHrs = String(roundUp15(a.log.tmp.mins) / 60); F.tlMiles = String(a.log.tmp.miles); F.tlReason = ''; S.overlay.edit = true; render(); },
   tlEditCancel: () => { S.overlay.edit = false; render(); },
-  tsxOpen: () => { const a = asgOf(S.overlay.id); const d = tsData(a); F.tsxAssign = String(d.assign); F.tsxTrav = String(d.trav); F.tsxMiles = String(d.miles); F.tsxTolls = String(d.tolls.reduce((x, y) => x + y, 0)); F.tsxReason = ''; F.tsxTried = false; S.overlay.edit = true; render(); },
+  tsxOpen: () => { const a = asgOf(S.overlay.id); const d = tsData(a); F.tsxAssign = String(d.assign); F.tsxTrav = String(d.trav); F.tsxAfter = F.tsAfter || ''; F.tsxMiles = String(d.miles); F.tsxTolls = String(d.tolls.reduce((x, y) => x + y, 0)); F.tsxReason = ''; F.tsxTried = false; S.overlay.edit = true; render(); },
   tsxCancel: () => { S.overlay.edit = false; render(); },
-  tsxSave: () => { const er = tsSheetErrors(); F.tsxTried = true; const first = ['tsxAssign','tsxTrav','tsxMiles','tsxTolls','tsxReason'].find((k) => er[k]); if (first) { S.focusNext = first; render(); return; } if (er.none) { render(); return; }
-    const a = asgOf(S.overlay.id); a.log = a.log || {}; a.log.assignHrs = parseFloat(F.tsxAssign); a.log.travelHrs = parseFloat(F.tsxTrav); a.log.miles = parseFloat(F.tsxMiles); const t = parseFloat(F.tsxTolls); a.log.tolls = t > 0 ? [t] : []; a.log.tsReason = F.tsxReason.trim(); a.log.flag = true; S.overlay.edit = false; render(); },
+  tsxSave: () => { const er = tsSheetErrors(); F.tsxTried = true; const first = ['tsxAssign','tsxTrav','tsxAfter','tsxMiles','tsxTolls','tsxReason'].find((k) => er[k]); if (first) { S.focusNext = first; render(); return; } if (er.none) { render(); return; }
+    const a = asgOf(S.overlay.id); a.log = a.log || {}; a.log.assignHrs = parseFloat(F.tsxAssign); a.log.travelHrs = parseFloat(F.tsxTrav); a.log.afterHrs = parseFloat(F.tsxAfter); F.tsAfter = String(a.log.afterHrs); a.log.miles = parseFloat(F.tsxMiles); const t = parseFloat(F.tsxTolls); a.log.tolls = t > 0 ? [t] : []; a.log.tsReason = F.tsxReason.trim(); a.log.flag = true; S.overlay.edit = false; render(); },
   tlSave: () => { const a = asgOf(curAsgId()); const t = a.log.tmp; t.mins = Math.round(parseFloat(F.tlHrs || '0') * 60); t.miles = Math.round(parseFloat(F.tlMiles || '0')); t.flag = true; t.reason = F.tlReason; S.overlay.edit = false; render(); },
   tlConfirm: () => { const a = asgOf(curAsgId()); const t = a.log.tmp; a.log.arrived = t.end; a.log.travelHrs = roundUp15(t.mins) / 60; a.log.miles = t.miles; if (t.flag) a.log.flag = true; a.step = 'arrived'; closeOverlay(); flash('Arrived at ' + clock(t.end), 'Tap Start Assignment when you’re ready.', 'none');
     // Demo only: stands in for the local notification sent at the scheduled start time if the assignment still hasn't been started.
@@ -55,10 +55,10 @@ const ACT = {
   startNow: () => { const a = asgOf(curAsgId()); clearTimeout(S.remindT); S.overlay = null; a.log.startAsg = a.start + 2; a.step = 'active'; render(); },
   endAsg: () => { const a = asgOf(curAsgId()); a.log.endAsg = a.end + 4; a.step = 'ended'; if (S.notif.on && S.notif.types.photos) setTimeout(() => { if (asgOf(a.id).photos === 'none') flash('Upload your photos', 'Photos from ' + a.org + ' are ready to upload.', 'none'); }, 12000); render(); },
   upload: () => { const a = asgOf(curAsgId()); a.photos = 'uploading'; a.upFailed = false; S.upload = { id: a.id, pct: 0 }; render(); clearInterval(S.upT); S.upT = setInterval(() => { if (!S.upload) return clearInterval(S.upT); S.upload.pct = Math.min(100, S.upload.pct + 9); if (S.upload.pct >= 100) { clearInterval(S.upT); finishUpload(a); } else render(); }, 260); },
-  tsSheet: (id) => { F.toll = ''; open('tsSheet', { id: id || curAsgId() }); },
+  tsSheet: (id) => { F.toll = ''; const la = asgOf(id || curAsgId()).log; F.tsAfter = la && la.afterHrs != null ? String(la.afterHrs) : ''; F.tsAfterTried = false; open('tsSheet', { id: id || curAsgId() }); },
   addToll: () => { const a = asgOf(S.overlay.id); a.log = a.log || {}; (a.log.tolls = a.log.tolls || []).push(parseFloat(F.toll)); F.toll = ''; render(); },
-  submitTs: (id) => { const a = asgOf(id); const d = tsData(a); a.ts = true; if (a.photos === 'done') a.step = 'done';
-    S.ts.push({ id: 'n' + a.id, org: a.org, sub: `${a.type} · ${fmtShortDate(a)}`, place: a.city, date: a.date, photo: d.assign, miles: d.miles, drive: d.trav, driveTo: d.trav, driveAfter: 0, tolls: d.tolls.reduce((t, x) => t + x, 0), reason: d.reason, status: 'Pending' }); closeOverlay(); },
+  submitTs: (id) => { const a = asgOf(id); if (!(parseFloat(F.tsAfter) >= 0)) { F.tsAfterTried = true; S.focusNext = 'tsAfter'; render(); return; } a.log = a.log || {}; a.log.afterHrs = parseFloat(F.tsAfter); const d = tsData(a); a.ts = true; if (a.photos === 'done') a.step = 'done';
+    S.ts.push({ id: 'n' + a.id, org: a.org, sub: `${a.type} · ${fmtShortDate(a)}`, place: a.city, date: a.date, photo: d.assign, miles: d.miles, drive: Math.round((d.trav + d.after) * 100) / 100, driveTo: d.trav, driveAfter: d.after, tolls: d.tolls.reduce((t, x) => t + x, 0), reason: d.reason, status: 'Pending' }); closeOverlay(); },
   qrSheet: () => open('qr', { id: curAsgId() }), noteSheet: () => { F.noteText = ''; open('note', { id: curAsgId() }); },
   addNote: (id) => { const a = asgOf(id); (a.notes = a.notes || [{ who: PEOPLE.leadName, when: fmtShort(rel(-1)), text: 'Park behind the building. Check in at the front office and ask for the gym door key.' }]).unshift({ who: S.profile.name + ' (you)', when: 'Today', text: F.noteText.trim() }); S.detailSeg = 'Notes'; closeOverlay(); },
   toggleMore: () => { S.moreOpen = !S.moreOpen; render(); },
@@ -122,7 +122,7 @@ document.addEventListener('click', (e) => {
   if (!t || t.disabled) return; const act = t.dataset.act; if (!act) return;
   if (!t.closest('#phone') && !t.closest('.controls')) return; const fn = ACT[act]; if (fn) { e.preventDefault(); fn(t.dataset.arg); }
 });
-const NUMERIC_BINDS = ['tsxAssign', 'tlHrs', 'tlMiles', 'toll', 'tsxTrav', 'tsxMiles', 'tsxTolls', 'tsDriveTo', 'tsDriveAfter', 'tsMiles', 'tsTolls']; // amounts: digits and one decimal point only
+const NUMERIC_BINDS = ['tsxAssign', 'tlHrs', 'tlMiles', 'toll', 'tsxTrav', 'tsxAfter', 'tsAfter', 'tsxMiles', 'tsxTolls', 'tsDriveTo', 'tsDriveAfter', 'tsMiles', 'tsTolls']; // amounts: digits and one decimal point only
 document.addEventListener('input', (e) => {
   const t = e.target; if (t.id === 'eqFile') return; const b = t.dataset && t.dataset.bind; if (!b) return;
   if (/^c\d$/.test(b)) { const i = +b[1]; const d = t.value.replace(/\D/g, '').slice(-1); const cur = (F.code || '').padEnd(6, ' ').split(''); cur[i] = d || ' '; F.code = cur.join('').replace(/ +$/, ''); S.focusNext = d && i < 5 ? 'c' + (i + 1) : b; render(); return; }
