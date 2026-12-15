@@ -58,8 +58,10 @@ const ACT = {
   tsSheet: (id) => { F.toll = ''; F.rcAmt = ''; F.rcType = 'Parking'; F.receipt = false; const la = asgOf(id || curAsgId()).log; F.tsAfter = la && la.afterHrs != null ? String(la.afterHrs) : ''; F.tsAfterTried = false; open('tsSheet', { id: id || curAsgId() }); },
   attachReceipt: () => { F.receipt = true; render(); },
   removeReceipt: () => { F.receipt = false; render(); },
+  rcOpen: () => { F.rcAmt = ''; F.rcType = 'Parking'; F.receipt = false; S.overlay.addRc = true; render(); },
+  rcBack: () => { S.overlay.addRc = false; F.receipt = false; render(); },
   rcType: (t) => { F.rcType = t; render(); },
-  addReceipt: () => { const a = asgOf(S.overlay.id); a.log = a.log || {}; (a.log.receipts = a.log.receipts || []).push({ type: F.rcType || 'Parking', amt: parseFloat(F.rcAmt) }); F.rcAmt = ''; F.receipt = false; render(); },
+  rcSave: () => { const a = asgOf(S.overlay.id); a.log = a.log || {}; (a.log.receipts = a.log.receipts || []).push({ type: F.rcType || 'Parking', amt: parseFloat(F.rcAmt) }); F.rcAmt = ''; F.receipt = false; S.overlay.addRc = false; render(); },
   addToll: () => { const a = asgOf(S.overlay.id); a.log = a.log || {}; (a.log.tolls = a.log.tolls || []).push(parseFloat(F.toll)); F.toll = ''; render(); },
   submitTs: (id) => { const a = asgOf(id); if (!(parseFloat(F.tsAfter) >= 0)) { F.tsAfterTried = true; S.focusNext = 'tsAfter'; render(); return; } a.log = a.log || {}; a.log.afterHrs = parseFloat(F.tsAfter); const d = tsData(a); a.ts = true; if (a.photos === 'done') a.step = 'done';
     S.ts.push({ id: 'n' + a.id, org: a.org, sub: `${a.type} · ${fmtShortDate(a)}`, place: a.city, date: a.date, photo: d.assign, miles: d.miles, drive: Math.round((d.trav + d.after) * 100) / 100, driveTo: d.trav, driveAfter: d.after, tolls: d.tolls.reduce((t, x) => t + x, 0), reason: d.reason, status: 'Pending' }); closeOverlay(); },
