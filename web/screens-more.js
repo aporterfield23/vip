@@ -52,7 +52,7 @@ SCREENS.statement = (c) => {
 SCREENS.ytd = (c) => {
   const pe = PERIODS.find((p) => p.id === (c && c.id)) || PERIODS[4]; const ly = pe.id === 'lastyear';
   const es = S.ts.filter((e) => e.status === 'Paid' && e.date >= pe.from && e.date <= pe.to); const sum = (f) => es.reduce((t, e) => t + f(e), 0);
-  return `${toolbar({ back: true, title: pe.label, sub: fmtRange(pe.from, ly ? pe.to : TODAY) })}<div class="page" style="padding-top:12px">${card(row({ title: String(es.length), sub: 'Paid entries' }), row({ title: hrs(sum((e) => e.photo)), sub: 'Photography time' }), row({ title: hrs(sum((e) => e.drive)), sub: 'Driving time' }), row({ title: sum((e) => e.miles) + ' mi', sub: 'Driving miles' }), row({ title: money(sum((e) => e.tolls)), sub: 'Tolls' }), row({ title: money(sum(total)), sub: 'Total paid' }))}<p class="note">Totals include paid entries only. Rates are placeholders.</p></div>`;
+  return `${toolbar({ back: true, title: pe.label, sub: fmtRange(pe.from, ly ? pe.to : TODAY) })}<div class="page" style="padding-top:12px">${card(row({ title: String(es.length), sub: 'Paid entries' }), row({ title: hrs(sum((e) => e.photo)), sub: 'Photography time' }), row({ title: hrs(sum((e) => e.drive)), sub: 'Travel time' }), row({ title: sum((e) => e.miles) + ' mi', sub: 'Travel distance' }), row({ title: money(sum((e) => e.tolls)), sub: 'Tolls' }), row({ title: money(sum(total)), sub: 'Total paid' }))}<p class="note">Totals include paid entries only. Rates are placeholders.</p></div>`;
 };
 
 /* Account */
