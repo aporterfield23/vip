@@ -281,11 +281,11 @@ del{color:var(--mut)}
 </tr>
 <tr>
 <td>Traveling to the assignment</td>
-<td>Arrived (opens the Travel log sheet)</td>
+<td>Confirm Arrival (opens the Travel log sheet)</td>
 <td>Can't attend; Report issue; Timesheet; Add note (lead)</td>
 </tr>
 <tr>
-<td>Arrived</td>
+<td>Confirm Arrival</td>
 <td>Start Assignment</td>
 <td>Can't attend; Report issue; Timesheet; Add note (lead)</td>
 </tr>
@@ -306,7 +306,7 @@ del{color:var(--mut)}
 </tr>
 <tr>
 <td>Traveling after the assignment</td>
-<td>Arrived</td>
+<td>Confirm Arrival</td>
 <td>Upload Photos; Timesheet; Add note (lead)</td>
 </tr>
 <tr>
@@ -316,7 +316,7 @@ del{color:var(--mut)}
 </tr>
 <tr>
 <td>Traveling while uploading</td>
-<td>Arrived (the upload continues)</td>
+<td>Confirm Arrival (the upload continues)</td>
 <td>Timesheet; Add note (lead)</td>
 </tr>
 <tr>
@@ -373,7 +373,7 @@ del{color:var(--mut)}
 </ul>
 <h3 id="84-assignment-time-travel-tracking-p0">8.4 Assignment Time &amp; Travel Tracking — P0</h3>
 <ul>
-<li>Photographers log, in sequence, per assignment: Start Travel (to assignment), Arrived, Start Assignment, End Assignment, and then Start Travel and Arrived again for the trip after the assignment (to their next assignment or home). Each Start Travel and each Arrived opens a sheet that confirms or records the trip (see below), so the logging is a deliberate two-step action, not a single tap.</li>
+<li>Photographers log, in sequence, per assignment: Start Travel (to assignment), Confirm Arrival, Start Assignment, End Assignment, and then Start Travel and Confirm Arrival again for the trip after the assignment (to their next assignment or home). Each Start Travel and each Confirm Arrival opens a sheet that confirms or records the trip (see below), so the logging is a deliberate two-step action, not a single tap.</li>
 <li><strong>Start travel sheet (before every trip):</strong> tapping Start Travel opens a sheet (Cancel at the top left, title "Start travel") with three rows, all read-only except the start address:<ul>
 <li><strong>Start address</strong> (editable, pen icon). It defaults to the photographer's home address. If the photographer is already at an assignment (they are leaving one), it defaults to that assignment's address. Tapping it opens a Start address sheet to type a new address (with suggestions for Home and the last assignment location and a Use this address button); saving recalculates the figures below.</li>
 <li><strong>Assignment address</strong> (the destination: the assignment being travelled to, or for the trip after an assignment, the next assignment that day or home when there is none).</li>
@@ -382,8 +382,8 @@ del{color:var(--mut)}
 </ul>
 </li>
 <li><strong>After Arrived (decision 105):</strong> saving the Travel log logs Arrived and Start Assignment becomes the primary; there is no "Start now or Wait" dialog. A banner says "Arrived at &lt;time&gt;" with "Tap Start Assignment when you're ready." If the assignment is still not started at its scheduled start, a local notification asks "Ready to start?". Tapping Start Assignment more than 10 minutes before the scheduled start asks "Start the assignment now?" with Not yet and Start now (the 10-minute threshold is a placeholder).</li>
-<li><strong>Travel log sheet (after every trip):</strong> tapping Arrived opens a sheet titled "Travel log" (no Cancel; the log must be saved) with the <strong>travel time</strong> from Start Travel to Arrived <strong>rounded up to the next 15-minute interval</strong> (the actual times are shown in the detail line) and the <strong>miles</strong> between the two addresses. A note says the information is added to the photographer's timesheet for this assignment automatically. A green <strong>Save log information</strong> button (the single primary) saves it and logs Arrived. <strong>Travel time and miles share one Edit button</strong> (sheet header) in case a tap was late or the distance is wrong. <strong>Editing requires a reason:</strong> Edit opens an Edit travel log sheet with open Travel time and Distance fields pre-filled with the current values and a required Reason; Save changes is disabled until a reason is entered. A second state of the sheet shows the new values and the reason; Save changes returns to the read-only log, which shows the edited time and miles with the recorded values and the reason. The system keeps the system-provided and the photographer-provided values and the reason, and the scheduler can see both (and the reason) when reviewing the timesheet.</li>
-<li><strong>Start Travel while uploading:</strong> while photos upload, the primary stays disabled with progress and a secondary <strong>Start Travel</strong> button lets the photographer leave without waiting. The upload continues in the background (the upload status bar stays visible). Start Travel then follows the same Start travel sheet, Arrived and Travel log sequence, and the log is added to the timesheet of the assignment just finished.</li>
+<li><strong>Travel log sheet (after every trip):</strong> tapping Confirm Arrival opens a sheet titled "Travel log" (no Cancel; the log must be saved) with the <strong>travel time</strong> from Start Travel to Arrived <strong>rounded up to the next 15-minute interval</strong> (the actual times are shown in the detail line) and the <strong>miles</strong> between the two addresses. A note says the information is added to the photographer's timesheet for this assignment automatically. A green <strong>Save log information</strong> button (the single primary) saves it and logs Arrived. <strong>Travel time and miles share one Edit button</strong> (sheet header) in case a tap was late or the distance is wrong. <strong>Editing requires a reason:</strong> Edit opens an Edit travel log sheet with open Travel time and Distance fields pre-filled with the current values and a required Reason; Save changes is disabled until a reason is entered. A second state of the sheet shows the new values and the reason; Save changes returns to the read-only log, which shows the edited time and miles with the recorded values and the reason. The system keeps the system-provided and the photographer-provided values and the reason, and the scheduler can see both (and the reason) when reviewing the timesheet.</li>
+<li><strong>Start Travel while uploading:</strong> while photos upload, the primary stays disabled with progress and a secondary <strong>Start Travel</strong> button lets the photographer leave without waiting. The upload continues in the background (the upload status bar stays visible). Start Travel then follows the same Start travel sheet, Confirm Arrival and Travel log sequence, and the log is added to the timesheet of the assignment just finished.</li>
 <li><strong>Skip upload for now:</strong> after End Assignment the primary is Upload Photos and a secondary <strong>Skip upload for now</strong> appears. Photographers may skip the upload when there is not enough time between assignments, and upload later from Past 5 days (up to 5 days after the assignment). Skipping makes Start Travel the primary so the photographer can go to the next assignment or home; the upload reminder stays. The travel log for that trip is added to the timesheet of the assignment just finished.</li>
 <li>Each event is timestamped when logged.</li>
 <li>These events transition the assignment into/through the Active status and, once travel time and distance are submitted, into Processing or Uploaded (see Section 6).</li>
@@ -392,7 +392,7 @@ del{color:var(--mut)}
 <li><strong>Travel time</strong> — from Start Travel to Arrived for each trip (to the assignment and after it), rounded up to the next 15 minutes. The Travel log sheet records it automatically.</li>
 </ul>
 </li>
-<li><strong>Travel distance and travel time (updated October 11):</strong> the Start travel sheet shows an approximate distance (no drive-time estimate), and the Travel log sheet records the travel time from the Start and Arrived taps (rounded up to the next 15 minutes) and the miles between the two addresses for each trip. Both are editable. These feed the Timesheet automatically. This replaces the earlier v1 plan of manual entry; the distance estimate needs a distance source (Section 11), and there is still no mapping API for time. GPS tracking while travelling is still deferred (Section 13).</li>
+<li><strong>Travel distance and travel time (updated October 11):</strong> the Start travel sheet shows an approximate distance (no drive-time estimate), and the Travel log sheet records the travel time from the Start Travel and Confirm Arrival taps (rounded up to the next 15 minutes) and the miles between the two addresses for each trip. Both are editable. These feed the Timesheet automatically. This replaces the earlier v1 plan of manual entry; the distance estimate needs a distance source (Section 11), and there is still no mapping API for time. GPS tracking while travelling is still deferred (Section 13).</li>
 <li>System calculates and stores assignment time and travel time as two separate totals (never combined into a single "hours worked" figure), plus total distance traveled as manually entered by the photographer.</li>
 <li>The assignment details screen and any in-progress/summary view must always label and display assignment time and travel time as distinct line items, not a single blended duration.</li>
 <li><strong>Acceptance criteria:</strong><ul>
@@ -400,7 +400,7 @@ del{color:var(--mut)}
 <li>☐ A photographer can see the timestamps they've already logged for an assignment.</li>
 <li>☐ Start Travel opens the Start travel sheet; only the start address is editable; it defaults to home, or to the current assignment's address when the photographer is already at an assignment.</li>
 <li>☐ The Start travel sheet shows the assignment address and approximate miles as read-only, and Start Travel logs the timestamp only when tapped on the sheet.</li>
-<li>☐ Arrived opens the Travel log sheet with travel time rounded up to the next 15-minute interval and the miles between addresses, both editable, a note that they are added to the timesheet automatically, and Save log information.</li>
+<li>☐ Confirm Arrival opens the Travel log sheet with travel time rounded up to the next 15-minute interval and the miles between addresses, both editable, a note that they are added to the timesheet automatically, and Save log information.</li>
 <li>☐ If the distance cannot be calculated, the Start travel sheet shows an editable Miles row and Start Travel still works.</li>
 <li>☐ The Travel log has a single Edit button for both travel time and distance. It opens one sheet with pre-filled open fields for time and distance and a required reason typed into a free-form text field; Save changes is disabled until the field has text, and saving returns to the read-only Travel log with the new values. This applies to every trip: to the assignment, after an assignment and while photos upload.</li>
 <li>☐ When a photographer edited a time or distance, the timesheet is flagged for payroll review. The photographer sees "Flagged for payroll review" on the Timesheet sheet; payroll sees the flag, the system values, the photographer's values and the reasons, and decides what to do.</li>
@@ -720,7 +720,7 @@ del{color:var(--mut)}
 </li>
 <li><del><strong>Leave-by note:</strong></del> <strong>Resolved for scope:</strong> shown in designs as a v2 placeholder; not in v1. Engineering to decide the traffic API and the trip start point when it is scoped (see Section 13).</li>
 <li><del><strong>Status model with early upload:</strong></del> <strong>Resolved:</strong> status stays Active until travel time and distance are submitted (see Section 6). Engineering to confirm the Processing/Uploaded transition after that point.</li>
-<li><strong>Start / Arrived travel sheets (Engineering/Product, October 11):</strong> the distance source is a distance-only API with a manual fallback (confirm the provider and cost); confirm how the app knows the photographer is at an assignment (to default the start address), how the destination after an assignment is chosen (next assignment that day, otherwise home) and whether it can be changed; whether the rounded-up (15-minute) time is what is paid; whether a distance edit also needs a reason (assumed no); whether the scheduler is alerted to an edit or only sees both values at review; and whether Start Travel after an assignment also appears once photos are uploaded and the timesheet is not yet submitted.</li>
+<li><strong>Start Travel / Confirm Arrival sheets (Engineering/Product, October 11):</strong> the distance source is a distance-only API with a manual fallback (confirm the provider and cost); confirm how the app knows the photographer is at an assignment (to default the start address), how the destination after an assignment is chosen (next assignment that day, otherwise home) and whether it can be changed; whether the rounded-up (15-minute) time is what is paid; whether a distance edit also needs a reason (assumed no); whether the scheduler is alerted to an edit or only sees both values at review; and whether Start Travel after an assignment also appears once photos are uploaded and the timesheet is not yet submitted.</li>
 <li><strong>Upload reminder repeat (Product):</strong> The push fires only when End Assignment is logged and no upload has started. Still open: how long after End Assignment it fires and whether it repeats.</li>
 <li><strong>Scheduler phone number (Product):</strong> Designs use a placeholder central-time line, (888) 555-0142. Confirm the real number, whether there is one line per time zone, or whether the assigned scheduler's number is shown.</li>
 <li><strong>Timesheet visibility before approval (Product):</strong> Should photographers see an <em>estimated</em> earnings figure immediately after an assignment, clearly marked as pending, or only after scheduler approval?</li>
