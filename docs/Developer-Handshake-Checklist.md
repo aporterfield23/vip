@@ -54,7 +54,7 @@ Status as of December 16, 2026. Renamed from "Developer handoff checklist" on De
 - Open design items from December 16: Add note button style (34 pt in Figma vs 44 pt target), Figma S7b and S7e differences from the demo, "Light icons #006642" approval.
 
 ## Decisions needed from Alan (found in the December 16 developer review)
-- Minimum iOS version, and whether Android is in scope (PRD 8.1 says iOS and Android; designs and SwiftUI notes are iOS only; CI checks iOS 17, the design uses iOS 26/27 components). Device scope is now iPhone 13 and later (decision 122); confirm whether iPhone SE is in or out.
+- Minimum iOS version, and whether Android is in scope (PRD 8.1 says iOS and Android; designs and SwiftUI notes are iOS only; CI checks iOS 17, the design uses iOS 26/27 components). Device scope is now iPhone 13 and later (decision 122); iPhone SE is out.
 - ~~Phase 1 tab count~~ Resolved (decision 122): Time Off and Notifications are Phase 1, four tabs.
 - Time zone rule for "midnight on the assignment day" and the early-start rule.
 - Offline: the notice and "Last synced on …" are decided (decision 122, PRD 8.16). Still open: whether time events, notes, timesheet edits and time-off requests queue and send later.
@@ -63,7 +63,7 @@ Status as of December 16, 2026. Renamed from "Developer handoff checklist" on De
 
 ## Decided December 16 (decision 122)
 - In progress chip = Accent (library). Time Off uses the native date picker. App icon and launch screen use the green VIP logo. iPhone 13 and later. Time Off and Notifications are Phase 1. Offline notice with last-sync time.
-- Done December 16: receipt note and 2 MB caption in Figma, In progress chips now Accent, SC1 Offline frames, library components for separators, cards, sheet bodies, notification rows and the offline notice, demo offline notice. Waiting on Alan: publish the library, then "Update all" in the screens file; then swap hand-built cards, separators, sheet bodies and notification rows for instances. Still to design: native date picker on TO1b (Figma and demo), app icon and launch screen artwork, layouts at other iPhone sizes.
+- Done December 16: receipt note and 2 MB caption in Figma, In progress chips now Accent, SC1 Offline frames, library components for separators, cards, sheet bodies, notification rows and the offline notice, demo offline notice. Waiting on Alan: publish the library, then "Update all" in the screens file; then swap hand-built cards, separators, sheet bodies and notification rows for instances. Done later the same day: native date picker on TO1b (Figma and demo), app icon and launch screen frames (placeholder pill logo; need the real logo file), demo checked at 375 and 440 pt. Still to do: real VIP logo artwork and exported icon set, Figma frames at 375 and 440, Dynamic Type at the new widths.
 
 ## Done this round
 - Library: Sheet Panel, Labelled Text Area, Text Area Compact, Type and Status None, Show Message on Action Sheet Content.

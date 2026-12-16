@@ -3,6 +3,7 @@
 Moved out of the PRD header on November 17, 2026 so the PRD opens with a clean status line. Newest first. Decision numbers refer to the decisions log in Nav-and-Flow-Map-VIP-App.md and the November and December addenda.
 
 ## December 16
+- iPhone SE not supported. Time Off request sheet redrawn with the native date picker (Figma, 4 frames) and in the demo; app icon and launch screen frames drawn (placeholder logo); demo layouts checked at 375 and 440 pt.
 - Decision 122 follow-up: Figma receipts note, 2 MB caption, Accent In progress chips and SC1 Offline frames; library components Separator, Card, Sheet Body, Notification Row and Offline Notice (unpublished); demo offline notice. See the decision for what was and was not viewed.
 - **Decision 122:** In progress chip uses Accent; Time Off uses the native date picker; app icon and launch screen use the green VIP logo; devices are iPhone 13 and later; **Time Off and Notifications move to Phase 1** (four tabs); new 8.16 Offline notice with "Last synced on …". Section 12 phasing, 8.11, 8.13, 8.1 and Section 14.3 updated.
 - Added Section 14, Development: links to the demo, repository, Figma screens and library, FigJam sitemap, component specs, accessibility spec, backend requirements and the handshake checklist, plus what a developer can rely on and what is not ready (decision 121).

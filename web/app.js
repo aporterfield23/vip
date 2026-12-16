@@ -76,7 +76,10 @@ const ACT = {
   eqPhotos: () => document.getElementById('eqFile').click(),
   sendEquip: () => open('equipSent'),
   // time off
-  reqTO: () => { F.toStart = ''; F.toEnd = ''; F.toPart = 'All Day'; open('reqTO'); },
+  reqTO: () => { F.toStart = ''; F.toEnd = ''; F.toPart = 'All Day'; F.toActive = 'start'; F.toMonth = ''; open('reqTO'); },
+  toActive: (k) => { F.toActive = k; F.toMonth = ''; render(); },
+  toPick: (iso) => { if ((F.toActive || 'start') === 'start') { F.toStart = iso; if (!F.toEnd || F.toEnd < iso) F.toEnd = iso; F.toActive = 'end'; } else F.toEnd = iso; F.toMonth = ''; render(); },
+  toMonth: (d) => { const sel = (F.toActive === 'end' ? (F.toEnd || F.toStart) : F.toStart) || addDays(TODAY, 1); const [y, m] = (F.toMonth || sel.slice(0, 7)).split('-').map(Number); const n = new Date(Date.UTC(y, m - 1 + Number(d), 1)); F.toMonth = n.getUTCFullYear() + '-' + String(n.getUTCMonth() + 1).padStart(2, '0'); render(); },
   submitTO: () => { const s = F.toStart, e = F.toEnd || s; const single = s === e; const part = single ? F.toPart || 'All Day' : 'All Day'; const hours = single ? (part === 'All Day' ? 8 : 4) : (diffDays(s, e) + 1) * 8; S.off.push({ id: 't' + (S.off.length + 1), start: s, end: e, part, hours, status: 'Pending', requested: fmtShort(TODAY) }); closeOverlay(); },
   withdrawTO: (id) => open('withdrawTO', { id }), cancelTO: (id) => open('cancelTO', { id }),
   doWithdrawTO: (id) => { const o = toOf(id); o.status = 'Cancelled'; o.decided = fmtShort(TODAY); S.overlay = null; render(); }, doCancelTO: (id) => { const o = toOf(id); o.status = 'Cancelled'; o.decided = fmtShort(TODAY); S.overlay = null; render(); },
