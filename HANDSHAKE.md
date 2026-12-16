@@ -2,7 +2,8 @@
 
 Approved version: not yet approved or tagged (add a Git tag, e.g. `design-v1.0`, when the design is signed off)
 Demo: https://vip-eta-six.vercel.app
-Figma: https://www.figma.com/design/JwPYZIyCV0DVkTjrR6EuCs (page "Screens")
+Figma: https://www.figma.com/design/JwPYZIyCV0DVkTjrR6EuCs (screens), library https://www.figma.com/design/UKJs1nj5C7wh3un3tjd4wm, sitemap https://www.figma.com/board/iXfLZYFm7MJKrpjausURbk
+PRD Section 14 (Development) lists every resource.
 
 ## Design tokens
 Generated from `tokens/tokens.json` by `npm install && npm run tokens` (Node 22+). Do not edit the generated files by hand.
@@ -56,6 +57,7 @@ The same tokens style a website. Everything is in `web/`:
 SwiftUI notes for the Assignment Details screen and the nine design decisions, with open checks, are in `ios/IMPLEMENTATION-NOTES.md`.
 
 ## Accessibility
+- Full VoiceOver, Dynamic Type and High Contrast spec: `docs/accessibility-spec.md`.
 - WCAG AA contrast checked in the Brand Token Spec
 - Increase Contrast supported: brand colours switch to stronger variants (at least 7:1) automatically, in the app and on the web (prefers-contrast: more)
 - 44x44 pt minimum tap targets

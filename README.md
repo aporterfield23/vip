@@ -14,6 +14,7 @@ Design tokens for a branded iOS app built on the iOS 27 Builder Figma kit.
 | `HANDSHAKE.md` | Developer instructions. |
 | `docs/BACKEND-REQUIREMENTS.md` | Draft of what the app needs from the backend, screen by screen, with rules and open questions for engineering. Not an API contract. |
 | `docs/VIP-backend-needs.xlsx` | Workbook for the backend team to fill in (opens in Google Sheets): each need with a link to the demo screen, how it is met, fields, rules, status transitions and open questions. |
+| `docs/accessibility-spec.md` | Plain-text accessibility spec: VoiceOver rules and per-screen reading order, Dynamic Type, High Contrast. Replaces the Figma VoiceOver Specs page. |
 | `ios/IMPLEMENTATION-NOTES.md` | SwiftUI notes: how each design decision maps to system components, what does not carry over, and the open checks. |
 
 Rebuild locally: `npm install && npm run tokens`.
