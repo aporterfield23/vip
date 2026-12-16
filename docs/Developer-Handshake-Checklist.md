@@ -6,8 +6,8 @@ Status as of December 16, 2026. Renamed from "Developer handoff checklist" on De
 | # | Item | Owner | Status |
 |---|---|---|---|
 | 1 | Publish the Figma library (Sheet Panel, Labelled Text Area, Text Area Compact, Type and Status None, Show Message), then "Update all" in the screens file | Designer | Open |
-| 2 | ~~Decide date picker~~ **Decided December 16 (decision 122):** native `DatePicker` on Time Off. Redraw TO1b in Figma and the demo. | Claude | Open (redraw) |
-| 3 | ~~Decide "In progress" chip colour~~ **Decided December 16 (decision 122):** Accent (library). Bind the Figma chip to Accent. | Claude | Open (Figma) |
+| 2 | ~~Decide date picker~~ **Decided December 16 (decision 122):** native `DatePicker` on Time Off. Redrawn in Figma and the demo (December 16). | Claude | Done |
+| 3 | ~~Decide "In progress" chip colour~~ **Decided December 16 (decision 122):** Accent (library). Figma chips rebound (18); the library chip already had Accent. | Claude | Done |
 | 4 | ~~Move PRD decisions 87–90, 100, 101, 104 into the PRD body~~ **Done December 16, 2026:** decisions 87 to 121 are merged into the PRD (see PRD-Changelog.md). Designer to review the merged text, especially the new "Rules that apply to every screen" block in Section 8. | Claude, then Designer approves | Review |
 | 5 | Resolve the two "confirm with Alan" lines in `ios/IMPLEMENTATION-NOTES.md` (lines 25 and 97) | Designer | Open |
 | 6 | Mark final screens "Ready for dev" in Dev Mode and group them on one page, apart from prototype scaffolding and evidence frames | Designer (restructure is a file-wide change, so not done unasked) | Open |
@@ -49,7 +49,7 @@ Status as of December 16, 2026. Renamed from "Developer handoff checklist" on De
 
 ## Housekeeping
 - Tag design version `design-v1.0` (deferred).
-- Hand-built pieces (sheet bodies, cards, separators, notification rows) have measurements in the component specs but no library components; sheet bodies cannot be slots in the current Figma API.
+- Library components now exist for separators, cards, sheet bodies, notification rows and the offline notice (unpublished). After publishing, swap the hand-built copies in the screens for instances; update component-specs.html, which still lists them as hand-built. Sheet Body cannot be a slot in Sheet Panel in the current Figma API.
 - Design QA parity: scoped checks done December 11 and December 14 (see below); a full pass is still open.
 - Open design items from December 16: Add note button style (34 pt in Figma vs 44 pt target), Figma S7b and S7e differences from the demo, "Light icons #006642" approval.
 
