@@ -6,8 +6,8 @@ Status as of December 16, 2026. Renamed from "Developer handoff checklist" on De
 | # | Item | Owner | Status |
 |---|---|---|---|
 | 1 | Publish the Figma library (Sheet Panel, Labelled Text Area, Text Area Compact, Type and Status None, Show Message), then "Update all" in the screens file | Designer | Open |
-| 2 | Decide date picker: native `DatePicker` or the custom multi-day calendar | Designer | Open |
-| 3 | Decide "In progress" chip colour: Accent (library) or Success (screens) | Designer | Open |
+| 2 | ~~Decide date picker~~ **Decided December 16 (decision 122):** native `DatePicker` on Time Off. Redraw TO1b in Figma and the demo. | Claude | Open (redraw) |
+| 3 | ~~Decide "In progress" chip colour~~ **Decided December 16 (decision 122):** Accent (library). Bind the Figma chip to Accent. | Claude | Open (Figma) |
 | 4 | ~~Move PRD decisions 87–90, 100, 101, 104 into the PRD body~~ **Done December 16, 2026:** decisions 87 to 121 are merged into the PRD (see PRD-Changelog.md). Designer to review the merged text, especially the new "Rules that apply to every screen" block in Section 8. | Claude, then Designer approves | Review |
 | 5 | Resolve the two "confirm with Alan" lines in `ios/IMPLEMENTATION-NOTES.md` (lines 25 and 97) | Designer | Open |
 | 6 | Mark final screens "Ready for dev" in Dev Mode and group them on one page, apart from prototype scaffolding and evidence frames | Designer (restructure is a file-wide change, so not done unasked) | Open |
@@ -17,7 +17,7 @@ Status as of December 16, 2026. Renamed from "Developer handoff checklist" on De
 | 9 | Review the generated per-screen reading order in `docs/accessibility-spec.md` (Part 3) line by line, then test with VoiceOver on a device once the iOS app exists. Only Notifications (A1d, A1d off, N1–N5) is reviewed. | Claude drafts, Designer approves | Open |
 
 ## Assets to supply
-- App icon, launch screen, logo (exported).
+- App icon, launch screen, logo (exported). Both icon and launch screen use the green VIP logo (decision 122).
 - Real QR code pattern (the library has a placeholder).
 - Camera illustration and other artwork, exported.
 - SF Symbols list with weights.
@@ -27,7 +27,7 @@ Status as of December 16, 2026. Renamed from "Developer handoff checklist" on De
 - Loading, empty, error and offline state for each screen (confirm which exist in Figma).
 - Motion and transitions (sheet presentation, header collapse, Reduce Motion alternatives).
 - Haptics and keyboard behaviour. Focus order and announcements are now in the accessibility spec.
-- Device scope: only 402 × 874 is designed. Decide whether other iPhones, iPad and landscape are in v1.
+- Device scope: iPhone 13 and later (decision 122). Only 402 × 874 is designed; check layouts at 375 pt (13 mini) and 440 pt (16 Pro Max) wide. iPad and landscape not decided.
 - Confirm number and Confirm email: wrong or expired code, too many attempts, expiry, number or address already in use, and app closed mid-change are not designed (decision 98).
 - The Sign in screen (returning user, SI11) is in the demo and in Figma (Prototype pages).
 - Add receipt screens in Figma lack the "Max 3 receipts allowed" note, the 2 MB line and the updated caption (the demo has them; decision 119).
