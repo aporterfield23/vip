@@ -16,7 +16,7 @@ Read in this order. Everything is in this repo; you do not need Claude or Figma 
 
 1. **`docs/README.md`**: index of every document and which one wins when two disagree.
 2. **`docs/PRD-VIP-Photographer-App.md`**: what to build, with acceptance criteria. Section 14 lists every resource. Section 12 sets the phases.
-3. **`docs/decisions/`**: design decisions 87–121 that change or supersede PRD text. Where a decision and the PRD disagree, the newer decision wins until it is merged into the PRD (`docs/Developer-Handshake-Checklist.md`, blocker 4). Earlier decisions (1–86) are in `docs/Nav-and-Flow-Map-VIP-App.md`.
+3. **`docs/decisions/`**: design decisions 87–121 that change or supersede PRD text. They were merged into the PRD on December 16, 2026; the addenda keep the rationale. If a later decision disagrees with the PRD, the decision wins and the PRD needs fixing. Earlier decisions (1–86) are in `docs/Nav-and-Flow-Map-VIP-App.md`.
 4. **`docs/Screen-Codes-Reference.md` and `docs/Sitemap-VIP-App.md`**: how screen codes (SC1, S4, TO3, TS3, A1d, SI1 …) map to Figma frames and demo screens.
 5. **`web/component-specs.html`**: system components mapped to SwiftUI, custom component specs, shared patterns.
 6. **`docs/accessibility-spec.md`** and **`docs/Display-Settings-Spec.md`**: VoiceOver, Dynamic Type, High Contrast, Reduce Transparency.

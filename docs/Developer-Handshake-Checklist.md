@@ -8,7 +8,7 @@ Status as of December 16, 2026. Renamed from "Developer handoff checklist" on De
 | 1 | Publish the Figma library (Sheet Panel, Labelled Text Area, Text Area Compact, Type and Status None, Show Message), then "Update all" in the screens file | Designer | Open |
 | 2 | Decide date picker: native `DatePicker` or the custom multi-day calendar | Designer | Open |
 | 3 | Decide "In progress" chip colour: Accent (library) or Success (screens) | Designer | Open |
-| 4 | Move PRD decisions 87–90, 100, 101, 104 into the PRD body | Claude, then Designer approves | Open |
+| 4 | ~~Move PRD decisions 87–90, 100, 101, 104 into the PRD body~~ **Done December 16, 2026:** decisions 87 to 121 are merged into the PRD (see PRD-Changelog.md). Designer to review the merged text, especially the new "Rules that apply to every screen" block in Section 8. | Claude, then Designer approves | Review |
 | 5 | Resolve the two "confirm with Alan" lines in `ios/IMPLEMENTATION-NOTES.md` (lines 25 and 97) | Designer | Open |
 | 6 | Mark final screens "Ready for dev" in Dev Mode and group them on one page, apart from prototype scaffolding and evidence frames | Designer (restructure is a file-wide change, so not done unasked) | Open |
 | 7 | Code Connect mappings from library components to SwiftUI | Claude, once the library is published and the iOS repo exists | Open |

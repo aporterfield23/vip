@@ -5,7 +5,8 @@ Moved out of the PRD header on November 17, 2026 so the PRD opens with a clean s
 ## December 16
 - Added Section 14, Development: links to the demo, repository, Figma screens and library, FigJam sitemap, component specs, accessibility spec, backend requirements and the handshake checklist, plus what a developer can rely on and what is not ready (decision 121).
 - Accessibility spec moved to the repo (`docs/accessibility-spec.md`); the Figma VoiceOver Specs page was removed. The Developer handoff checklist is now the Developer Handshake Checklist.
-- Decisions 106 to 121 are in the December addenda. Still not merged into the PRD body: decisions 87 to 90, 100, 101 and 104 (see below), and the December decisions that change screens or rules (for example 114 Photography time editing, 118 returning sign-in, 119 receipts).
+- **Decisions 87 to 121 merged into the PRD body.** New "Rules that apply to every screen" block in Section 8 (short and long forms, underlined text links, Back inside sheets, screen codes); 8.1 sign-in screens and returning sign-in; 8.2 and 8.3 type glyphs, header spacing, More menu, people rows; 8.5 and 8.6 one Edit timesheet form (Photography time editable before submission only, Travel after assignment required before Submit, Travel not Driving labels); 8.10 Add note placement and field; 8.13 Time Off header and weekday subtitle; 8.15 phone validation message and subpage titles. Decisions 96 is superseded; 107, 112, 113 and 121 change screens and documents, not requirements. The addenda keep the rationale.
+- Still open (not merged because undecided): minimum iOS version and Android scope, Phase 1 tab count, time zones, offline behaviour (see the handshake checklist).
 
 ## November 17
 - Section 10 adds timesheet accuracy and time-saved metrics (see PRD-Addendum-Success-Metrics-Timesheet-Accuracy).
@@ -14,7 +15,7 @@ Moved out of the PRD header on November 17, 2026 so the PRD opens with a clean s
 ## November 9
 Matched decisions 87 to 105: the QR code is an inline card on the Details tab, not a separate action (91; 8.3, 8.7); Account is restructured into Profile, App settings (Notifications, Appearance, Show assignment icons) and Sign out, with each Profile row a pushed screen, phone and email changes confirmed first, and show and hide password on every password field (93, 94, 97, 98; 8.15); the Timesheet sheet and Timesheets entries are read-only with one Edit button and an Edit form (102, 103; 8.5, 8.6); no Start now or Wait dialog after Arrived (105; 8.4).
 
-Also in the decisions log, not yet written into the PRD: Time Off detail header and title-bar dates (87, 88), assignment type glyphs (89), header spacing (90), phone number entry and the disabled-button pattern for short forms (100, 101) and Details people rows (104).
+(The items that were left out of this entry, 87 to 90, 100, 101 and 104, were merged on December 16.)
 
 ## Earlier
 - Report an issue is a single-line action sheet and the Time period selector is an anchored menu; the Paid period selector defaults to the Current pay period and offers Current pay period, Previous pay period, Last month, Year to date, Last year and a date range; Last 7 days and Last 30 days were removed (8.6).

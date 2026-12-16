@@ -4,7 +4,7 @@ Last updated December 16, 2026. Start with `../HANDSHAKE.md`. All documents here
 
 ## Which document wins
 
-1. **Decisions in `decisions/` (87–121) win over the PRD** until they are merged into it (blocker 4 in the handshake checklist). A later decision beats an earlier one; each says what it supersedes.
+1. **Decisions in `decisions/` (87–121) were merged into the PRD on December 16, 2026**; if a later decision disagrees with the PRD, the decision wins and the PRD should be fixed. A later decision beats an earlier one; each says what it supersedes.
 2. **The PRD** wins over the Nav and Flow Map (decisions 1–86, October) and over the demo.
 3. **Figma** is the source for how a screen looks; **the PRD and decisions** are the source for what it does. If Figma disagrees with a decision, the decision wins and the frame is a bug (tell Alan).
 4. **The accessibility spec** Part 1 and Part 2 win over the generated per-screen list in Part 3.
