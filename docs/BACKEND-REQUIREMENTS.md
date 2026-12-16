@@ -2,7 +2,7 @@
 
 **Purpose.** To list what the app needs from the backend, screen by screen, so the backend team can tell us which existing API covers each need and what is missing. This is a requirements draft, not an API contract: it has no endpoint names, field names or error formats. Those have to come from the real API.
 
-**Status: first draft, written from the PRD and the demo's placeholder data.** Nothing here has been checked against an existing backend. We do not know whether `sv2.vipis.com` is that backend, so it is not assumed.
+**Status: first draft (December 11), refreshed December 16, 2026 against decisions 87–121 and PRD sections 8.1–8.15.** Written from the PRD and the demo's placeholder data. Nothing here has been checked against an existing backend. We do not know whether `sv2.vipis.com` is that backend, so it is not assumed.
 
 Sources: the PRD ([web/prd.html](../web/prd.html), section numbers below refer to it), the demo data model (`web/data.js`) and the decision pages. All names, rates and amounts in the demo are placeholders.
 
@@ -19,7 +19,7 @@ Sources: the PRD ([web/prd.html](../web/prd.html), section numbers below refer t
 
 - The backend is an existing system (the scheduler-facing system and the VIP Staff web Timesheet page are mentioned in the PRD). The app reads and writes through its API; it does not hold the source of truth.
 - Schedulers create assignments, assign photographers and decide time off in the scheduler-facing system. The app never does (PRD Non-Goals, 8.13).
-- Platforms: iOS and Android (8.1). One API for both.
+- Platforms: iOS and Android per the PRD (8.1), but the designs and developer notes are iOS only and the Android scope is undecided (see the handshake checklist). One API for both.
 - Times, rates and pay rules are applied by the backend, not the app (8.6).
 - US only: phone numbers are 10 digits, addresses are US.
 
@@ -66,11 +66,11 @@ Equipment type, description, up to 4 photos, timestamp, assignment, photographer
 
 | Screen | Reads | Writes | Notes |
 |---|---|---|---|
-| Sign in, Register (8.1) | Invite validity, prefilled name, email, mobile | Account creation with invite code, password, MFA code verification | Invite-only; no valid invite, no account. MFA by text message only, on every new device or sign-in. |
+| Sign in, Register (8.1) | Invite validity, prefilled name, email, mobile | Account creation with invite code, password, MFA code verification | Invite-only; no valid invite, no account. MFA by text message only, on **every sign-in** (decision 118): email, password, then a 6-digit code. Returning sign-in is its own screen (SI11). |
 | Schedule (8.2) | Upcoming assignments, Past 5 days, approved Time Off | None | Draft assignments never reach the app. |
 | Assignment Details (8.3) | Full assignment, people, notes, status | Start Travel, Arrived, Start Assignment, End Assignment events; Can't attend call log | Status shown must be the authoritative current status. Actions depend on journey step, role and type. |
 | Start travel and Arrived sheets (8.4) | Default start address, system travel time and distance | Edited start address, edited distance with reason, trip record | Needs a distance source (open question). |
-| Timesheet sheet (8.5) | Captured times, tolls | Edited travel time and distance with required reason, tolls, receipt photos, Submit Timesheet | Submit must work whether or not photos are uploaded. Edits flag the timesheet for payroll. |
+| Timesheet sheet (8.5) | Captured times, tolls, receipts | Edited travel times (to and after the assignment), distance, tolls and, before submission only, photography time, each with a required note (decision 114); receipts (type, amount, photo); Submit Timesheet | Available from Confirm Arrival; Submit only after End Assignment, whether or not photos are uploaded. Travel after assignment must have a value before Submit (enter 0 if none). Edits flag the timesheet for payroll. |
 | Upload photos (8.8) | Upload state | Photo files via the SDK adapter, resumable | Available from End Assignment until 5 days after the assignment date. Resuming must not duplicate files. Confirmation moves status. |
 | Notes (8.10) | Notes | New note (lead only) | Note image storage and size limits open. |
 | Report issue, Call actions (8.9) | Contact numbers | Equipment issue report; call log entries | Phone numbers are placeholders in the designs. |
@@ -98,7 +98,8 @@ The app also applies these for good screens, but the server is the authority.
 - Start Travel is not available before midnight on the assignment day.
 - Can't attend is available only until Start Assignment is logged.
 - Add note is allowed for lead photographers only. The QR code is for Sports assignments only.
-- Timesheet: time and distance edits need a reason. The assignment time is captured by the app and is not editable. Tolls and receipts attach to the specific assignment.
+- Timesheet: every edit needs a reason. Photography (assignment) time is captured from the Start Assignment and End Assignment taps; it is editable only before the timesheet is submitted (with a required note) and never after (decision 114). Total travel time is the travel to the assignment plus the travel after it, both submitted with the timesheet. Tolls are an amount only and need no receipt. Receipts are for parking or equipment bought for the assignment: type, amount and a required photo; each photo is up to 2 MB and a timesheet has at most 3 receipts (decision 119). Parking receipts go to payroll; equipment receipts go to the equipment coordinator, who is notified. Tolls and receipts attach to the specific assignment.
+- The Timesheet is available from Confirm Arrival onward (not while traveling to the assignment) and cannot be submitted before End Assignment (decision 119).
 - Time off: a request must start from tomorrow and fall within the next 14 days. A request is cancelled whole, never in part. A Pending request can be withdrawn at any time. An Approved request can be cancelled only if its first day is at least a day away. Cancelling takes effect at once, without scheduler approval, and notifies the scheduler.
 - Time off is a flag for the scheduler, not a block: the scheduler can still assign that photographer.
 - Approved and Paid timesheet entries are locked.
@@ -109,7 +110,7 @@ From the PRD, still open:
 1. Distance source: a distance-only API with a manual fallback. Which provider, and at what cost?
 2. How the app knows the photographer is at an assignment (to default the start address), and how the destination after an assignment is chosen (next assignment that day, otherwise home).
 3. Is the rounded-up 15-minute travel time what is paid?
-4. Does a distance edit also need a reason, and is the scheduler alerted to an edit or only sees both values at review?
+4. Is the scheduler alerted to a timesheet edit, or does the scheduler only see both values and the reason at review? (A distance edit does need a reason; decided.)
 5. The Processing and Uploaded transition (section 5).
 6. Upload reminder: how long after End Assignment, and whether it repeats.
 7. Where note images are stored and the size limits.
@@ -127,3 +128,15 @@ New from this draft:
 ## 8. When the API docs arrive
 
 Check each row in section 4 and each rule in section 6 against the docs, and mark it: covered, partly covered, or missing. Also compare the field list in section 3 against the real response shapes and the demo's `web/data.js`. Anything missing is either a backend task or a design change; log it in the project's change list.
+
+Added December 16, 2026 (gaps found in a developer review of the docs):
+11. **Time zones.** Which time zone applies to "midnight on the assignment day" (when Start Travel appears), to the 10-minute early-start rule and to time-off dates: the assignment's location, the photographer's device or the scheduler's central time?
+12. **Offline behaviour.** Only Equipment issue reports are decided (queue and send when back online). What happens to Start Travel, Arrived, Start and End taps, notes, timesheet edits and time-off requests with no connection? Timestamps need to be device time at tap, sent later.
+13. **Session and token rules.** Lifetime, refresh, what an expired session looks like on each screen, and how a revoked photographer is signed out.
+14. **Analytics events** for the success metrics (PRD Section 10): names, properties and where they are sent. None are defined.
+15. **Push notifications:** provider, device-token registration, message copy for the five types (see PRD 8.11 and the notification settings), and deep links (which screen opens).
+16. **QR code payload and expiry** for the tablet app, and the Sports-only rule.
+17. **Photo upload:** chip adapter SDK, categories by assignment type (SD upload addendum, `docs/PRD-Addendum-Add-Note-and-SD-Upload-Journeys.md`), where files go and how an upload is confirmed.
+18. **Pay periods and rates:** weekly pay periods are an assumption; real rates, whether the rounded 15-minute time is paid, and the payment statement PDF source.
+19. **Real phone numbers** for the scheduler and account coordinator (placeholders in the designs), and whether the number differs by time zone or by assigned person.
+20. **Distribution:** how an invite-only app is distributed (TestFlight, MDM or App Store) and how invites are issued and revoked.

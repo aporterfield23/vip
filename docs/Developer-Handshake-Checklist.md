@@ -1,0 +1,73 @@
+# Developer handshake checklist: VIP Photographer App
+
+Status as of December 16, 2026. Renamed from "Developer handoff checklist" on December 16, 2026; "handshake" matches `HANDSHAKE.md` in the repo, the developer instructions. "Designer" items are Alan's. "Claude" items can be prepared in a session. Everything a developer needs, with links, is in PRD Section 14 (Development).
+
+## Blockers (before a developer starts)
+| # | Item | Owner | Status |
+|---|---|---|---|
+| 1 | Publish the Figma library (Sheet Panel, Labelled Text Area, Text Area Compact, Type and Status None, Show Message), then "Update all" in the screens file | Designer | Open |
+| 2 | Decide date picker: native `DatePicker` or the custom multi-day calendar | Designer | Open |
+| 3 | Decide "In progress" chip colour: Accent (library) or Success (screens) | Designer | Open |
+| 4 | Move PRD decisions 87–90, 100, 101, 104 into the PRD body | Claude, then Designer approves | Open |
+| 5 | Resolve the two "confirm with Alan" lines in `ios/IMPLEMENTATION-NOTES.md` (lines 25 and 97) | Designer | Open |
+| 6 | Mark final screens "Ready for dev" in Dev Mode and group them on one page, apart from prototype scaffolding and evidence frames | Designer (restructure is a file-wide change, so not done unasked) | Open |
+| 7 | Code Connect mappings from library components to SwiftUI | Claude, once the library is published and the iOS repo exists | Open |
+| 8 | ~~Put a copy of each screen next to its VoiceOver panel~~ **Closed December 16, 2026.** The VoiceOver Specs page was removed from the Figma screens file. The accessibility spec is now plain text in the repo (`docs/accessibility-spec.md`), so developers do not need Figma access or a paid seat to read it. | Claude | Done |
+| 9 | Review the generated per-screen reading order in `docs/accessibility-spec.md` (Part 3) line by line, then test with VoiceOver on a device once the iOS app exists. Only Notifications (A1d, A1d off, N1–N5) is reviewed. | Claude drafts, Designer approves | Open |
+
+## Assets to supply
+- App icon, launch screen, logo (exported).
+- Real QR code pattern (the library has a placeholder).
+- Camera illustration and other artwork, exported.
+- SF Symbols list with weights.
+- Permission usage strings: camera, photos, notifications, location.
+
+## Behaviour not yet shown in screens
+- Loading, empty, error and offline state for each screen (confirm which exist in Figma).
+- Motion and transitions (sheet presentation, header collapse, Reduce Motion alternatives).
+- Haptics and keyboard behaviour. Focus order and announcements are now in the accessibility spec.
+- Device scope: only 402 × 874 is designed. Decide whether other iPhones, iPad and landscape are in v1.
+- Confirm number and Confirm email: wrong or expired code, too many attempts, expiry, number or address already in use, and app closed mid-change are not designed (decision 98).
+- The Sign in screen (returning user, SI11) is in the demo and in Figma (Prototype pages).
+- Add receipt screens in Figma lack the "Max 3 receipts allowed" note, the 2 MB line and the updated caption (the demo has them; decision 119).
+
+## Accessibility
+- **Source of truth:** `docs/accessibility-spec.md` in the repo (https://github.com/aporterfield23/vip/blob/main/docs/accessibility-spec.md). It holds global rules, shared component rules, per-screen VoiceOver reading order by screen code, Dynamic Type, High Contrast and known gaps. It replaces the Figma VoiceOver Specs page (removed December 16, 2026; a restore point "Before removing VoiceOver Specs page" is in the Figma version history).
+- **Figma annotations:** Dev Mode annotations (category "Accessibility (VoiceOver)") remain on the Notifications screens (A1d, A1d off, N3, N4, N5 on Prototype – Light). They duplicate the spec. They are a view setting per person (Main menu > View > Annotations) and can be deleted if wanted. Viewing needs a Full or Dev seat.
+- VoiceOver labels are proposed, not tested; testing is deferred until the iOS app exists. The Timesheets and Edit timesheet entries may still use the old "Driving" labels, and entries for the green "Confirm Arrival" button may still say "Arrived" (decision 115); check when reviewing Part 3 of the spec.
+- Written WCAG audit not yet done.
+- Contrast measured on pixels December 14 for Confirm number and Confirm email, Light and Dark: all text 4.6:1 or better (body 7.5 Light, 6.1 Dark; Verify and Open the link labels 4.6 on the green). Mail glyph 4.1 Light and 3.2 Dark (decorative, passes 3:1).
+- Code box borders (WCAG 1.4.11, 3:1): the Figma boxes used Brand/Separator (1.2:1 Light, 1.5:1 Dark). Fixed December 14: unfocused digits on Enter the code and Confirm number (Prototype – Light and Dark, 20 boxes) now use Brand/Field Border and Brand/Field Fill, the same tokens as text fields. Measured: border 3.15:1 against the page and 3.5:1 against the box in Light; 4.2:1 and 3.45:1 in Dark. The demo already used these values (computed styles checked, Light and Dark). Focused box (accent border) 4.1:1 Light, 3.5:1 Dark.
+- Dynamic Type at the largest sizes not designed or tested.
+- Demo switches are all named (done December 11): Show assignment icons, Allow notifications and five notification types.
+- Text-only links (I already have an account, Not now, Resend code, Resend link) are underlined in Figma and the demo (decision 108).
+
+## Engineering inputs outside the design files
+- Data model and the API / SDK chip-adapter contract (`docs/BACKEND-REQUIREMENTS.md`, `docs/VIP-backend-needs.xlsx`).
+- Analytics events matching the success-metrics addendum.
+- Sign-in and session rules; push notification copy.
+
+## Housekeeping
+- Tag design version `design-v1.0` (deferred).
+- Hand-built pieces (sheet bodies, cards, separators, notification rows) have measurements in the component specs but no library components; sheet bodies cannot be slots in the current Figma API.
+- Design QA parity: scoped checks done December 11 and December 14 (see below); a full pass is still open.
+- Open design items from December 16: Add note button style (34 pt in Figma vs 44 pt target), Figma S7b and S7e differences from the demo, "Light icons #006642" approval.
+
+## Done this round
+- Library: Sheet Panel, Labelled Text Area, Text Area Compact, Type and Status None, Show Message on Action Sheet Content.
+- Screens: Profile photo sheet, Reason fields and status-only headers are library instances.
+- Demo: seven switches named; Profile photo sheet now has the "Profile photo" title as in Figma. axe clean on Account and Notifications, Light and Dark.
+- December 14: Confirm number and Confirm email drawn in Figma (Light and Dark) and wired into the Account flow (now 15 screens, decision 107; decisions 93, 97 and 98 updated to match). Text links underlined in Figma and demo. Demo Welcome and Stay up to date match Figma, and Stay up to date has no back button (decision 108). Code box borders fixed in Figma.
+- December 16: Notifications settings (A1d) designed; Account walk is 16 screens. FigJam sitemap rebuilt as a tree with links to Figma frames. Scrolled headers opaque with a hairline separator. Prototype entry-card counts and counters match the walk order. Plain-text accessibility spec added to the repo; VoiceOver Specs page removed from Figma. Checklist renamed Developer handshake checklist; PRD Section 14 (Development) added.
+
+## Design QA parity, scoped December 11 and December 14
+Checked: Account (Profile photo sheet) and Notifications in the demo against Figma, Light and Dark where noted below; sign-in Welcome and Stay up to date on December 14.
+| Screen | Demo | Figma | Verdict |
+|---|---|---|---|
+| Profile photo sheet, Light | Was untitled | Titled "Profile photo" | Fixed in demo; matches (viewed Light only) |
+| Notifications switches | Unnamed | n/a | Fixed; axe clean, Light and Dark |
+| Welcome, Light | Different copy and logo | Pill logo, "Welcome to VIP", footnote | Fixed in demo; matches (viewed demo Light and Figma Light; Dark not viewed) |
+| Stay up to date, Dark (demo) | No row descriptions, back button | Row descriptions, no back button | Fixed in demo; matches (viewed demo Dark; Light and Figma Dark not compared pixel by pixel) |
+| Confirm number, Confirm email | In demo | Added | Matches in structure; copy confirmed by reading the demo source; Light and Dark Figma viewed and contrast measured, demo screens not re-viewed |
+| Code boxes (Enter the code, Confirm number) | Field border tokens | Was Brand/Separator | Fixed in Figma; matches (Confirm number viewed Light and Dark; Enter the code rebound but not viewed) |
+Not checked: all other screens, Dark profile photo sheet visually, Reason fields (the demo has no matching screen), Dynamic Type, states beyond those touched, demo scrolled headers for opacity.

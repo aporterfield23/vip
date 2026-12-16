@@ -2,9 +2,11 @@
 
 For the developer building the screens. Read `HANDSHAKE.md` first: it covers the tokens, fonts and asset catalog. This file covers how the design decisions map to SwiftUI, what to ignore, and what still needs checking.
 
+**Scope: this file covers only the Assignment Details header decisions (the nine design decisions). Everything else is in the PRD, `docs/decisions/` and `web/component-specs.html`; start from `HANDSHAKE.md`.**
+
 **Status: first version, written without Xcode.** Nothing here has been compiled or run on a device. The SwiftUI is a sketch of the approach, not tested code. The one thing that has been checked is colour contrast, which is calculated from the token values in `ios/DesignSystem/Colors.swift`.
 
-Where the decisions come from: [design-decisions.html](../web/design-decisions.html) (numbers below match its nine changes), the PRD ([prd.html](../web/prd.html)) and the clickable demo ([web/index.html](../web/index.html)). The demo is a prototype of the behaviour, not of the code.
+Where the decisions come from: [design-decisions.html](../web/design-decisions.html) (numbers below match its nine changes), the PRD ([docs/PRD-VIP-Photographer-App.md](../docs/PRD-VIP-Photographer-App.md); `web/prd.html` is an older copy) and the clickable demo ([web/index.html](../web/index.html)). The demo is a prototype of the behaviour, not of the code.
 
 ## Principles
 
@@ -64,7 +66,7 @@ A normal `Button` above the list, shown only when the person is a lead photograp
 
 ### 5 and 6. Demo-only changes
 
-Section headings removed and the map icon on the Location row are demo-to-Figma matches. In SwiftUI the Location row is a `Button` containing a `Label` with `Image(systemName: "map")` in `accentStrong`, and the subtitle "Location · opens Maps". The demo shows a map picker; the native app should hand off to Apple Maps (`MKMapItem.openInMaps`). Confirm with the PRD owner before building a custom picker.
+Section headings removed and the map icon on the Location row are demo-to-Figma matches. In SwiftUI the Location row is a `Button` containing a `Label` with `Image(systemName: "map")` in `accentStrong`, and the subtitle "Location · opens Maps". The PRD (8.3) asks for a chooser: Apple Maps or Google Maps, plus Cancel, and the chosen app opens with the address (its App Store page opens if it is not installed). The demo's picker follows that. This note originally suggested Apple Maps only; **the PRD wins unless Alan changes it**. Use a `confirmationDialog` for the chooser.
 
 ### 7. Bordered button contrast
 
@@ -74,7 +76,7 @@ Use `.buttonStyle(.bordered)` with `.tint(Color.Brand.accentStrong)` and do not 
 
 `.buttonStyle(.borderedProminent)` with `.tint(Color.Brand.accent)` and `.foregroundStyle(Color.Brand.onAccent)`. In this repo `OnAccent` is already white in every appearance, so the black label in Figma Dark came from the Figma library's own token, not from these files. Nothing to override in code.
 
-**Problem found while writing this:** in Dark with Increase Contrast, `accent` becomes #6EC6A0 and `OnAccent` stays white. White on #6EC6A0 is **2.05:1**, which fails. The fix is in the tokens, not in Swift: set `OnAccent` to a dark value (for example #11182c, 8.61:1) for Dark + Increase Contrast, rebuild with `npm run tokens`, and check the primary button in that setting. This has not been changed yet.
+**Problem found while writing this:** in Dark with Increase Contrast, `accent` becomes #6EC6A0 and `OnAccent` stays white. White on #6EC6A0 is **2.05:1**, which fails. The fix is in the tokens, not in Swift: set `OnAccent` to a dark value (for example #11182c, 8.61:1) for Dark + Increase Contrast, rebuild with `npm run tokens`, and check the primary button in that setting. **Update (December 16, 2026):** `ios/Assets.xcassets/OnAccent.colorset` already has a dark value (#111830) for Dark + Increase Contrast, so the token fix is in place. It still needs checking on a device.
 
 ### 9. Back, previous and next: no fill, accent glyphs
 

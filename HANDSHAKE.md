@@ -1,9 +1,36 @@
-# Brand iOS App — Developer Handshake
+# VIP Photographer App: Developer Handshake
 
-Approved version: not yet approved or tagged (add a Git tag, e.g. `design-v1.0`, when the design is signed off)
-Demo: https://vip-eta-six.vercel.app
-Figma: https://www.figma.com/design/JwPYZIyCV0DVkTjrR6EuCs (screens), library https://www.figma.com/design/UKJs1nj5C7wh3un3tjd4wm, sitemap https://www.figma.com/board/iXfLZYFm7MJKrpjausURbk
-PRD Section 14 (Development) lists every resource.
+Status: design not yet approved or tagged (add a Git tag, e.g. `design-v1.0`, when it is signed off). Last updated December 16, 2026.
+
+| Resource | Link |
+|---|---|
+| Clickable demo (Light and Dark, Jump menu) | https://vip-eta-six.vercel.app |
+| Figma screens | https://www.figma.com/design/JwPYZIyCV0DVkTjrR6EuCs |
+| Figma component library | https://www.figma.com/design/UKJs1nj5C7wh3un3tjd4wm |
+| FigJam sitemap (every screen, boxes link to Figma) | https://www.figma.com/board/iXfLZYFm7MJKrpjausURbk |
+| This repo | https://github.com/aporterfield23/vip |
+
+## Start here
+
+Read in this order. Everything is in this repo; you do not need Claude or Figma access to read the documents (you need Figma to inspect frames).
+
+1. **`docs/README.md`**: index of every document and which one wins when two disagree.
+2. **`docs/PRD-VIP-Photographer-App.md`**: what to build, with acceptance criteria. Section 14 lists every resource. Section 12 sets the phases.
+3. **`docs/decisions/`**: design decisions 87–121 that change or supersede PRD text. Where a decision and the PRD disagree, the newer decision wins until it is merged into the PRD (`docs/Developer-Handshake-Checklist.md`, blocker 4). Earlier decisions (1–86) are in `docs/Nav-and-Flow-Map-VIP-App.md`.
+4. **`docs/Screen-Codes-Reference.md` and `docs/Sitemap-VIP-App.md`**: how screen codes (SC1, S4, TO3, TS3, A1d, SI1 …) map to Figma frames and demo screens.
+5. **`web/component-specs.html`**: system components mapped to SwiftUI, custom component specs, shared patterns.
+6. **`docs/accessibility-spec.md`** and **`docs/Display-Settings-Spec.md`**: VoiceOver, Dynamic Type, High Contrast, Reduce Transparency.
+7. **`ios/IMPLEMENTATION-NOTES.md`**: SwiftUI notes for the Assignment Details header decisions and open checks.
+8. **`docs/BACKEND-REQUIREMENTS.md`** and **`docs/VIP-backend-needs.xlsx`**: what the app needs from the backend.
+9. **`docs/Developer-Handshake-Checklist.md`**: what is still open before you can start, and what is not designed.
+
+## Scope
+
+The app is a native photographer app for VIP (Visual Image Photography): Sign in and Register (invite only, SMS code), four tabs (Schedule, Time Off, Timesheets, Account), Assignment Details with the whole shoot-day journey, and sheets, menus and alerts. About 100 distinct screens, each in Light and Dark. Phase 1 is the core (no Time Off tab, no QR handoff, no photo upload, no lead notes); Phase 2 adds those. See PRD Section 12.
+
+Open before you start (details in the checklist): minimum iOS version and Android scope are undecided (CI type-checks for iOS 17; the design uses iOS 26/27 components), the Figma library is not yet published, final screens are not yet marked "Ready for dev", and the date picker and "In progress" chip colour are undecided.
+
+Where to find the final screen: the Figma pages Schedule, Assignment Details, Timesheets, Time Off and Account hold the build screens. Sign in and Register, Account sub-screens, Notifications and many sheets exist only on Prototype – Light and Prototype – Dark (use the screen code to find them; the sitemap links each code to its frame).
 
 ## Design tokens
 Generated from `tokens/tokens.json` by `npm install && npm run tokens` (Node 22+). Do not edit the generated files by hand.
@@ -51,19 +78,17 @@ The same tokens style a website. Everything is in `web/`:
 - `web/tailwind.preset.js`: a Tailwind theme pointing at the CSS variables (Tailwind 3: `presets: [...]`; Tailwind 4: `@config`). Classes like `bg-accent`, `p-md`, `rounded-lg`, `font-display` and `text-body` switch with light, dark and contrast settings, so colour needs no `dark:` variants.
 - Text sizes are fixed pixel values from the iOS default size; use them with responsive units if the site needs to scale.
 
-## Screens in scope
-1. Launch 2. Home 3. Detail 4. Settings
-
-SwiftUI notes for the Assignment Details screen and the nine design decisions, with open checks, are in `ios/IMPLEMENTATION-NOTES.md`.
+## Screens and behaviour
+Screen list and codes: `docs/Screen-Codes-Reference.md`. SwiftUI notes for the Assignment Details header decisions and their open checks: `ios/IMPLEMENTATION-NOTES.md`. Behaviour and acceptance criteria: the PRD.
 
 ## Accessibility
-- Full VoiceOver, Dynamic Type and High Contrast spec: `docs/accessibility-spec.md`.
+- Full VoiceOver, Dynamic Type and High Contrast spec: `docs/accessibility-spec.md` (Part 3 is generated and unreviewed except Notifications; VoiceOver and large Dynamic Type are untested).
 - WCAG AA contrast checked in the Brand Token Spec
 - Increase Contrast supported: brand colours switch to stronger variants (at least 7:1) automatically, in the app and on the web (prefers-contrast: more)
 - 44x44 pt minimum tap targets
 
 ## Contact
-Alan Porterfield
+Alan Porterfield (design and product owner)
 
 ## Component specs
 
