@@ -49,7 +49,7 @@ Status as of December 16, 2026. Renamed from "Developer handoff checklist" on De
 
 ## Housekeeping
 - Tag design version `design-v1.0` (deferred).
-- Library components for separators, cards, sheet bodies, notification rows and the offline notice are published and the screens are updated (December 16). Still to do: swap the hand-built copies in the screens for instances; update component-specs.html, which still lists them as hand-built. Sheet Body cannot be a slot in Sheet Panel in the current Figma API.
+- Library components for separators, cards, sheet bodies, notification rows and the offline notice are published and the screens are updated (December 16). Swap done December 16: about 1,620 hand-built separators are now Separator instances (Schedule, Assignment Details, Journey, Timesheets, Time Off, Account, Prototype Light and Dark, High Contrast) and the two SC1 Offline notices are Offline Notice instances (viewed: Schedule Light and Dark Offline, Timesheets TS3 Light, Assignment Details S1 Dark; High Contrast and other frames not viewed). Left as frames on purpose: Cards and Sheet Bodies (the library versions have no slots, and the rows inside differ on every screen) and the notification settings rows (already instances of the library Row). Still to do: update component-specs.html and the Component-Specs project doc, which still list them as hand-built.
 - Design QA parity: scoped checks done December 11 and December 14 (see below); a full pass is still open.
 - Open design items from December 16: Figma S7b and S7e differences from the demo. Done in decision 123: Add note button is 44 pt in Figma (Assignment Details and Prototype pages; Proposal "before" frames stay as history); Light accent-text #006642 approved.
 

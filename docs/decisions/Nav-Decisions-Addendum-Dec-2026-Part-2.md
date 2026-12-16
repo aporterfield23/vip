@@ -92,3 +92,4 @@ Continues Nav-Decisions-Addendum-Dec-2026.md (decisions 106–113).
    - **Add note button:** 44 pt tall (Figma updated on Assignment Details and Prototype Light/Dark; the demo was already 44).
    - **Light accent-text colour:** `accentStrong` #006642 approved for green text and glyphs in Light.
    - **Library:** published, and "Update all" run in the screens file (done by Alan).
+   - **Library swap (December 16, 2026):** Separator and Offline Notice instances replace the hand-built copies in the screens file. Cards, Sheet Bodies and the notification settings rows stay as frames or existing Row instances because the library components cannot hold different rows.
