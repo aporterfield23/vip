@@ -102,6 +102,13 @@ Generated from the Figma panels (Light). Lines in brackets are shared components
 - All day, Time Off — Static text (one element)
 - [Tab bar follows]
 
+#### SC1 Schedule – Upcoming – Light – Offline
+- Schedule — Heading
+- Upcoming — Button · Selected — Position: 1 of 2
+- Past 5 days — Button — Position: 2 of 2
+- The app is offline. Last synced on Dec 16, 2026 at 3:42 PM — Static text (one element, announced once when it appears; “Back online” when it clears; not an alert)
+- [Day groups follow as in SC1]
+
 #### SC1 Schedule – Upcoming – Light – Uploading photos
 - Upcoming — Button · Selected — Position: 1 of 2
 - Past 5 days — Button — Position: 2 of 2

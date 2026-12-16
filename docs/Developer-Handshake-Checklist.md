@@ -30,7 +30,6 @@ Status as of December 16, 2026. Renamed from "Developer handoff checklist" on De
 - Device scope: iPhone 13 and later (decision 122). Only 402 × 874 is designed; check layouts at 375 pt (13 mini) and 440 pt (16 Pro Max) wide. iPad and landscape not decided.
 - Confirm number and Confirm email: wrong or expired code, too many attempts, expiry, number or address already in use, and app closed mid-change are not designed (decision 98).
 - The Sign in screen (returning user, SI11) is in the demo and in Figma (Prototype pages).
-- Add receipt screens in Figma lack the "Max 3 receipts allowed" note, the 2 MB line and the updated caption (the demo has them; decision 119).
 
 ## Accessibility
 - **Source of truth:** `docs/accessibility-spec.md` in the repo (https://github.com/aporterfield23/vip/blob/main/docs/accessibility-spec.md). It holds global rules, shared component rules, per-screen VoiceOver reading order by screen code, Dynamic Type, High Contrast and known gaps. It replaces the Figma VoiceOver Specs page (removed December 16, 2026; a restore point "Before removing VoiceOver Specs page" is in the Figma version history).
@@ -64,7 +63,7 @@ Status as of December 16, 2026. Renamed from "Developer handoff checklist" on De
 
 ## Decided December 16 (decision 122)
 - In progress chip = Accent (library). Time Off uses the native date picker. App icon and launch screen use the green VIP logo. iPhone 13 and later. Time Off and Notifications are Phase 1. Offline notice with last-sync time.
-- Design follow-ups: native date picker on TO1b, In progress chip variant, offline notice component, receipt note and 2 MB line in Figma, library components for sheet bodies, cards, separators and notification rows (Alan publishes the library afterwards).
+- Done December 16: receipt note and 2 MB caption in Figma, In progress chips now Accent, SC1 Offline frames, library components for separators, cards, sheet bodies, notification rows and the offline notice, demo offline notice. Waiting on Alan: publish the library, then "Update all" in the screens file; then swap hand-built cards, separators, sheet bodies and notification rows for instances. Still to design: native date picker on TO1b (Figma and demo), app icon and launch screen artwork, layouts at other iPhone sizes.
 
 ## Done this round
 - Library: Sheet Panel, Labelled Text Area, Text Area Compact, Type and Status None, Show Message on Action Sheet Content.

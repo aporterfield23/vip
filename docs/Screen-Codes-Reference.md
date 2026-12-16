@@ -18,7 +18,7 @@ Before December 15 this flow reused S1 to S10 (the Assignment Details codes) and
 
 ## Schedule (prefix SC, December 16, 2026)
 - **List states:** SC1 Schedule – Upcoming (the Full experience frame), SC2 Schedule – Past 5 days.
-- **Variants of SC1:** SC1 Schedule – scrolled, SC1 Schedule – Upcoming – Uploading photos, SC1 Schedule – Upcoming – Upload failed.
+- **Variants of SC1:** SC1 Schedule – scrolled, SC1 Schedule – Upcoming – Uploading photos, SC1 Schedule – Upcoming – Upload failed, SC1 Schedule – Upcoming – Offline (Light and Dark; the offline notice with "Last synced on …", decision 122; the notice appears the same way under the header of every screen).
 - Renamed on the Schedule page and on Prototype – Light and Dark (20 frames). The prototype entry frames "Schedule Light" and "Schedule Dark" keep their names, as other entry frames do.
 
 ## Time Off (prefix TO)

@@ -105,6 +105,7 @@ function render() {
   if (bind) { const el = p.querySelector(`[data-bind="${bind}"]`); if (el) { el.focus(); try { el.setSelectionRange(selStart, selStart); } catch (e) {} } }
   if (S.focusNext) { const el = p.querySelector(`[data-bind="${S.focusNext}"]`); if (el) { el.focus(); el.select && el.select(); } S.focusNext = null; }
   p.setAttribute('data-mode', S.mode);
+  offlineNotice(sc);
   navTitle(); if (typeof sideNote === 'function') sideNote();
   const dd = document.getElementById('jump'); if (dd) dd.value = '';
 }
@@ -145,3 +146,13 @@ function alertBox(title, msg, acts) {
   return `<div class="scrim"></div><div class="alert" role="alertdialog"><div class="b"><h4>${esc(title)}</h4><p>${esc(msg)}</p></div><div class="acts">${acts.map((a) => `<button class="${a.d ? 'd' : ''}" data-act="${a.act}" data-arg="${esc(a.arg ?? '')}">${esc(a.label)}</button>`).join('')}</div></div>`;
 }
 function flash(title, body, act) { S.toast = { title, body, act }; render(); clearTimeout(flash.t); flash.t = setTimeout(() => { S.toast = null; render(); }, 6000); }
+
+// Offline notice (decision 122, PRD 8.16): information only, under the header (and under the pinned segmented control), scrolls with the content.
+const WIFI_SLASH = '<svg viewBox="0 0 24 24" aria-hidden="true" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2.5 9.2a14 14 0 0 1 4.6-2.8M21.5 9.2a14 14 0 0 0-9.5-3.7M5.6 12.7a9.5 9.5 0 0 1 3-1.9M18.4 12.7a9.5 9.5 0 0 0-3.3-2M8.9 16.2a5 5 0 0 1 6.2 0"/><circle cx="12" cy="19.2" r="1" fill="currentColor" stroke="none"/><path d="M4 4l16 16"/></svg>';
+function lastSyncText() { const d = S.lastSync || new Date(); return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) + ' at ' + d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }); }
+function offlineNotice(sc) {
+  if (!S.offline || !S.authed || !sc) return;
+  const html = `<div class="offline" role="status"><span class="offline-ic">${WIFI_SLASH}</span><div><div class="offline-t">The app is offline</div><div class="offline-m">Last synced on ${lastSyncText()}</div></div></div>`;
+  const anchor = sc.querySelector('.pinned') || sc.querySelector('.largetitle') || sc.querySelector('.toolbar'); if (anchor) anchor.insertAdjacentHTML('afterend', html);
+}
+function setOffline(on) { S.offline = on; if (on) S.lastSync = new Date(); const b = document.getElementById('offline'); if (b) { b.setAttribute('aria-pressed', on); b.textContent = on ? 'Go online' : 'Go offline'; } render(); const l = document.getElementById('live'); if (l) l.textContent = on ? 'The app is offline' : 'Back online'; }

@@ -158,6 +158,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('light').onclick = () => { S.appearance = 'System default'; S.demoMode = 'light'; setMode(); render(); };
   document.getElementById('dark').onclick = () => { S.appearance = 'System default'; S.demoMode = 'dark'; setMode(); render(); };
   document.getElementById('restart').onclick = () => resetApp();
+  document.getElementById('offline').onclick = () => setOffline(!S.offline);
   document.getElementById('jump').onchange = (e) => { if (e.target.value) jump(e.target.value); };
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { setMode(); render(); });
   if (location.hash === '#dark') S.demoMode = 'dark';
