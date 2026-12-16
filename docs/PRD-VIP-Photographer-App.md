@@ -583,7 +583,7 @@ Prioritized using MoSCoW:
 
 ## 14. Development
 
-Everything a developer needs, in one place. Start with `HANDSHAKE.md`, then read this PRD for behaviour. Open items before work starts are in the Developer Handshake Checklist. Screen codes (SC1, S4, TO3, TS3, A1d, N4, SI1 and so on) are the same in Figma, the FigJam sitemap, the demo and every document below; the Screen Codes Reference lists them.
+Everything a developer needs, in one place. Start with `HANDSHAKE.md` in the repo, then read this PRD for behaviour. All documents named below are in the repo under `docs/` (index: `docs/README.md`); where a design decision in `docs/decisions/` disagrees with this PRD, the newer decision wins until it is merged here. Open items before work starts are in the Developer Handshake Checklist. Screen codes (SC1, S4, TO3, TS3, A1d, N4, SI1 and so on) are the same in Figma, the FigJam sitemap, the demo and every document below; the Screen Codes Reference lists them.
 
 ### 14.1 Links
 
@@ -595,18 +595,20 @@ Everything a developer needs, in one place. Start with `HANDSHAKE.md`, then read
 | Figma component library (iOS 27 Builder based) | https://www.figma.com/design/UKJs1nj5C7wh3un3tjd4wm |
 | FigJam sitemap (tree of every screen, boxes link to Figma frames) | https://www.figma.com/board/iXfLZYFm7MJKrpjausURbk |
 | Developer instructions (tokens, fonts, Xcode setup, website) | `HANDSHAKE.md` in the repo |
-| This PRD (the project copy is current; the web copy at https://vip-eta-six.vercel.app/prd.html can lag it) | `claude/PRD-VIP-Photographer-App.md` in the project |
-| Component specs (system components mapped to SwiftUI, eight custom components, shared patterns) | https://vip-eta-six.vercel.app/component-specs.html and `claude/Component-Specs.md` in the project |
+| This PRD | https://github.com/aporterfield23/vip/blob/main/docs/PRD-VIP-Photographer-App.md (the web copy at https://vip-eta-six.vercel.app/prd.html is older and should not be used) |
+| Component specs (system components mapped to SwiftUI, eight custom components, shared patterns) | https://vip-eta-six.vercel.app/component-specs.html |
 | Accessibility spec (VoiceOver reading order per screen, global and component rules, Dynamic Type, High Contrast) | https://github.com/aporterfield23/vip/blob/main/docs/accessibility-spec.md |
-| Display settings spec (Increase Contrast, Reduce Transparency, Differentiate Without Color) | `docs/Display-Settings-Spec.md` in the repo |
-| SwiftUI implementation notes and open checks | `ios/IMPLEMENTATION-NOTES.md` in the repo |
-| Backend requirements (screen by screen) and workbook for the backend team | `docs/BACKEND-REQUIREMENTS.md`, `docs/VIP-backend-needs.xlsx` |
+| Display settings spec (Increase Contrast, Reduce Transparency, Differentiate Without Color) | https://github.com/aporterfield23/vip/blob/main/docs/Display-Settings-Spec.md |
+| SwiftUI implementation notes and open checks (Assignment Details header only) | https://github.com/aporterfield23/vip/blob/main/ios/IMPLEMENTATION-NOTES.md |
+| Backend requirements (screen by screen) and workbook for the backend team | https://github.com/aporterfield23/vip/blob/main/docs/BACKEND-REQUIREMENTS.md, https://github.com/aporterfield23/vip/blob/main/docs/VIP-backend-needs.xlsx |
 | Design tokens (source of truth, written by Tokens Studio) | `tokens/tokens.json`; generated Swift in `ios/DesignSystem`, colours in `ios/Assets.xcassets`, fonts in `ios/Fonts` |
-| Design system | `docs/VIP-Design-System.md` in the repo; `claude/VIP-Design-System.md` in the project |
-| Design decisions log (rationale, trade-offs, before and after) | https://vip-eta-six.vercel.app/design-decisions.html; Nav and Flow Map and the decision addenda in the project |
-| Sitemap, screen codes and flow | `claude/Sitemap-VIP-App.md`, `claude/Screen-Codes-Reference.md`, `claude/Nav-and-Flow-Map-VIP-App.md` |
+| Design system | https://github.com/aporterfield23/vip/blob/main/docs/VIP-Design-System.md |
+| Design decisions (87–121 supersede the PRD where they differ; 1–86 are in the Nav and Flow Map) | https://github.com/aporterfield23/vip/blob/main/docs/decisions/ and https://github.com/aporterfield23/vip/blob/main/docs/Nav-and-Flow-Map-VIP-App.md; rationale and screenshots at https://vip-eta-six.vercel.app/design-decisions.html |
+| Sitemap, screen codes and flow | https://github.com/aporterfield23/vip/blob/main/docs/Sitemap-VIP-App.md, https://github.com/aporterfield23/vip/blob/main/docs/Screen-Codes-Reference.md |
 | Usability and HIG evaluation (Figma and demo compared) | https://vip-eta-six.vercel.app/heuristic-evaluation.html |
-| Open items before a developer starts | `claude/Developer-Handshake-Checklist.md` |
+| Open items before a developer starts | https://github.com/aporterfield23/vip/blob/main/docs/Developer-Handshake-Checklist.md |
+| Upload photos four-step flow and Add note (not yet merged into 8.8 and 8.10) | https://github.com/aporterfield23/vip/blob/main/docs/PRD-Addendum-Add-Note-and-SD-Upload-Journeys.md |
+| Library change requests still waiting on the Figma library | https://github.com/aporterfield23/vip/blob/main/docs/Library-Change-Requests.md |
 
 ### 14.2 What a developer can rely on
 

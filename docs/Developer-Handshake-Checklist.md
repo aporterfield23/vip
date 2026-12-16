@@ -13,6 +13,7 @@ Status as of December 16, 2026. Renamed from "Developer handoff checklist" on De
 | 6 | Mark final screens "Ready for dev" in Dev Mode and group them on one page, apart from prototype scaffolding and evidence frames | Designer (restructure is a file-wide change, so not done unasked) | Open |
 | 7 | Code Connect mappings from library components to SwiftUI | Claude, once the library is published and the iOS repo exists | Open |
 | 8 | ~~Put a copy of each screen next to its VoiceOver panel~~ **Closed December 16, 2026.** The VoiceOver Specs page was removed from the Figma screens file. The accessibility spec is now plain text in the repo (`docs/accessibility-spec.md`), so developers do not need Figma access or a paid seat to read it. | Claude | Done |
+| 10 | **Done December 16, 2026:** project docs exported to the repo (`docs/`, `docs/decisions/`), `HANDSHAKE.md` rewritten, `BACKEND-REQUIREMENTS.md` refreshed. Re-export when a project doc changes; the exported copies are snapshots. Not exported: the other PRD addenda (merged into the PRD), pitch deck, case studies. | Claude | Done |
 | 9 | Review the generated per-screen reading order in `docs/accessibility-spec.md` (Part 3) line by line, then test with VoiceOver on a device once the iOS app exists. Only Notifications (A1d, A1d off, N1–N5) is reviewed. | Claude drafts, Designer approves | Open |
 
 ## Assets to supply
@@ -52,6 +53,14 @@ Status as of December 16, 2026. Renamed from "Developer handoff checklist" on De
 - Hand-built pieces (sheet bodies, cards, separators, notification rows) have measurements in the component specs but no library components; sheet bodies cannot be slots in the current Figma API.
 - Design QA parity: scoped checks done December 11 and December 14 (see below); a full pass is still open.
 - Open design items from December 16: Add note button style (34 pt in Figma vs 44 pt target), Figma S7b and S7e differences from the demo, "Light icons #006642" approval.
+
+## Decisions needed from Alan (found in the December 16 developer review)
+- Minimum iOS version, and whether Android is in scope (PRD 8.1 says iOS and Android; designs and SwiftUI notes are iOS only; CI checks iOS 17, the design uses iOS 26/27 components).
+- Phase 1 tab count: Time Off is Phase 2 but the tab bar spec and accessibility spec say 4 tabs. Notification settings is Phase 1 while Notifications is Phase 2.
+- Time zone rule for "midnight on the assignment day" and the early-start rule.
+- Offline behaviour for time events, notes, timesheet edits and time-off requests.
+- Map chooser: PRD says Apple Maps or Google Maps; confirm (implementation notes now follow the PRD).
+- Distribution of an invite-only app (TestFlight, MDM or App Store).
 
 ## Done this round
 - Library: Sheet Panel, Labelled Text Area, Text Area Compact, Type and Status None, Show Message on Action Sheet Content.
