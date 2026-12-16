@@ -119,7 +119,7 @@ From the PRD, still open:
 
 New from this draft:
 10. Is there one existing API for the app, or does it combine several systems (scheduler, VIP Staff Timesheet, photo storage)?
-11. Real-time or polling: does the schedule update by push, or does the app refresh? What does it do when offline (assignments on a shoot with poor signal)?
+11. Real-time or polling: does the schedule update by push, or does the app refresh? What does it do when offline (assignments on a shoot with poor signal)? Decided: the app shows an offline notice and "Last synced on …", so it needs a last-successful-sync time on the client; what queues is open.
 12. Idempotency: can the app safely retry a journey event or a timesheet submit after a lost connection?
 13. Time zone: are all times server-stored in one zone, and does the 14-day time-off window and the midnight rule use the assignment's zone or the photographer's?
 14. Account email and phone changes: who sends the code or link, and what happens to a pending change?
@@ -131,7 +131,7 @@ Check each row in section 4 and each rule in section 6 against the docs, and mar
 
 Added December 16, 2026 (gaps found in a developer review of the docs):
 11. **Time zones.** Which time zone applies to "midnight on the assignment day" (when Start Travel appears), to the 10-minute early-start rule and to time-off dates: the assignment's location, the photographer's device or the scheduler's central time?
-12. **Offline behaviour.** Only Equipment issue reports are decided (queue and send when back online). What happens to Start Travel, Arrived, Start and End taps, notes, timesheet edits and time-off requests with no connection? Timestamps need to be device time at tap, sent later.
+12. **Offline behaviour.** Only Equipment issue reports are decided (queue and send when back online). What happens to Start Travel, Arrived, Start and End taps, notes, timesheet edits and time-off requests with no connection? Timestamps need to be device time at tap, sent later. Decided (decision 122): the app shows "The app is offline" and "Last synced on …", so the client keeps the time of its last successful sync.
 13. **Session and token rules.** Lifetime, refresh, what an expired session looks like on each screen, and how a revoked photographer is signed out.
 14. **Analytics events** for the success metrics (PRD Section 10): names, properties and where they are sent. None are defined.
 15. **Push notifications:** provider, device-token registration, message copy for the five types (see PRD 8.11 and the notification settings), and deep links (which screen opens).

@@ -26,9 +26,9 @@ Read in this order. Everything is in this repo; you do not need Claude or Figma 
 
 ## Scope
 
-The app is a native photographer app for VIP (Visual Image Photography): Sign in and Register (invite only, SMS code), four tabs (Schedule, Time Off, Timesheets, Account), Assignment Details with the whole shoot-day journey, and sheets, menus and alerts. About 100 distinct screens, each in Light and Dark. Phase 1 is the core (no Time Off tab, no QR handoff, no photo upload, no lead notes); Phase 2 adds those. See PRD Section 12.
+The app is a native photographer app for VIP (Visual Image Photography): Sign in and Register (invite only, SMS code), four tabs (Schedule, Time Off, Timesheets, Account), Assignment Details with the whole shoot-day journey, and sheets, menus and alerts. About 100 distinct screens, each in Light and Dark. Devices: iPhone 13 and later. Phase 1 is the core with all four tabs, push notifications, Time Off and an offline notice (no QR handoff, no photo upload, no lead notes); Phase 2 adds those. See PRD Section 12.
 
-Open before you start (details in the checklist): minimum iOS version and Android scope are undecided (CI type-checks for iOS 17; the design uses iOS 26/27 components), the Figma library is not yet published, final screens are not yet marked "Ready for dev", and the date picker and "In progress" chip colour are undecided.
+Open before you start (details in the checklist): minimum iOS version and Android scope are undecided (CI type-checks for iOS 17; the design uses iOS 26/27 components), the Figma library is not yet published, final screens are not yet marked "Ready for dev", and the Time Off screens still need the native date picker redrawn. Decided December 16 (decision 122): In progress chip uses Accent, native date picker, green VIP logo for app icon and launch screen, iPhone 13 and later, Time Off and Notifications in Phase 1, offline notice with "Last synced on …".
 
 Where to find the final screen: the Figma pages Schedule, Assignment Details, Timesheets, Time Off and Account hold the build screens. Sign in and Register, Account sub-screens, Notifications and many sheets exist only on Prototype – Light and Prototype – Dark (use the screen code to find them; the sitemap links each code to its frame).
 

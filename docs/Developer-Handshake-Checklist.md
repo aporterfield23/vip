@@ -55,12 +55,16 @@ Status as of December 16, 2026. Renamed from "Developer handoff checklist" on De
 - Open design items from December 16: Add note button style (34 pt in Figma vs 44 pt target), Figma S7b and S7e differences from the demo, "Light icons #006642" approval.
 
 ## Decisions needed from Alan (found in the December 16 developer review)
-- Minimum iOS version, and whether Android is in scope (PRD 8.1 says iOS and Android; designs and SwiftUI notes are iOS only; CI checks iOS 17, the design uses iOS 26/27 components).
-- Phase 1 tab count: Time Off is Phase 2 but the tab bar spec and accessibility spec say 4 tabs. Notification settings is Phase 1 while Notifications is Phase 2.
+- Minimum iOS version, and whether Android is in scope (PRD 8.1 says iOS and Android; designs and SwiftUI notes are iOS only; CI checks iOS 17, the design uses iOS 26/27 components). Device scope is now iPhone 13 and later (decision 122); confirm whether iPhone SE is in or out.
+- ~~Phase 1 tab count~~ Resolved (decision 122): Time Off and Notifications are Phase 1, four tabs.
 - Time zone rule for "midnight on the assignment day" and the early-start rule.
-- Offline behaviour for time events, notes, timesheet edits and time-off requests.
+- Offline: the notice and "Last synced on …" are decided (decision 122, PRD 8.16). Still open: whether time events, notes, timesheet edits and time-off requests queue and send later.
 - Map chooser: PRD says Apple Maps or Google Maps; confirm (implementation notes now follow the PRD).
 - Distribution of an invite-only app (TestFlight, MDM or App Store).
+
+## Decided December 16 (decision 122)
+- In progress chip = Accent (library). Time Off uses the native date picker. App icon and launch screen use the green VIP logo. iPhone 13 and later. Time Off and Notifications are Phase 1. Offline notice with last-sync time.
+- Design follow-ups: native date picker on TO1b, In progress chip variant, offline notice component, receipt note and 2 MB line in Figma, library components for sheet bodies, cards, separators and notification rows (Alan publishes the library afterwards).
 
 ## Done this round
 - Library: Sheet Panel, Labelled Text Area, Text Area Compact, Type and Status None, Show Message on Action Sheet Content.

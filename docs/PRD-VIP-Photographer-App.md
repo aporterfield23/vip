@@ -4,9 +4,9 @@ Visual Image Photography (VIP) — Photographer Mobile App
 
 **Author:** Alan Porterfield — drafted with Claude
 **Status:** Draft (living document). Change history is in PRD-Changelog.md.
-**Last updated:** December 16, 2026 (decisions 87 to 121 merged; Section 14, Development)
+**Last updated:** December 16, 2026 (decisions 87 to 122; Section 14, Development)
 **Source of truth:** this PRD for requirements; Nav-and-Flow-Map-VIP-App.md and the November addenda for the design decisions log. Decisions 87 to 121 were merged into this PRD on December 16, 2026 (see PRD-Changelog.md); the addenda in `docs/decisions/` keep the rationale. Items still open are marked as such, and Section 14 lists every developer resource.
-**Platforms:** iOS and Android (native or cross-platform, TBD — see Open Questions). Designs are currently iOS-first.
+**Platforms:** iOS and Android (native or cross-platform, TBD — see Open Questions). Designs are currently iOS-first. **Devices (decision 122):** iPhone 13 and later; the minimum iOS version is still open.
 **Priority vs. phase:** P0, P1 and P2 rank importance within the product. Section 12 sets the delivery phase. Where a section ships in a different phase than its label suggests, its heading says so.
 
 ---
@@ -127,9 +127,12 @@ Prioritized using MoSCoW:
 - **Long or scrolling forms (decision 101).** The primary button stays enabled. Tapping it with a problem shows an inline error under every field that needs fixing, scrolls to the first and moves focus to it. Examples: Edit timesheet (both the sheet and the Timesheets tab). Errors then update live as the person fixes them. Disabled buttons are exempt from the 3:1 contrast rule but still need a visible explanation.
 - **Text links.** Text-only buttons (I already have an account, Not now, Resend code, Resend link) are underlined so a link is not marked by colour alone (decision 108). Bordered pill and sheet buttons are not underlined.
 - **Back inside a sheet (decision 109).** A Back button in a sheet header (Image numbers help, the Upload photos steps, the Add receipt and Edit timesheet screens inside the Timesheet sheet) is the same plain chevron as the navigation bar's back button: 44 × 44 pt, primary text colour, no fill or glass.
+- **Offline (decision 122).** When the phone has no connection, every screen below the header shows an offline notice (8.16).
 - **Screen codes (decision 112).** A prefix plus a number is a journey or list state (S Assignment Details, SC Schedule, TO Time Off, TS Timesheets, A Account, SI Sign in, N Notifications); a letter after the number is a sheet, menu or alert opened from that state. One code is one screen, in Figma, the sitemap and this PRD. See `docs/Screen-Codes-Reference.md`.
 
 ### 8.1 Authentication & Access — P0
+
+- **App icon and launch screen (decision 122):** both use the green VIP logo (the same logo as the Welcome screen). The launch screen is static (no animation, no text), in the light and dark appearance.
 
 - App is invite-only: a photographer must receive an invite (code or link) from a scheduler to create an account.
 - Login requires multi-factor authentication (MFA) at every sign-in (decision 118): a photographer who signs out signs back in with email, password and a text-message code, and the sign-out alert says so. The second factor is a verification code sent by text message (SMS) to the photographer's mobile phone; there is no authenticator app option.
@@ -151,7 +154,7 @@ Prioritized using MoSCoW:
 - The Past 5 days list uses the same line items. A past assignment whose photos are not confirmed uploaded shows "Upload photos" (a separate chip appears if the timesheet is also not submitted), or "Upload failed" (red dot) if its last upload failed; one with photos uploaded but the timesheet not submitted shows "Submit timesheet"; one with both done shows "Complete". Tapping a line item opens Assignment Details, where the photographer can upload or re-upload photos.
 - **Scroll behavior:** the title starts as a large "Schedule" title. As the list scrolls, the large title collapses into the standard inline title in the navigation bar and the segmented control stays pinned directly beneath the bar, so the photographer can switch between Upcoming and Past 5 days from anywhere in the list (the Past 5 days dot stays visible). The control sits on the page background with the system scroll-edge effect behind the bar. Engineering builds this with the standard collapsing large-title navigation bar; it is not a custom layout. The design shows the collapsed state as a separate Scrolled screen because a prototype cannot animate scrolling.
 - Tapping a line item pushes the Assignment Details screen (see 8.3).
-- An assignment whose journey is in progress (from Start Travel until the timesheet is submitted) shows a small "In progress" indicator on its line item, so the photographer can find it quickly. There is no persistent "On assignment" bar.
+- An assignment whose journey is in progress (from Start Travel until the timesheet is submitted) shows a small "In progress" chip on its line item, so the photographer can find it quickly. The chip uses the **Accent** colour from the library (decision 122). There is no persistent "On assignment" bar.
 - An assignment whose journey is complete but whose photos are not yet uploaded shows a small "Upload photos" reminder on its line item (see 8.8).
 - **Acceptance criteria:**
   - [ ] Assignments are grouped and sorted by date, then start time.
@@ -429,7 +432,7 @@ Prioritized using MoSCoW:
   - [ ] Notes are timestamped and attributed to the lead photographer who wrote them.
   - [ ] Only users with the lead photographer role see the ability to add a note (regular field photographers do not).
 
-### 8.11 Notifications — P1
+### 8.11 Notifications — P1 (Phase 1)
 
 - Push notifications for: new/changed assignments, approaching assignment start, a reminder to upload photos, sent only if the photographer has logged End Assignment and has not started an upload (see 8.8), confirmation once a timesheet is approved, and a decision on a time-off request (see 8.13).
 - **Notifications settings (Account, A1d):** a pushed screen from Account with an **Allow notifications** switch and, under "What to notify me about", one switch per type: New or changed assignments, Assignment starting soon, Photo upload reminders, Timesheet approved, Time off decisions. If notifications are off in iPhone Settings, the screen shows a "Notifications are off for VIP" card with an Open Settings button, the switches are off and dimmed, and the footnote says to turn them on in iPhone Settings.
@@ -448,12 +451,12 @@ Prioritized using MoSCoW:
   - [ ] An assignment is removed from the photographer's list once it has been accepted by the receiving photographer and is reflected in the schedule for both photographers and the scheduler.
   - [ ] Scheduler is notified when a new photographer has taken the assignment.
 
-### 8.13 Time-Off Requests — P1 (Phase 2)
+### 8.13 Time-Off Requests — P1 (Phase 1)
 
-- Time Off is designed as its own tab in the app from the start. It is a Phase 2 feature, so engineering omits the tab until it enters a sprint; design marks it "Phase 2, not in sprint."
+- Time Off is its own tab in the app and ships in Phase 1 (decision 122; it was Phase 2 before).
 - Photographers can request time off for specific dates directly from the app.
 - **Time Off screen:** the title "Time Off" (tab selected), a green **Request Time Off** button (the single primary), then the photographer's record grouped under **Pending**, **Approved**, **Denied** and **Cancelled** headings. Each entry shows the date or date range, the hours (for example "16 hours"), when it was requested, approved, denied or cancelled, and a status chip (Pending, Approved, Denied, Cancelled). The Cancelled chip has a red dot and the row reads "Cancelled <date>".
-- **Request Time Off sheet:** opened by the Request Time Off button (Cancel at the top left). It has Start date and End date rows, a read-only **Total time off** row (8 hours a day; a single date set to Before Noon or Afternoon is 4 hours), a month calendar like the Timesheets date range picker (only dates within the next 14 days can be selected; past dates, today and later dates are dimmed), a **time-of-day selector below the calendar** (segmented control: **All Day** default, **Before Noon**, **Afternoon**), shown when a single date is selected (when a date range is selected, every day is All Day and the selector is not used), a note ("You can request time off up to 14 days ahead. Your scheduler will approve or deny your request.") and a green **Submit Request** button (the single primary on the sheet). Submitting closes the sheet and adds the request to Pending.
+- **Request Time Off sheet:** opened by the Request Time Off button (Cancel at the top left). It has Start date and End date rows, a read-only **Total time off** row (8 hours a day; a single date set to Before Noon or Afternoon is 4 hours), a **native iOS date picker** (graphical `DatePicker`, decision 122) for the Start date and End date rows; only dates from tomorrow through 14 days ahead can be chosen, and the picker's range is limited to them (the custom month calendar is dropped), a **time-of-day selector below the calendar** (segmented control: **All Day** default, **Before Noon**, **Afternoon**), shown when a single date is selected (when a date range is selected, every day is All Day and the selector is not used), a note ("You can request time off up to 14 days ahead. Your scheduler will approve or deny your request.") and a green **Submit Request** button (the single primary on the sheet). Submitting closes the sheet and adds the request to Pending.
 - A request can only be submitted for a date within the next two weeks (14 days) of the current date; the app does not allow requesting time off further out than that window.
 - A submitted request goes to the scheduler for review. The approve/deny decision itself is made in the scheduler-facing system (see Non-Goals, Section 4) — this app's role is to let the photographer submit the request, reflect its current status, and cancel or withdraw it, not to provide a review/decision UI.
 - A request has four states: **Pending** (submitted, not yet decided), **Approved**, **Denied**, and **Cancelled** (withdrawn or cancelled by the photographer).
@@ -504,6 +507,19 @@ Prioritized using MoSCoW:
   - [ ] Appearance defaults to System default and follows the iPhone's Light or Dark setting until the photographer picks Light or Dark.
   - [ ] The password is masked unless the photographer turns on Show password for that field.
   - [ ] Pen icons, the photo and the Update photo button have VoiceOver labels (for example "Edit phone number"). The Show / Hide password buttons are 44 × 44 pt and announce their state.
+
+### 8.16 Offline notice — P1 (Phase 1; decision 122)
+
+- When the app cannot reach the VIP servers, it tells the photographer: a notice below the header reads **"The app is offline"** with a second line **"Last synced on Dec 16, 2026 at 3:42 PM"** (the date and time of the last successful data sync, in the phone's time zone). The notice stays until the connection returns, then clears itself without a tap. It is information only: no button, no green.
+- It appears on the four tab screens, Assignment Details and the sheets that show server data, so the photographer knows the schedule, timesheets and Time Off list on screen may be out of date.
+- Before the first sync on a new install there is no date; the second line is omitted.
+- What the photographer can still do while offline (queueing journey taps, notes, timesheet edits and time-off requests) is not decided; only Equipment issue reports queue (8.9). The notice therefore does not promise that changes will send later. See Section 11 and backend question 12.
+- **Accessibility:** the notice is one element read as "The app is offline. Last synced on December 16, 2026 at 3:42 PM." It is announced once when it appears (and once when the connection returns: "Back online"); it is not an alert that interrupts. Text meets 4.5:1 in Light, Dark and Increase Contrast; the state is carried by the words and the icon, not by colour alone.
+- **Acceptance criteria:**
+  - [ ] Losing connection shows the notice within a few seconds; regaining it clears the notice.
+  - [ ] The second line shows the last successful sync, not the current time.
+  - [ ] The notice does not cover content or block taps, and scrolls under the header like other content.
+  - [ ] VoiceOver announces the notice once on each change.
 
 ## 9. Key Data Captured Per Assignment
 
@@ -561,7 +577,7 @@ Prioritized using MoSCoW:
 - **SDK chip adapter (Engineering):** Which specific hardware/SDK is VIP standardizing on for iOS and Android? Does it differ by platform?
 - **Android (Design/Engineering):** the PRD scopes iOS and Android, but the designs follow iOS conventions. Decide whether Android gets its own pass (Material patterns for action sheets, menus and toolbars) or a shared cross-platform layer.
 - ~~**MFA method (Engineering/Security):**~~ **Resolved:** SMS (text message) only; there is no authenticator app option (see 8.1). Still open: the sign-in-length and re-authentication policy.
-- **Offline behavior (Engineering):** Photographers are often on location with poor connectivity — do time-tracking events, notes, and photo uploads need to queue and sync when connectivity returns? Decided for Equipment issue reports: they are queued and sent when the connection returns (see 8.9).
+- **Offline behavior (Engineering):** Photographers are often on location with poor connectivity — do time-tracking events, notes, and photo uploads need to queue and sync when connectivity returns? Decided for Equipment issue reports: they are queued and sent when the connection returns (see 8.9). Decided December 16 (decision 122): the app shows an offline notice with the time of the last sync (8.16); what else queues is still open.
 - **Pay rate rules (Finance):** Confirmed that assignment time and travel time are paid at different rates and must be tracked/displayed separately (see 8.4/8.6). Still open: what are the actual rate values, is mileage reimbursed as its own rate on top of travel-time pay, and are any of these rates configurable per photographer or per client organization?
 - ~~**Empty-day display (Design):**~~ **Resolved:** a day with no assignments shows an empty state (see 8.2).
 - ~~**Time-off enforcement (Product):**~~ **Resolved:** It's a flag, not a hard block — the scheduler-facing system surfaces approved time-off so the scheduler knows not to assign that photographer, but scheduling over it is still technically possible (see 8.13).
@@ -578,8 +594,8 @@ Prioritized using MoSCoW:
 - Dependency: SDK/hardware adapter selection (Open Question above) blocks 8.8 design and estimation.
 - Dependency: the leave-by note (8.3, v2 placeholder) depends on the mapping/traffic API decision.
 - Suggested phasing (priority labels in Section 8 rank importance; this list sets delivery order):
-  - **Phase 1 (v1 core):** Auth/MFA/invite-only, weekly schedule view (Upcoming), assignment details, full time/travel tracking, timesheet (time, distance, tolls and receipts), earnings calc feeding timesheet, Timesheets tab, Report issue (Call scheduler, Call account coordinator and Equipment issue with offline queueing), call logging, the Can't attend call action, and Account (profile, appearance, notification settings, sign out).
-  - **Phase 2:** QR code handoff (Sports), SDK photo upload (with the "Uploading photos" status bar, upload reminders and the Past 5 days list), offer assignment, lead photographer notes, notifications, time-off requests, including cancel and withdraw (designed as its own tab; not in sprint until Phase 2).
+  - **Phase 1 (v1 core, four tabs: Schedule, Time Off, Timesheets, Account; decision 122):** Auth/MFA/invite-only, weekly schedule view (Upcoming), assignment details, full time/travel tracking, timesheet (time, distance, tolls and receipts), earnings calc feeding timesheet, Timesheets tab, Report issue (Call scheduler, Call account coordinator and Equipment issue with offline queueing), call logging, the Can't attend call action, Account (profile, appearance, notification settings, sign out), push notifications (8.11), Time Off requests including cancel and withdraw (8.13), and the offline notice (8.16).
+  - **Phase 2:** QR code handoff (Sports), SDK photo upload (with the "Uploading photos" status bar, upload reminders and the Past 5 days list), offer assignment and lead photographer notes. (Notifications and Time Off moved to Phase 1 on December 16, 2026.)
   - **Phase 3 (future milestone):** In-app chat. Photo Data Capture work streams (see PRD-Addendum-Photo-Data-Capture-Work-Streams) ship after Phase 2 as separate streams.
 
 ## 13. Future Milestones
@@ -627,4 +643,4 @@ Everything a developer needs, in one place. Start with `HANDSHAKE.md` in the rep
 
 ### 14.3 What is not ready
 
-Items in the Developer Handshake Checklist: the Figma library is not yet published, the date picker and "In progress" chip colour are undecided, final screens are not yet marked "Ready for dev", Code Connect mappings do not exist, and the minimum iOS version, Android scope, time-zone and offline rules are undecided. Phase 2 and Phase 3 features are designed but out of the first build (Section 12).
+Items in the Developer Handshake Checklist: the Figma library is not yet published, the Time Off request sheet still shows the old custom calendar (the native date picker is decided, not yet drawn), final screens are not yet marked "Ready for dev", Code Connect mappings do not exist, and the minimum iOS version, Android scope, time-zone and offline rules are undecided. Phase 2 and Phase 3 features are designed but out of the first build (Section 12).
