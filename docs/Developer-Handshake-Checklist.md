@@ -49,17 +49,17 @@ Status as of December 16, 2026. Renamed from "Developer handoff checklist" on De
 
 ## Housekeeping
 - Tag design version `design-v1.0` (deferred).
-- Library components now exist for separators, cards, sheet bodies, notification rows and the offline notice (unpublished). After publishing, swap the hand-built copies in the screens for instances; update component-specs.html, which still lists them as hand-built. Sheet Body cannot be a slot in Sheet Panel in the current Figma API.
+- Library components for separators, cards, sheet bodies, notification rows and the offline notice are published and the screens are updated (December 16). Still to do: swap the hand-built copies in the screens for instances; update component-specs.html, which still lists them as hand-built. Sheet Body cannot be a slot in Sheet Panel in the current Figma API.
 - Design QA parity: scoped checks done December 11 and December 14 (see below); a full pass is still open.
-- Open design items from December 16: Add note button style (34 pt in Figma vs 44 pt target), Figma S7b and S7e differences from the demo, "Light icons #006642" approval.
+- Open design items from December 16: Figma S7b and S7e differences from the demo. Done in decision 123: Add note button is 44 pt in Figma (Assignment Details and Prototype pages; Proposal "before" frames stay as history); Light accent-text #006642 approved.
 
 ## Decisions needed from Alan (found in the December 16 developer review)
-- Minimum iOS version, and whether Android is in scope (PRD 8.1 says iOS and Android; designs and SwiftUI notes are iOS only; CI checks iOS 17, the design uses iOS 26/27 components). Device scope is now iPhone 13 and later (decision 122); iPhone SE is out.
+- ~~Minimum iOS version~~ Resolved (decision 123): iOS 27. Still open: whether Android is in scope (PRD 8.1 says iOS and Android; designs and SwiftUI notes are iOS only). Device scope is now iPhone 13 and later (decision 122); iPhone SE is out.
 - ~~Phase 1 tab count~~ Resolved (decision 122): Time Off and Notifications are Phase 1, four tabs.
 - Time zone rule for "midnight on the assignment day" and the early-start rule.
 - Offline: the notice and "Last synced on …" are decided (decision 122, PRD 8.16). Still open: whether time events, notes, timesheet edits and time-off requests queue and send later.
 - Map chooser: PRD says Apple Maps or Google Maps; confirm (implementation notes now follow the PRD).
-- Distribution of an invite-only app (TestFlight, MDM or App Store).
+- ~~Distribution~~ Resolved (decision 123): MDM. Still open: which MDM product and how apps and accounts are provisioned and revoked.
 
 ## Decided December 16 (decision 122)
 - In progress chip = Accent (library). Time Off uses the native date picker. App icon and launch screen use the green VIP logo. iPhone 13 and later. Time Off and Notifications are Phase 1. Offline notice with last-sync time.

@@ -139,4 +139,4 @@ Added December 16, 2026 (gaps found in a developer review of the docs):
 17. **Photo upload:** chip adapter SDK, categories by assignment type (SD upload addendum, `docs/PRD-Addendum-Add-Note-and-SD-Upload-Journeys.md`), where files go and how an upload is confirmed.
 18. **Pay periods and rates:** weekly pay periods are an assumption; real rates, whether the rounded 15-minute time is paid, and the payment statement PDF source.
 19. **Real phone numbers** for the scheduler and account coordinator (placeholders in the designs), and whether the number differs by time zone or by assigned person.
-20. **Distribution:** how an invite-only app is distributed (TestFlight, MDM or App Store) and how invites are issued and revoked.
+20. **Distribution:** distribution is through MDM (decision 123); still open: which MDM product, and how accounts are provisioned and revoked.

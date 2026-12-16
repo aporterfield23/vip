@@ -93,10 +93,10 @@ Use `.buttonStyle(.bordered)` with `.tint(Color.Brand.accentStrong)` and do not 
 
 ## Open checks before building
 
-1. Minimum iOS version. CI type-checks the generated Swift for iOS 17 (`check-ios`), while the Figma kit is iOS 27 Builder. Features marked iOS 26+ above need availability checks, or a decision to raise the target.
+1. Minimum iOS version: decided, iOS 27 (decision 123), so no availability checks are needed for iOS 26+ features. CI (`check-ios`) still type-checks for iOS 17.0 because the macos-15 runner may not ship an iOS 27 SDK; raise the target to 27.0 in `.github/workflows/tokens.yml` when it does.
 2. Whether `.borderedProminent` keeps a white label in Dark and in Increase Contrast, or whether the system picks its own label colour. Setting `.foregroundStyle(Color.Brand.onAccent)` removes the doubt.
 3. The `OnAccent` fix for Dark + Increase Contrast (decision 8).
-4. `accentStrong` instead of `accent` for glyphs (confirm with Alan).
+4. `accentStrong` instead of `accent` for glyphs: approved by Alan (decision 123).
 5. Back button approach (decision 9).
 6. Dynamic Type at the largest accessibility sizes for the primary row, the two-button row and the pinned header. Not tested in the demo or Figma.
 7. VoiceOver order and labels for the header (primary row, More menu, tabs). Not tested.
