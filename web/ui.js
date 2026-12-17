@@ -129,7 +129,7 @@ function uploadBar() {
   return `<button class="upbar" data-act="openAsg" data-arg="${S.upload.id}"><div class="t-sub" style="font-weight:600">${S.upload.failed ? 'Upload failed · tap to try again' : 'Uploading photos'}</div><div class="progress"><i style="width:${S.upload.pct}%"></i></div></button>`;
 }
 function toastHtml() { return S.toast ? `<button class="toast" data-act="toast"><span class="app">VIP</span><span style="flex:1"><div class="t-sub" style="font-weight:600">${esc(S.toast.title)}</div><div class="t-foot sec">${esc(S.toast.body)}</div></span><span class="t-foot sec">now</span></button>` : ''; }
-function overlayHtml() { return S.overlay ? OVERLAYS[S.overlay.n](S.overlay) : ''; }
+function overlayHtml() { return S.overlay ? (S.overlay.under ? OVERLAYS[S.overlay.under.n](S.overlay.under) + OVERLAYS.discard() : OVERLAYS[S.overlay.n](S.overlay)) : ''; }
 const open = (n, o = {}) => { S.overlay = { n, ...o }; render(); };
 const closeOverlay = () => { S.overlay = null; render(); };
 const push = (n, o = {}) => { S.stacks[S.tab].push({ n, ...o }); S.overlay = null; render(); document.getElementById('screen').scrollTop = 0; };
@@ -139,8 +139,8 @@ function sheet(title, body, o = {}) {
   <div class="sh-bar">${o.backAct ? `<button class="circle-btn" data-act="${o.backAct}" aria-label="Back">${I.back}</button><span style="width:16px"></span>` : o.noCancel ? '<span class="spacer" style="width:60px"></span>' : `<button class="text-btn" data-act="${o.cancelAct || 'close'}">${o.cancelLabel || 'Cancel'}</button>`}<div class="t">${esc(title)}</div>${o.trail || '<span style="width:60px"></span>'}</div>
   <div class="sh-body">${body}</div>${o.foot ? `<div class="sh-foot">${o.foot}</div>` : ''}</div>`;
 }
-function actionSheet(title, msg, items, keepLabel) {
-  return `<div class="scrim" data-act="close"></div><div class="asheet" role="dialog"><div class="grp">${title ? `<div class="h"><b>${esc(title)}</b>${esc(msg || '')}</div>` : ''}${items.map((i) => `<button class="${i.d ? 'd' : ''}" data-act="${i.act}" data-arg="${esc(i.arg ?? '')}">${esc(i.label)}${i.sub ? `<small>${esc(i.sub)}</small>` : ''}</button>`).join('')}</div><button class="cancel" data-act="close">${keepLabel || 'Cancel'}</button></div>`;
+function actionSheet(title, msg, items, keepLabel, cancelAct) {
+  return `<div class="scrim" data-act="${cancelAct || 'close'}"></div><div class="asheet" role="dialog"><div class="grp">${title ? `<div class="h"><b>${esc(title)}</b>${esc(msg || '')}</div>` : ''}${items.map((i) => `<button class="${i.d ? 'd' : ''}" data-act="${i.act}" data-arg="${esc(i.arg ?? '')}">${esc(i.label)}${i.sub ? `<small>${esc(i.sub)}</small>` : ''}</button>`).join('')}</div><button class="cancel" data-act="${cancelAct || 'close'}">${keepLabel || 'Cancel'}</button></div>`;
 }
 function alertBox(title, msg, acts) {
   return `<div class="scrim"></div><div class="alert" role="alertdialog"><div class="b"><h4>${esc(title)}</h4><p>${esc(msg)}</p></div><div class="acts">${acts.map((a) => `<button class="${a.d ? 'd' : ''}" data-act="${a.act}" data-arg="${esc(a.arg ?? '')}">${esc(a.label)}</button>`).join('')}</div></div>`;

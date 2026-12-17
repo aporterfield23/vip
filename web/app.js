@@ -74,7 +74,9 @@ const ACT = {
   equip: () => { F.eqDesc = ''; F.eqType = 'Camera'; F.photoCount = 0; F.photoMB = 0; open('equip'); },
   eqType: (t) => { F.eqType = t; render(); }, eqClear: () => { F.photoCount = 0; F.photoMB = 0; render(); },
   eqPhotos: () => document.getElementById('eqFile').click(),
-  sendEquip: () => open('equipSent'),
+  sendEquip: () => { closeOverlay(); flash('Report sent', 'Your coordinator has been notified.', 'none'); },
+  askDiscard: () => { const o = S.overlay; const dirty = o.n === 'equip' ? ((F.eqDesc || '').trim() || F.photoCount) : o.n === 'note' ? (F.noteText || '').trim() : o.n === 'reqTO' ? !!F.toStart : false; if (dirty) { S.overlay = { n: 'discard', under: o }; render(); } else closeOverlay(); },
+  keepEditing: () => { S.overlay = S.overlay.under; render(); }, doDiscard: () => closeOverlay(),
   // time off
   reqTO: () => { F.toStart = ''; F.toEnd = ''; F.toPart = 'All Day'; F.toActive = 'start'; F.toMonth = ''; open('reqTO'); },
   toActive: (k) => { F.toActive = k; F.toMonth = ''; render(); },
