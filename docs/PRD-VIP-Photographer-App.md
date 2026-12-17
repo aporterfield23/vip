@@ -187,7 +187,7 @@ Prioritized using MoSCoW:
   - At the top: a small, tappable, real QR code (Sports assignments only; shown in every status; tapping opens a larger sheet).
   - Client name (first row, labeled Client).
   - Date and times.
-  - Location, with an icon showing it is tappable. Tapping opens an action sheet titled Open in Maps with Apple Maps, Google Maps and Cancel (decision 124). The chosen app opens with the address; if it is not installed, its App Store page opens.
+  - Location, with an icon showing it is tappable. The first tap opens an action sheet titled Open in Maps with Apple Maps, Google Maps and Cancel (decision 124). The app remembers the choice (decision 125): the chosen app opens with the address, and later taps open it directly. If the chosen app is not installed, its App Store page opens so the photographer can download it.
   - Meeting location (for example, Main Entrance).
   - **People, in two cards with no headings (decision 104):** the first holds the lead photographer and the other photographers, the second the client contact and the account manager (16 pt between the cards). Each row has the name as the title, "Role · phone number" as the subtitle in the secondary text colour, and a trailing phone symbol. The whole row is one `tel:` link that opens the Phone app, at least 56 pt tall, with the VoiceOver label "Call <name>, <role>, <number>". The numbers are not styled as links; the symbol, not colour, marks the row as a call.
 - **Notes segment:** free-form text and images added by schedulers and lead photographers for information unique to the assignment (for example, a detailed property map showing where the meeting location sits). Images need alt text. Only lead photographers can add notes; other photographers see notes read-only.
@@ -555,7 +555,7 @@ Prioritized using MoSCoW:
 
 ## 11. Open Questions
 
-- **Assignment Details content:** where are note images stored and what size limits apply? Should the app remember the chosen map app or ask every time (current design asks every time)?
+- **Assignment Details content:** where are note images stored and what size limits apply? How does a photographer change the remembered map app (decision 125 says the app remembers the choice but does not yet say where to change it)?
 - ~~**Previous / next order:**~~ **Resolved:** the chevrons move through the Past 5 days list followed by the Upcoming list in Schedule order, include approved Time Off entries, and skip days with no assignments (see 8.3). The Time Off detail screen is designed (see 8.13).
 - ~~**Distance capture method (Engineering):**~~ **Resolved (updated):** v1 uses a distance-only API estimate between the two addresses, with a manual fallback when it fails, and travel time from the Start Travel and Confirm Arrival taps rounded up to 15 minutes; both are editable with a reason (see 8.4). GPS tracking or a mapping API for travel time is deferred to a future milestone (see Section 13). Still open: the distance API provider and cost.
 - ~~**Leave-by note:**~~ **Resolved for scope:** shown in designs as a v2 placeholder; not in v1. Engineering to decide the traffic API and the trip start point when it is scoped (see Section 13).
