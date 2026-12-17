@@ -930,9 +930,13 @@ Action sheet. Only the sheet is exposed; the screen behind it is hidden from Voi
 - 1 of 4 photos attached, 2.1 MB of 20 MB · tap to review or delete — Static text · one element — Reads label first, then value
 - Send report — Button
 
-#### S5d Equipment issue sent – alert – Light
-- Report sent, Your equipment coordinator has been notified. — Static text · one element — Reads label first, then value
-- OK — Button
+#### S5d Equipment issue sent – banner – Light
+- Report sent, Your coordinator has been notified. — Static text · one element — Reads label first, then value; announced when it appears (status, focus does not move); clears itself after a few seconds
+
+#### S5e Discard changes – action sheet – Light
+- Discard changes? — Static text (sheet title)
+- Discard Changes — Button (destructive)
+- Keep Editing — Button (cancel)
 
 #### S4i Timesheet sheet – Light
 - Cancel — Button
@@ -1003,8 +1007,8 @@ Action sheet. Only the sheet is exposed; the screen behind it is hidden from Voi
 #### S2b Can't attend – action sheet – Light
 - Can't attend this assignment? — Static text
 - Call your scheduler as soon as you can so this assignment can be reassigned. — Static text
-- Call (888) 555-0142 — Static text
-- Cancel — Static text
+- Call scheduler — Button
+- Cancel — Button
 
 #### S2c Start travel – confirm sheet – Light
 - Cancel — Button

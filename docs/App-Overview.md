@@ -42,13 +42,13 @@ A "design" is one screen state. Each is drawn twice (Light and Dark), so the fra
 | Figma page | Designs | Frames (Light + Dark) | Of which sheets, menus and alerts |
 |---|---|---|---|
 | Schedule | 6 | 12 | 0 |
-| Assignment Details (includes Add note and Upload photos) | 59 | 118 | 22 |
+| Assignment Details (includes Add note and Upload photos) | 60 | 120 | 22 |
 | Timesheets | 13 | 26 | 4 |
 | Time Off | 8 | 16 | 3 |
 | Account (includes Notifications and Maps) | 22 | 44 | 2 |
 | Sign in | 12 | 24 | 0 |
 | App icon and launch screen | 1 | 2 | 0 |
-| **Total to build from** | **121** | **242** | **31** |
+| **Total to build from** | **122** | **244** | **31** |
 
 The sheets, menus and alerts column counts frames named as a sheet, menu or alert, plus the Account sign-out alert. Banners and reminders (S4b, S4l) are counted as screens.
 

@@ -3,6 +3,7 @@
 Moved out of the PRD header on November 17, 2026 so the PRD opens with a clean status line. Newest first. Decision numbers refer to the decisions log in Nav-and-Flow-Map-VIP-App.md and the November and December addenda.
 
 ## December 17
+- **Decision 127:** Report sent is a banner (was an alert); Cancel on a sheet with unsaved input asks "Discard changes?"; Can't attend offers a single Call scheduler action. Figma: S5d banner, S5e added (122 designs, 244 frames).
 - **Decision 126:** Maps row under Account, App settings, and a pushed Maps screen (A1e) to change the remembered map app. Figma: row on 22 Account frames, A1e added; demo and docs updated; screen counts now 121 designs (242 frames).
 - **Decision 125:** the app remembers the chosen map app; if it is not installed, the App Store opens. Where to change it: Account, Maps row (decision 126). PRD 8.3 and Open Questions, Nav and Flow Map and the checklist updated.
 - **Decision 124:** the map app chooser (Location row, Start travel map icon) is an action sheet titled Open in Maps, not a centered dialog. S3b rebuilt in Figma; PRD 8.3, Nav and Flow Map and the accessibility spec updated.

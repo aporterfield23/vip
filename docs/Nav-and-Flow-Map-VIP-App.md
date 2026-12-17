@@ -41,7 +41,7 @@ Schedule tab
    ├─ Action sheet: Can't attend (call scheduler)
    ├─ Sheet: Timesheet (logged times and distance pre-populated; Travel after assignment must be entered before Submit works; add tolls and receipts; Edit → Edit timesheet pushed inside the sheet, with Photography time editable before submission and a required note, decision 114; Submit Timesheet)
    ├─ Action sheet: Report issue (Call scheduler · Call account coordinator · Equipment issue)
-   │  └─ Equipment issue → Sheet: Equipment issue form (type, description, optional photos from the system picker) → Alert: Report sent
+   │  └─ Equipment issue → Sheet: Equipment issue form (type, description, optional photos from the system picker) → Banner: Report sent (decision 127); Cancel with input entered → Action sheet: Discard changes?
    ├─ Sheet: Add note (P1, lead role only)
    ├─ Sheet: Offer assignment (P2, permission only, before the assignment day)
    └─ Photo upload: progress shown on the Details screen
@@ -114,7 +114,7 @@ Logged timestamps appear as a list from Start Travel onward.
 ## Can't attend action sheet
 
 - Native iOS action sheet, not destructive styling.
-- Message: call your scheduler so the assignment can be reassigned. Actions: "Call (888) 555-0142" (placeholder, central time) (tel: link opens the Phone app with the number filled in) and Cancel.
+- Message: call your scheduler so the assignment can be reassigned. Actions: **Call scheduler** (decision 127; same wording as Report issue; placeholder number (888) 555-0142, central time; tel: link opens the Phone app with the number filled in) and Cancel.
 - Available until Start Assignment is logged.
 
 ## Report issue action sheet
@@ -128,7 +128,7 @@ Logged timestamps appear as a list from Start Travel onward.
 
 - Sheet with Cancel at the top left and title "Equipment issue". Caption says the equipment coordinator is notified as soon as it is sent.
 - Fields: What equipment? chips (Camera, Lens, Lighting, Other), Description, Photos (optional, up to 4 photos, 20 MB in total, iOS system photo picker; photos are compressed on the phone to fit, an error shows if the selection is over the limit, and any photo can be deleted before sending), green Send report (disabled until a type and a description are entered).
-- After Send report: the sheet closes and a native alert shows "Report sent" (OK): "Your equipment coordinator has been notified."
+- After Send report: the sheet closes and a banner shows "Report sent": "Your coordinator has been notified." It clears itself (decision 127). Cancel with a description or photos entered asks "Discard changes?" first.
 - No connection: the report and photos are queued and sent when the connection returns.
 - The equipment coordinator follows up with the photographer directly (channel to be decided).
 
@@ -147,8 +147,8 @@ Logged timestamps appear as a list from Start Travel onward.
 3. Run an assignment: the journey table above, including the Start travel and Travel log sheets, and Skip upload for now when there is no time to upload before the next assignment.
 4. Timesheet: Timesheet sheet from Details, from Confirm Arrival onward. Before End Assignment: add tolls, correct travel, save (no Submit). After End Assignment: the full timesheet (Photography time, Travel after assignment) can be edited, saved and submitted (decision 119, PRD 8.5).
 5. Upload photos: from End Assignment, right after End Assignment; reminder until confirmed.
-6. Report a problem: Details, Report issue, then Call scheduler (delay or no-show), Call account coordinator (client issue) or Equipment issue (form, Send report, "Report sent").
-7. Can't attend: Details, Can't attend, action sheet, tap the number to call.
+6. Report a problem: Details, Report issue, then Call scheduler (delay or no-show), Call account coordinator (client issue) or Equipment issue (form, Send report, "Report sent" banner).
+7. Can't attend: Details, Can't attend, action sheet, Call scheduler.
 8. Review earnings: Timesheets tab; pending versus approved visually distinct; pay categories never blended.
 9. Request time off (Phase 2): Time Off tab, Request Time Off, status.
 10. Re-upload from a past day: Details, up chevron back through the Past 5 days, open the assignment, Upload again.

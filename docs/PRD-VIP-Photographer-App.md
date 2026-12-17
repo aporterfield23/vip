@@ -90,7 +90,7 @@ Notes:
 - If I'm running late or the lead photographer doesn't show up, I want to call my scheduler in one tap from the assignment (Report issue → Call scheduler).
 - If I have a problem with the client, I want to call the account coordinator in one tap from the assignment.
 - If my equipment fails, I want to report it in the app, with up to 4 photos if useful, so the equipment coordinator is notified and can follow up with me, even if I have no connection at the moment.
-- If I can't attend an assignment at all, I want a "Can't attend" action before I start the assignment that shows the scheduler's phone number so I can tap it and call. The call itself is not something I do in the app.
+- If I can't attend an assignment at all, I want a "Can't attend" action before I start the assignment that offers a Call scheduler button so I can call in one tap. The call itself is not something I do in the app.
 - If I have permission, I want to offer my assignment to another eligible photographer before the day of the assignment, so coverage isn't blocked on the scheduler.
 - I want to log in with an invite code and multi-factor authentication, since this app is not publicly available.
 - I want to request time off for specific upcoming dates so the scheduler knows when I'm unavailable before assigning me.
@@ -126,6 +126,7 @@ Prioritized using MoSCoW:
 - **Short forms (decision 101).** A form whose fields are all visible without scrolling (roughly one to three fields) keeps its primary button disabled until the required input is valid, and a live hint or requirements list under the field says why. Examples: Edit phone number, the other Profile edits, Create account, Change password, verification codes, sign-in, Equipment issue, Request Time Off, Date range, Travel log edit, Add note.
 - **Long or scrolling forms (decision 101).** The primary button stays enabled. Tapping it with a problem shows an inline error under every field that needs fixing, scrolls to the first and moves focus to it. Examples: Edit timesheet (both the sheet and the Timesheets tab). Errors then update live as the person fixes them. Disabled buttons are exempt from the 3:1 contrast rule but still need a visible explanation.
 - **Text links.** Text-only buttons (I already have an account, Not now, Resend code, Resend link) are underlined so a link is not marked by colour alone (decision 108). Bordered pill and sheet buttons are not underlined.
+- **Discard changes (decision 127).** Cancel on a sheet that has unsaved input (Equipment issue with a description or photos, Add note with text, Request Time Off with a start date) opens an action sheet "Discard changes?" with a red **Discard Changes** and **Keep Editing**. Cancel on an untouched sheet just closes it. Back inside a sheet (below) does not ask.
 - **Back inside a sheet (decision 109).** A Back button in a sheet header (Image numbers help, the Upload photos steps, the Add receipt and Edit timesheet screens inside the Timesheet sheet) is the same plain chevron as the navigation bar's back button: 44 × 44 pt, primary text colour, no fill or glass.
 - **Offline (decision 122).** When the phone has no connection, every screen below the header shows an offline notice (8.16).
 - **Screen codes (decision 112).** A prefix plus a number is a journey or list state (S Assignment Details, SC Schedule, TO Time Off, TS Timesheets, A Account, SI Sign in, N Notifications); a letter after the number is a sheet, menu or alert opened from that state. One code is one screen, in Figma, the sitemap and this PRD. See `docs/Screen-Codes-Reference.md`.
@@ -386,7 +387,7 @@ Prioritized using MoSCoW:
   - **Over the limit:** if more than 4 photos are selected, or the photos are still over 20 MB in total after compression, the photographer sees an error on the row (for example "These photos are over the 20 MB limit. Remove a photo to continue.") and Send report stays disabled until the selection fits. The error appears at selection time, not after the photographer taps Send report.
   - **Delete before sending:** the review lists each attached photo with a delete control, and the photographer can remove any or all of them (or add others, up to 4) before tapping Send report. Once the report is sent, photos cannot be changed.
 - A green **Send report** button (the single primary on the sheet), disabled until an equipment type and a description are entered. Photos are never required.
-- On send, the app creates the report (assignment, photographer, equipment type, description, photos, timestamp) and notifies the equipment coordinator. The sheet closes and a native iOS alert shows "Report sent" / "Your equipment coordinator has been notified." with one OK button.
+- On send, the app creates the report (assignment, photographer, equipment type, description, photos, timestamp) and notifies the equipment coordinator. The sheet closes and a banner under the status bar says "Report sent" / "Your coordinator has been notified." It clears itself after a few seconds; there is no OK button (decision 127: a success message is not an alert).
 - Equipment issues are not treated as emergencies: the lead photographer carries backup equipment, so there is no urgent or "blocking" option on the form and no scheduler alert or assignment flag. If the problem puts the assignment at risk, the photographer uses Call scheduler.
 - The equipment coordinator follows up with the photographer directly, and is expected to respond the same day. The app shows no follow-up in v1 (see Section 11 for the channel).
 - **No connection:** Send report still works. The report and its photos are saved on the phone and sent automatically when the connection returns, and the alert says it will send when the photographer is back online (there is no separate screen for this state in the designs; engineering decides how the queued state is shown). Call options need the phone network, not a data connection.
@@ -405,16 +406,17 @@ Prioritized using MoSCoW:
   - [ ] Selected photos are compressed on the device to fit the 20 MB total.
   - [ ] If more than 4 photos are selected, or the total is still over 20 MB after compression, an error is shown on the Photos row and Send report is disabled until the selection fits.
   - [ ] The photographer can delete any attached photo (and add others, up to 4) before sending; photos cannot be changed after the report is sent.
-  - [ ] Sending creates the report, notifies the equipment coordinator, shows the "Report sent" alert and does not change the assignment's status.
+  - [ ] Sending creates the report, notifies the equipment coordinator, shows the "Report sent" banner and does not change the assignment's status.
   - [ ] With no connection, the report and photos are queued on the device and sent automatically when the connection returns.
+  - [ ] Cancel on Equipment issue with a description or photos entered shows "Discard changes?" (Discard Changes, Keep Editing); Cancel on an empty form closes it.
   - [ ] Add note has no Equipment issue or Location issue tags; equipment problems are reported only through Report issue.
 
 **Can't attend (call the scheduler)**
 
 - "Can't attend" is a secondary action on the Assignment Details screen. It is available only before the photographer has started the assignment (until Start Assignment is logged).
-- Tapping it opens a native action sheet with a message telling the photographer to call the scheduler so the assignment can be reassigned, the scheduler's phone number, and Cancel. Designs use a placeholder central-time scheduling line, (888) 555-0142, until the real number is supplied.
-- Tapping the phone number opens the Phone app with the number already entered; the photographer places the call.
-- The app does not create a report, send a push notification or change the assignment's status; it only logs that the number was tapped (see Call logging). The scheduler cancels or reassigns in the scheduler-facing system.
+- Tapping it opens a native action sheet with a message telling the photographer to call the scheduler so the assignment can be reassigned, a single **Call scheduler** action, and Cancel (decision 127; the same wording as Report issue). The number is not shown in the sheet; the Phone app shows it when the call starts. Designs use a placeholder central-time scheduling line, (888) 555-0142, until the real number is supplied.
+- Tapping Call scheduler opens the Phone app with the number already entered; the photographer places the call.
+- The app does not create a report, send a push notification or change the assignment's status; it only logs that Call scheduler was tapped (see Call logging). The scheduler cancels or reassigns in the scheduler-facing system.
 - **Acceptance criteria:**
   - [ ] Can't attend is shown on Scheduled and Active assignments only until Start Assignment is logged, and is not shown after.
   - [ ] The action sheet shows a call-the-scheduler message and a tappable scheduler phone number.

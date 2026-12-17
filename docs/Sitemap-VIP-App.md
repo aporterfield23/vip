@@ -1,6 +1,6 @@
 # VIP Photographer App: sitemap (December 17, 2026)
 
-The sitemap is a FigJam board laid out as a left-to-right tree: the app root, then the four tabs plus Sign in, then one horizontal band per tab. Each box carries its screen code and links to its canonical Figma frame on a page under READY FOR DEV (96 of 102 boxes, retargeted December 17 from the Prototype copies; S6c, S6e, S8c and S8e link to their frames in the Reference page because they repeat S2c and S3c; the app root and the five entry and tab boxes have no frame). Screens are green, sheets and menus amber, alerts red, tabs and root dark green.
+The sitemap is a FigJam board laid out as a left-to-right tree: the app root, then the four tabs plus Sign in, then one horizontal band per tab. Each box carries its screen code and links to its canonical Figma frame on a page under READY FOR DEV (97 of 103 boxes, retargeted December 17 from the Prototype copies; S6c, S6e, S8c and S8e link to their frames in the Reference page because they repeat S2c and S3c; the app root and the five entry and tab boxes have no frame; S5e Discard changes added December 17). Screens are green, sheets and menus amber, alerts red, tabs and root dark green.
 
 **FigJam board:** https://www.figma.com/board/iXfLZYFm7MJKrpjausURbk
 **Journey states (Figma):** page "Assignment Journey – states" in the screens file (https://www.figma.com/design/JwPYZIyCV0DVkTjrR6EuCs/), now under the REFERENCE divider because it is an overview diagram, not a screen to build from. Light only; Dark is on the Assignment Details page.
