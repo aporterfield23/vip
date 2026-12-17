@@ -9,6 +9,7 @@ Screen codes (SC1, S4, TO3, TS3, A1d, N4, SI1 …) match `docs/` and the Figma f
 1. Read **Global rules** and **Shared components** once. They apply everywhere.
 2. For a screen, find its code in **Per-screen reading order** (Part 3). Each entry is the order VoiceOver visits elements, with role, state, value and hint.
 3. Anything not listed on a screen follows the global rules.
+4. Part 3 lists build screens only: the frames on the Figma pages under READY FOR DEV (plus the High Contrast panels in Part 4). Frames with the same layout as a listed screen are not repeated. Read them as: S6c and S8c as S2c; S6e and S8e as S3c; Add note – Notes (lead) as S4 Arrived – Notes tab; S4h as S2b; TO3, TO3c and TO5 single-day variants as TO3, TO3b/TO3c and TO5 (the date line reads one date); the other TS6 paid entries as TS6 Paid entry – Elk Grove (employer name differs); TS3 Paid – last year as TS3 Paid – year to date; old Account scrolled as A1b. The Launch screen has no reading order yet (static, not interactive).
 
 Status and trust level:
 - Hand-verified: Notifications (A1d, A1d off, N1–N5), Part 1 and Part 2 rules.
@@ -308,19 +309,6 @@ Generated from the Figma panels (Light). Lines in brackets are shared components
 - Sign out — Button
 - [Tab bar follows]
 
-#### Account scrolled – Light
-- Update photo — Button
-- Name, Jordan Ellis — Static text (one element)
-- Job title, Event Photographer — Static text (one element)
-- Phone number, (312) 555-0148 — Static text (one element)
-- Email, jordan.ellis@example.com — Static text (one element)
-- Address, 2418 N Lincoln Ave, Chicago, IL 60614 — Static text (one element)
-- Password, •••••••••• — Static text (one element)
-- Alerts and reminders, Notifications — Static text (one element)
-- System default, Appearance — Static text (one element)
-- Sign out — Button
-- [Tab bar follows]
-
 #### S1 Scheduled – before assignment day – Light
 - [Assignment header: Back, Previous assignment, Next assignment, Title heading]
 - Can’t attend — Button
@@ -475,7 +463,7 @@ Generated from the Figma panels (Light). Lines in brackets are shared components
 - Add note — Button
 - [Tab bar follows]
 
-#### S4 Arrived – Schedule – Light
+#### S4 Arrived – Schedule tab – Light
 - [Assignment header: Back, Previous assignment, Next assignment, Title heading]
 - Start Assignment — Button
 - [More actions button]
@@ -621,16 +609,6 @@ Generated from the Figma panels (Light). Lines in brackets are shared components
 - Type both numbers into the Team log, then tap Save team., Enter the range — Static text (one element)
 - Meeting location, Main Entrance, by the trophy case — Static text (one element)
 - [Team contacts: 5 buttons "Name, Role", value = phone number, hint "Calls Name"]
-
-#### TO3 Approved single day – Light
-- [Assignment header: Back, Previous assignment, Next assignment, Title heading]
-- Date, Friday, Oct 9, 2026 — Static text (one element)
-- Time of day, All day — Static text (one element)
-- Total time off, 8 hours — Static text (one element)
-- Requested, Thursday, Oct 1, 2026 — Static text (one element)
-- Approved, Friday, Oct 2, 2026 — Static text (one element)
-- Cancel Time Off — Button
-- [Tab bar follows]
 
 #### S4a More menu open – Light
 - [Assignment header: Back, Previous assignment, Next assignment, Title heading]
@@ -960,12 +938,6 @@ Generated from the Figma panels (Light). Lines in brackets are shared components
 - Report sent, Your equipment coordinator has been notified. — Static text · one element — Reads label first, then value
 - OK — Button
 
-#### S4h Can’t attend – action sheet – Light
-- Can't attend this assignment? — Static text
-- Call your scheduler as soon as you can so this assignment can be reassigned. — Static text
-- Call (888) 555-0142 — Static text
-- Cancel — Button
-
 #### S4i Timesheet sheet – Light
 - Cancel — Button
 - Edit — Button
@@ -1138,18 +1110,6 @@ Generated from the Figma panels (Light). Lines in brackets are shared components
 - Timesheets — Tab · Button — Position: tab 3 of 4
 - Account — Tab · Button — Position: tab 4 of 4
 
-#### S6c Start travel – confirm sheet – Light
-- Cancel — Button
-- Edit — Button
-- Start travel — Static text
-- You are leaving your assignment. Tap Edit to change the start address. — Static text
-- 1 Redhawk Way, Naperville, IL, Edit · your current assignment — Static text · one element — Reads label first, then value
-- 450 Maple Ave, Aurora, IL, Next: Maple Elementary, 1:00 PM — Static text · one element — Reads label first, then value
-- Choose map app — Button
-- ≈ 11.6 mi, Approximate distance — Static text · one element — Reads label first, then value
-- Distance is approximate. Your travel time is recorded when you arrive, and you can edit it. — Static text
-- Start Travel — Button
-
 #### S6d Traveling after assignment – Light
 - Lincoln High School, Thu, Oct 8 · 7:30 – 11:00 AM — Heading (navigation title)
 - [More actions button]
@@ -1172,16 +1132,6 @@ Generated from the Figma panels (Light). Lines in brackets are shared components
 - Time Off — Tab · Button — Position: tab 2 of 4
 - Timesheets — Tab · Button — Position: tab 3 of 4
 - Account — Tab · Button — Position: tab 4 of 4
-
-#### S6e Arrived – travel log sheet – Light
-- Cancel — Button
-- Edit — Button
-- Travel log — Static text
-- You have arrived at Maple Elementary. Check your travel from your last assignment and edit it if needed. — Static text
-- 30 min, Travel time · 11:20 – 11:46 AM, rounded up — Static text · one element — Reads label first, then value
-- 11.6 mi, Distance between addresses — Static text · one element — Reads label first, then value
-- This information is added to your timesheet for the assignment you just finished automatically. — Static text
-- Done — Button
 
 #### S6f Edit travel log – current values – Light
 - Cancel — Button
@@ -1214,18 +1164,6 @@ Generated from the Figma panels (Light). Lines in brackets are shared components
 - Edits are flagged for payroll review. Your scheduler and payroll see the recorded and edited values and your reason. This information is added to your timesheet for the assignment you just finished automatically. — Static text
 - Done — Button
 
-#### S8c Start travel while uploading – confirm sheet – Light
-- Cancel — Button
-- Edit — Button
-- Start travel — Static text
-- Your photos keep uploading while you travel. Tap Edit to change the start address. — Static text
-- 1 Redhawk Way, Naperville, IL, Edit · your current assignment — Static text · one element — Reads label first, then value
-- 1428 Elm St, Naperville, IL, Home — Static text · one element — Reads label first, then value
-- Choose map app — Button
-- ≈ 6.4 mi, Approximate distance — Static text · one element — Reads label first, then value
-- Distance is approximate. Your travel time is recorded when you arrive, and you can edit it. — Static text
-- Start Travel — Button
-
 #### S8d Traveling while uploading – Light
 - Lincoln High School, Thu, Oct 8 · 7:30 – 11:00 AM — Heading (navigation title)
 - [More actions button]
@@ -1248,16 +1186,6 @@ Generated from the Figma panels (Light). Lines in brackets are shared components
 - Time Off — Tab · Button — Position: tab 2 of 4
 - Timesheets — Tab · Button — Position: tab 3 of 4
 - Account — Tab · Button — Position: tab 4 of 4
-
-#### S8e Arrived – travel log sheet – Light
-- Cancel — Button
-- Edit — Button
-- Travel log — Static text
-- You have arrived home. Check your travel from your last assignment and edit it if needed. — Static text
-- 30 min, Travel time · 11:20 – 11:46 AM, rounded up — Static text · one element — Reads label first, then value
-- 6.4 mi, Distance between addresses — Static text · one element — Reads label first, then value
-- This information is added to your timesheet for the assignment you just finished automatically. — Static text
-- Done — Button
 
 #### S7c Edit timesheet – current values – Light
 - [Assignment header: Back, Previous assignment, Next assignment, Title heading]
@@ -1297,28 +1225,6 @@ Generated from the Figma panels (Light). Lines in brackets are shared components
 - Add receipt, Parking or equipment · photo required — Static text · one element — Reads label first, then value
 - Flagged for payroll review: you edited travel time or distance. Payroll sees the system values, your values and your reason. — Static text
 - Submit Timesheet — Button
-
-#### Add note – Notes (lead) – Light
-- Lincoln High School, Thu, Oct 8 · 7:30 – 11:00 AM — Heading (navigation title)
-- [More actions button]
-- Sports Portraits — Static text
-- Active — Static text
-- Start Assignment — Button
-- Details — Button
-- Notes — Button
-- Schedule — Button
-- Add note — Button
-- Casey Moreno · Scheduler — Static text
-- Oct 3, 4:12 PM — Static text
-- Park in the north lot and check in at the main office before setting up. The gym opens at 7:00 AM. Photograph each team at the east end of Field 2. The meeting location is marked on the property map below. — Static text
-- Image: property map with the meeting location marked — Static text
-- Jordan Ellis · Lead photographer — Static text
-- Oct 4, 9:30 AM — Static text
-- Cones and the backdrop will be at Field 2 by 7:15 AM. Teams arrive in schedule order, about every 30 minutes. — Static text
-- Schedule — Tab · Button · Selected — Position: tab 1 of 4
-- Time Off — Tab · Button — Position: tab 2 of 4
-- Timesheets — Tab · Button — Position: tab 3 of 4
-- Account — Tab · Button — Position: tab 4 of 4
 
 #### Add note – Sheet empty – Light
 - Cancel — Button
@@ -1490,28 +1396,6 @@ Generated from the Figma panels (Light). Lines in brackets are shared components
 - Timesheets — Tab · Button — Position: tab 3 of 4
 - Account — Tab · Button — Position: tab 4 of 4
 
-#### TO3c Cancel Time Off – action sheet (single day) – Light
-- Cancel this Time Off? — Static text
-- Your scheduler will be notified. You can cancel up to a day before. — Static text
-- Cancel Time Off — Static text
-- Keep Time Off — Static text
-
-#### TO5 Time Off cancelled (single day) – Light
-- Time Off, Fri, Oct 9 — Heading (navigation title)
-- [More actions button]
-- Cancelled — Static text
-- Friday, Oct 9, 2026, Date — Static text · one element — Reads label first, then value
-- All day, Time of day — Static text · one element — Reads label first, then value
-- 8 hours, Total time off — Static text · one element — Reads label first, then value
-- Thursday, Oct 1, 2026, Requested — Static text · one element — Reads label first, then value
-- Friday, Oct 2, 2026, Approved — Static text · one element — Reads label first, then value
-- Thursday, Oct 8, 2026, Cancelled — Static text · one element — Reads label first, then value
-- You cancelled this request. Your scheduler has been notified, and this date no longer appears on your Schedule. — Static text
-- Schedule — Tab · Button — Position: tab 1 of 4
-- Time Off — Tab · Button · Selected — Position: tab 2 of 4
-- Timesheets — Tab · Button — Position: tab 3 of 4
-- Account — Tab · Button — Position: tab 4 of 4
-
 #### TS4 Open entry – Light
 - Open entry, Pending approval — Heading (navigation title)
 - [Assignment header: Back, Previous assignment, Next assignment, Title heading]
@@ -1600,54 +1484,6 @@ Generated from the Figma panels (Light). Lines in brackets are shared components
 - Timesheets — Tab · Button · Selected — Position: tab 3 of 4
 - Account — Tab · Button — Position: tab 4 of 4
 
-#### TS6 Paid entry – St. Ignatius – Light
-- Paid entry, Paid Oct 7 — Heading (navigation title)
-- [Assignment header: Back, Previous assignment, Next assignment, Title heading]
-- St. Ignatius College Prep, School Sports · Thu, Oct 1 — Static text · one element — Reads label first, then value
-- 3 h, Photography time — Static text · one element — Reads label first, then value
-- 0.5 h, Travel to assignment — Static text · one element — Reads label first, then value
-- 0.5 h, Travel after assignment — Static text · one element — Reads label first, then value
-- 14 mi, Travel distance — Static text · one element — Reads label first, then value
-- $3.20, Tolls — Static text · one element — Reads label first, then value
-- In payment statement · Oct 7, Sep 28 – Oct 4 · PDF — Button
-- PDF — Static text
-- Schedule — Tab · Button — Position: tab 1 of 4
-- Time Off — Tab · Button — Position: tab 2 of 4
-- Timesheets — Tab · Button · Selected — Position: tab 3 of 4
-- Account — Tab · Button — Position: tab 4 of 4
-
-#### TS6 Paid entry – Townhall – Light
-- Paid entry, Paid Oct 7 — Heading (navigation title)
-- [Assignment header: Back, Previous assignment, Next assignment, Title heading]
-- Townhall, Meeting · Thu, Oct 1 — Static text · one element — Reads label first, then value
-- 0.75 h, Photography time — Static text · one element — Reads label first, then value
-- 0 h, Travel to assignment — Static text · one element — Reads label first, then value
-- 0 h, Travel after assignment — Static text · one element — Reads label first, then value
-- 0 mi, Travel distance — Static text · one element — Reads label first, then value
-- $0.00, Tolls — Static text · one element — Reads label first, then value
-- In payment statement · Oct 7, Sep 28 – Oct 4 · PDF — Button
-- PDF — Static text
-- Schedule — Tab · Button — Position: tab 1 of 4
-- Time Off — Tab · Button — Position: tab 2 of 4
-- Timesheets — Tab · Button · Selected — Position: tab 3 of 4
-- Account — Tab · Button — Position: tab 4 of 4
-
-#### TS6 Paid entry – Rich Township – Light
-- Paid entry, Paid Oct 7 — Heading (navigation title)
-- [Assignment header: Back, Previous assignment, Next assignment, Title heading]
-- Rich Township High School, School Sports · Thu, Oct 1 — Static text · one element — Reads label first, then value
-- 5 h, Photography time — Static text · one element — Reads label first, then value
-- 0.75 h, Travel to assignment — Static text · one element — Reads label first, then value
-- 0.50 h, Travel after assignment — Static text · one element — Reads label first, then value
-- 80 mi, Travel distance — Static text · one element — Reads label first, then value
-- $9.60, Tolls — Static text · one element — Reads label first, then value
-- In payment statement · Oct 7, Sep 28 – Oct 4 · PDF — Button
-- PDF — Static text
-- Schedule — Tab · Button — Position: tab 1 of 4
-- Time Off — Tab · Button — Position: tab 2 of 4
-- Timesheets — Tab · Button · Selected — Position: tab 3 of 4
-- Account — Tab · Button — Position: tab 4 of 4
-
 #### TS3 Paid – year to date – Light
 - Timesheets — Static text
 - Open — Button
@@ -1662,25 +1498,6 @@ Generated from the Figma panels (Light). Lines in brackets are shared components
 - 4,860 mi, Travel distance — Static text · one element — Reads label first, then value
 - 92.25 h, Travel time — Static text · one element — Reads label first, then value
 - $318.40, Tolls — Static text · one element — Reads label first, then value
-- Schedule — Tab · Button — Position: tab 1 of 4
-- Time Off — Tab · Button — Position: tab 2 of 4
-- Timesheets — Tab · Button · Selected — Position: tab 3 of 4
-- Account — Tab · Button — Position: tab 4 of 4
-
-#### TS3 Paid – last year – Light
-- Timesheets — Static text
-- Open — Button
-- Approved — Button
-- Paid — Button
-- Approved and paid timesheets can’t be changed. — Static text
-- Last year 􀆈 — Button
-- Pay rates — Button
-- Jan 1 – Dec 31, 2025 — Heading
-- 104, Paid entries — Static text · one element — Reads label first, then value
-- 812.25 h, Photography time — Static text · one element — Reads label first, then value
-- 6,970 mi, Travel distance — Static text · one element — Reads label first, then value
-- 131.5 h, Travel time — Static text · one element — Reads label first, then value
-- $356.10, Tolls — Static text · one element — Reads label first, then value
 - Schedule — Tab · Button — Position: tab 1 of 4
 - Time Off — Tab · Button — Position: tab 2 of 4
 - Timesheets — Tab · Button · Selected — Position: tab 3 of 4
