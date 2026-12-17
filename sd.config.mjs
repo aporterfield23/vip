@@ -141,7 +141,7 @@ const surfacesOf = (map, fallback) => {
 };
 const lightSurfaces = surfacesOf(light, '#ffffff');
 const darkSurfaces = surfacesOf(dark, '#000000');
-const isNeutral = (parts) => /^(background|surface|separator)/.test(parts[0]);
+const isNeutral = (parts) => /^(background|surface|separator|field)/.test(parts[0]);
 const hcCss = { light: [], dark: [] };
 
 // Classify colours (rules from the design-tokens skill).
@@ -208,8 +208,10 @@ for (const [key, t] of light) {
   // "on-" colours (text on a fill) keep their value; the fill under them gets stronger instead.
   const onColor = /^on-/.test(parts[parts.length - 1]);
   const keep = onColor || isNeutral(parts);
-  let hcLight = keep ? valueOf(t) : highContrast(valueOf(t), lightSurfaces);
-  let hcDark = keep ? darkVal : highContrast(darkVal, darkSurfaces);
+  // A token can carry its own Increase Contrast value ($extensions["vip.highContrast"]), taken from the Figma Colors collection (Light HC / Dark HC modes).
+  const hcOf = (tok) => tok?.$extensions?.['vip.highContrast'] ?? tok?.original?.$extensions?.['vip.highContrast'];
+  let hcLight = hcOf(t) ?? (keep ? valueOf(t) : highContrast(valueOf(t), lightSurfaces));
+  let hcDark = hcOf(dark.get(key)) ?? (keep ? darkVal : highContrast(darkVal, darkSurfaces));
   // An "on-" colour must still reach 7:1 on its fill once the fill gets stronger. White on the
   // lighter Dark + Increase Contrast green is only 2.05:1, so switch to the mode's background colour.
   if (onColor) {

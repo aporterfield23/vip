@@ -5,6 +5,7 @@
 [data-mode="dark"] {
   --font-family-display: 'Encode Sans', -apple-system, BlinkMacSystemFont, system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --font-family-body: -apple-system, BlinkMacSystemFont, system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-style-display-semibold: 600;
   --type-large-title-size: 34px;
   --type-large-title-weight: 700;
   --type-large-title-line-height: 41px;
@@ -45,6 +46,10 @@
   --type-caption-weight: 400;
   --type-caption-line-height: 16px;
   --type-caption-tracking: 0px;
+  --type-caption-2-size: 11px;
+  --type-caption-2-weight: 400;
+  --type-caption-2-line-height: 13px;
+  --type-caption-2-tracking: 0px;
   --space-none: 0;
   --space-xxs: 2px;
   --space-xs: 4px;
@@ -81,6 +86,8 @@
   --color-background-secondary: #17203b;
   --color-background-tertiary: #1b2749;
   --color-surface-tertiary: #1b2749;
+  --color-field-fill: #273049;
+  --color-field-border: #7d8392;
 }
 
 /* Follow the visitor's system setting unless the page sets data-mode="light". */
@@ -88,6 +95,7 @@
   :root:not([data-mode="light"]) {
     --font-family-display: 'Encode Sans', -apple-system, BlinkMacSystemFont, system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
     --font-family-body: -apple-system, BlinkMacSystemFont, system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --font-style-display-semibold: 600;
     --type-large-title-size: 34px;
     --type-large-title-weight: 700;
     --type-large-title-line-height: 41px;
@@ -128,6 +136,10 @@
     --type-caption-weight: 400;
     --type-caption-line-height: 16px;
     --type-caption-tracking: 0px;
+    --type-caption-2-size: 11px;
+    --type-caption-2-weight: 400;
+    --type-caption-2-line-height: 13px;
+    --type-caption-2-tracking: 0px;
     --space-none: 0;
     --space-xxs: 2px;
     --space-xs: 4px;
@@ -164,6 +176,8 @@
     --color-background-secondary: #17203b;
     --color-background-tertiary: #1b2749;
     --color-surface-tertiary: #1b2749;
+    --color-field-fill: #273049;
+    --color-field-border: #7d8392;
   }
 }
 
@@ -172,6 +186,7 @@
     --color-accent: #6EC6A0;
     --color-on-accent: #11182c;
     --color-text-secondary: #C2C4C9;
+    --color-separator: #7D8392;
     --color-destructive: #FEA2A6;
     --color-success: #7DCC8F;
     --color-brand-navy: #ABB6D2;
@@ -184,6 +199,7 @@
     --color-accent: #6EC6A0;
     --color-on-accent: #11182c;
     --color-text-secondary: #C2C4C9;
+    --color-separator: #7D8392;
     --color-destructive: #FEA2A6;
     --color-success: #7DCC8F;
     --color-brand-navy: #ABB6D2;

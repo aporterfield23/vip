@@ -20,7 +20,7 @@ extension Color {
         static let textPrimary = Color("TextPrimary")
         /// Brand-owned. Light #4a4e57, dark #9ea0a4. Increase Contrast: #4a4e57 / #C2C4C9.
         static let textSecondary = Color("TextSecondary")
-        /// Brand-owned. Light #e2e2e2, dark #2e3b60. Increase Contrast: #e2e2e2 / #2e3b60.
+        /// Brand-owned. Light #e2e2e2, dark #2e3b60. Increase Contrast: #848998 / #7D8392.
         static let separator = Color("Separator")
         /// Brand-owned. Light #c4121f, dark #eb737d. Increase Contrast: #950312 / #FEA2A6.
         static let destructive = Color("Destructive")
@@ -38,6 +38,10 @@ extension Color {
         static let backgroundTertiary = Color("BackgroundTertiary")
         /// Brand-owned. Light #f2f3f5, dark #1b2749. Increase Contrast: #f2f3f5 / #1b2749.
         static let surfaceTertiary = Color("SurfaceTertiary")
+        /// Brand-owned. Light #ffffff, dark #273049. Increase Contrast: #ffffff / #273049.
+        static let fieldFill = Color("FieldFill")
+        /// Brand-owned. Light #848998, dark #7d8392. Increase Contrast: #848998 / #7d8392.
+        static let fieldBorder = Color("FieldBorder")
         // Assets.xcassets/AccentColor is the app tint (same values as accent). Xcode uses it for every control.
     }
 }

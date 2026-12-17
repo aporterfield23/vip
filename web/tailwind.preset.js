@@ -24,7 +24,9 @@ export default {
         "secondary": "var(--color-secondary)",
         "background-secondary": "var(--color-background-secondary)",
         "background-tertiary": "var(--color-background-tertiary)",
-        "surface-tertiary": "var(--color-surface-tertiary)"
+        "surface-tertiary": "var(--color-surface-tertiary)",
+        "field-fill": "var(--color-field-fill)",
+        "field-border": "var(--color-field-border)"
       },
       "spacing": {
         "none": "var(--space-none)",
@@ -136,6 +138,14 @@ export default {
             "lineHeight": "var(--type-caption-line-height)",
             "letterSpacing": "var(--type-caption-tracking)",
             "fontWeight": "var(--type-caption-weight)"
+          }
+        ],
+        "caption-2": [
+          "var(--type-caption-2-size)",
+          {
+            "lineHeight": "var(--type-caption-2-line-height)",
+            "letterSpacing": "var(--type-caption-2-tracking)",
+            "fontWeight": "var(--type-caption-2-weight)"
           }
         ]
       }

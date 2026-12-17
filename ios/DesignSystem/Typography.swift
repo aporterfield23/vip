@@ -23,6 +23,8 @@ extension Font {
         static let footnote = Font.footnote.weight(.regular)
         /// iOS .caption: design size 12 pt at the default text size; scales with Dynamic Type.
         static let caption = Font.caption.weight(.regular)
+        /// iOS .caption2: design size 11 pt at the default text size; scales with Dynamic Type.
+        static let caption2 = Font.caption2.weight(.regular)
     }
 }
 
@@ -38,4 +40,5 @@ enum Tracking {
     static let subheadline: CGFloat = 0
     static let footnote: CGFloat = 0
     static let caption: CGFloat = 0
+    static let caption2: CGFloat = 0
 }

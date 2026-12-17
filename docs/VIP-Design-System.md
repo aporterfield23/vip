@@ -48,7 +48,9 @@ Figma variable names are in the Colors collection under `Brand/`. Swift: `Color.
 | surface-tertiary | `surfaceTertiary` | #F2F3F5 | #1B2749 | Content inside cards |
 | text-primary | `textPrimary` | #202944 | #FFFFFF | Titles and body (VIP Navy in light) |
 | text-secondary | `textSecondary` | #4A4E57 | #9EA0A4 | Captions, metadata |
-| separator | `separator` | #E2E2E2 | #2E3B60 | Dividers. Decorative (about 1.5:1 in Dark); never the only cue |
+| separator | `separator` | #E2E2E2 | #2E3B60 | Dividers. Decorative (about 1.5:1 in Dark); never the only cue. Increase Contrast: #848998 Light, #7D8392 Dark (about 3.5:1 and 4.2:1; same as field-border) |
+| field-fill | `fieldFill` | #FFFFFF | #273049 | Fill of text fields and code boxes (added to the repo December 17, 2026; was in Figma only) |
+| field-border | `fieldBorder` | #848998 | #7D8392 | Resting border of text fields and code boxes, at least 3:1 against the field and the page (WCAG 1.4.11) |
 
 The kit's own background, label and separator variables (Backgrounds/*, Labels/Primary, Labels/Secondary, Separators/*) point at these, so kit components pick them up automatically. Dark mode is navy-tinted (the brand hue, 225°), not black or grey. The values changed on October 5, 2026; the old dark neutrals (#1D242D and similar) are retired.
 

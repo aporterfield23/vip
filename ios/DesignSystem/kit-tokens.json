@@ -86,8 +86,8 @@
     "colorset": "Assets.xcassets/Separator.colorset",
     "light": "#e2e2e2",
     "dark": "#2e3b60",
-    "highContrastLight": "#e2e2e2",
-    "highContrastDark": "#2e3b60"
+    "highContrastLight": "#848998",
+    "highContrastDark": "#7D8392"
   },
   {
     "token": "color.destructive",
@@ -170,6 +170,26 @@
     "highContrastDark": "#1b2749"
   },
   {
+    "token": "color.field-fill",
+    "class": "own",
+    "swift": "Color(\"FieldFill\")",
+    "colorset": "Assets.xcassets/FieldFill.colorset",
+    "light": "#ffffff",
+    "dark": "#273049",
+    "highContrastLight": "#ffffff",
+    "highContrastDark": "#273049"
+  },
+  {
+    "token": "color.field-border",
+    "class": "own",
+    "swift": "Color(\"FieldBorder\")",
+    "colorset": "Assets.xcassets/FieldBorder.colorset",
+    "light": "#848998",
+    "dark": "#7d8392",
+    "highContrastLight": "#848998",
+    "highContrastDark": "#7d8392"
+  },
+  {
     "token": "type.large-title",
     "class": "textStyle",
     "swift": "Font.custom(\"Encode Sans\", size: 34, relativeTo: .largeTitle).weight(.bold)"
@@ -218,6 +238,11 @@
     "token": "type.caption",
     "class": "textStyle",
     "swift": "Font.caption.weight(.regular)"
+  },
+  {
+    "token": "type.caption-2",
+    "class": "textStyle",
+    "swift": "Font.caption2.weight(.regular)"
   },
   {
     "token": "space.none",

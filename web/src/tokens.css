@@ -5,6 +5,7 @@
 :root, [data-mode="light"] {
   --font-family-display: 'Encode Sans', -apple-system, BlinkMacSystemFont, system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --font-family-body: -apple-system, BlinkMacSystemFont, system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-style-display-semibold: 600;
   --type-large-title-size: 34px;
   --type-large-title-weight: 700;
   --type-large-title-line-height: 41px;
@@ -45,6 +46,10 @@
   --type-caption-weight: 400;
   --type-caption-line-height: 16px;
   --type-caption-tracking: 0px;
+  --type-caption-2-size: 11px;
+  --type-caption-2-weight: 400;
+  --type-caption-2-line-height: 13px;
+  --type-caption-2-tracking: 0px;
   --space-none: 0;
   --space-xxs: 2px;
   --space-xs: 4px;
@@ -81,12 +86,15 @@
   --color-background-secondary: #f2f3f5;
   --color-background-tertiary: #ffffff;
   --color-surface-tertiary: #f2f3f5;
+  --color-field-fill: #ffffff;
+  --color-field-border: #848998;
 }
 
 @media (prefers-contrast: more) {
   :root, [data-mode="light"] {
     --color-accent: #015D42;
     --color-accent-strong: #02482E;
+    --color-separator: #848998;
     --color-destructive: #950312;
     --color-success: #245C34;
     --color-warning: #873B02;
