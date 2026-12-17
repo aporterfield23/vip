@@ -187,7 +187,7 @@ Prioritized using MoSCoW:
   - At the top: a small, tappable, real QR code (Sports assignments only; shown in every status; tapping opens a larger sheet).
   - Client name (first row, labeled Client).
   - Date and times.
-  - Location, with an icon showing it is tappable. Tapping opens a dialog asking which app to use (Apple Maps or Google Maps, plus Cancel). The chosen app opens with the address; if it is not installed, its App Store page opens.
+  - Location, with an icon showing it is tappable. Tapping opens an action sheet titled Open in Maps with Apple Maps, Google Maps and Cancel (decision 124). The chosen app opens with the address; if it is not installed, its App Store page opens.
   - Meeting location (for example, Main Entrance).
   - **People, in two cards with no headings (decision 104):** the first holds the lead photographer and the other photographers, the second the client contact and the account manager (16 pt between the cards). Each row has the name as the title, "Role · phone number" as the subtitle in the secondary text colour, and a trailing phone symbol. The whole row is one `tel:` link that opens the Phone app, at least 56 pt tall, with the VoiceOver label "Call <name>, <role>, <number>". The numbers are not styled as links; the symbol, not colour, marks the row as a call.
 - **Notes segment:** free-form text and images added by schedulers and lead photographers for information unique to the assignment (for example, a detailed property map showing where the meeting location sits). Images need alt text. Only lead photographers can add notes; other photographers see notes read-only.

@@ -93,3 +93,8 @@ Continues Nav-Decisions-Addendum-Dec-2026.md (decisions 106–113).
    - **Light accent-text colour:** `accentStrong` #006642 approved for green text and glyphs in Light.
    - **Library:** published, and "Update all" run in the screens file (done by Alan).
    - **Library swap (December 16, 2026):** Separator and Offline Notice instances replace the hand-built copies in the screens file. Cards, Sheet Bodies and the notification settings rows stay as frames or existing Row instances because the library components cannot hold different rows.
+
+124. Map app chooser is an action sheet (December 17, 2026).
+   - **Decision:** tapping Location on Details, or the map icon on a Start travel sheet, opens an iOS action sheet titled **Open in Maps** with Apple Maps, Google Maps and Cancel. It replaces the centered dialog that Figma S3b showed; the demo already used an action sheet. HIG: an action sheet presents choices tied to an action the person just started; alerts are for critical information.
+   - **Figma (done):** S3b Light and Dark (Assignment Details) rebuilt on the S3 Traveling background with the dim scrim and the Actions=2 action sheet (no message text); the S3 map sheet frames on Prototype – Light and Dark use the same sheet, with the previous-screen triangle moved to Cancel. Viewed in Light (S3b) and Dark (S3b, Prototype – Dark). The Prototype – Light map sheet and the Proposal "Earlier iteration" frames were not viewed or changed.
+   - **Open:** whether the app remembers the choice (PRD Open Questions), and whether the sheet lists only installed apps (suggested; not decided).

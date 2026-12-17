@@ -476,18 +476,11 @@ Generated from the Figma panels (Light). Lines in brackets are shared components
 - [Tab bar follows]
 
 #### S3b Location tapped – choose map app – Light
-- [Assignment header: Back, Previous assignment, Next assignment, Title heading]
-- Arrived — Button
-- [More actions button]
-- [Segmented control Details / Notes / Schedule]
-- [Assignment QR code button]
-- Client, Lincoln High School — Static text (one element)
-- Date, Thursday, Oct 8, 2026 — Static text (one element)
-- Times, 7:30 AM – 11:00 AM — Static text (one element)
-- Location, 1 Redhawk Way, Naperville, IL 60540 — Button — Hint: Opens Maps
-- Meeting location, Main Entrance, by the trophy case — Static text (one element)
-- [Team contacts: 5 buttons "Name, Role", value = phone number, hint "Calls Name"]
-- [Tab bar follows]
+Action sheet. Only the sheet is exposed; the screen behind it is hidden from VoiceOver.
+- Open in Maps — Static text (sheet title)
+- Apple Maps — Button
+- Google Maps — Button
+- Cancel — Button
 
 #### S4 Notes tab – photographer view (no Add note) – Light
 - [Assignment header: Back, Previous assignment, Next assignment, Title heading]
