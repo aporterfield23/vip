@@ -71,7 +71,7 @@ const pair = (upAct, downAct, upOff, downOff) => `<div class="pair"><button clas
 // ---------- state ----------
 const F = {}; // form values
 const S = {
-  mode: 'light', appearance: 'System default', icons: true, authed: false, auth: ['welcome'], tab: 'Schedule',
+  mode: 'light', appearance: 'System default', mapApp: null, icons: true, authed: false, auth: ['welcome'], tab: 'Schedule',
   stacks: { Schedule: [{ n: 'schedule' }], 'Time Off': [{ n: 'timeoff' }], Timesheets: [{ n: 'timesheets' }], Account: [{ n: 'account' }] },
   schedSeg: 'Upcoming', tsSeg: 'Open', period: 'p1', range: null, detailSeg: 'Details',
   notif: { on: true, denied: false, types: { assignments: true, soon: true, photos: true, approved: true, timeoff: true } },

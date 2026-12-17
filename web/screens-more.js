@@ -66,10 +66,12 @@ SCREENS.account = () => {
   <div class="sectionhead">App settings</div>${card(
     row({ title: 'Notifications', sub: nsub, trail: I.chev, act: 'toNotif' }),
     row({ title: 'Appearance', sub: S.appearance, trail: I.chev, act: 'toAppearance' }),
+    row({ title: 'Maps', sub: S.mapApp === 'apple' ? 'Apple Maps' : S.mapApp === 'google' ? 'Google Maps' : 'Not chosen yet', trail: I.chev, act: 'toMaps' }),
     row({ title: 'Show assignment icons', sub: 'School and sports icons', trail: toggle(S.icons, 'toggleIcons', '', false, 'Show assignment icons') }))}
   <div style="height:16px"></div>${card(`<button class="row" data-act="signOut"><span class="ttl danger">Sign out</span></button>`)}</div>`;
 };
 SCREENS.appearance = () => `${toolbar({ back: true, title: 'Appearance' })}<div class="page" style="padding-top:12px">${card(...[['System default', 'Match your iPhone setting'], ['Light', 'Always use light'], ['Dark', 'Always use dark']].map(([t, s]) => row({ title: t, sub: s, trail: S.appearance === t ? I.check : '', act: 'appear', arg: t })))}<p class="note">The choice applies to the whole app right away.</p></div>`;
+SCREENS.maps = () => `${toolbar({ back: true, title: 'Maps' })}<div class="page" style="padding-top:12px">${card(...[['apple', 'Apple Maps'], ['google', 'Google Maps']].map(([k, t]) => row({ title: t, sub: k === 'apple' ? 'Open addresses in Apple Maps' : 'Open addresses in Google Maps', trail: S.mapApp === k ? I.check : '', act: 'setMap', arg: k })))}<p class="note">${S.mapApp ? 'Addresses open in this app. If it isn’t installed, the App Store opens.' : 'You haven’t chosen yet. The first time you tap an address, you pick an app and the app remembers it.'}</p></div>`;
 const PROFILE_EDIT = {
   name: ['Name', 'Name', 'Shown to your schedulers and team.', 'text'],
   title: ['Job title', 'Job title', 'Shown to your schedulers and team.', 'text'],

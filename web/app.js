@@ -68,9 +68,9 @@ const ACT = {
   qrSheet: () => open('qr', { id: curAsgId() }), noteSheet: () => { F.noteText = ''; open('note', { id: curAsgId() }); },
   addNote: (id) => { const a = asgOf(id); (a.notes = a.notes || [{ who: PEOPLE.leadName, when: fmtShort(rel(-1)), text: 'Park behind the building. Check in at the front office and ask for the gym door key.' }]).unshift({ who: S.profile.name + ' (you)', when: 'Today', text: F.noteText.trim() }); S.detailSeg = 'Notes'; closeOverlay(); },
   toggleMore: () => { S.moreOpen = !S.moreOpen; render(); },
-  report: () => open('report'), cantAttend: () => open('cantAttend'), mapPick: () => open('mapPick'),
+  report: () => open('report'), cantAttend: () => open('cantAttend'), mapPick: () => { if (S.mapApp) ACT.openMap(S.mapApp); else open('mapPick'); },
   call: (n) => { S.overlay = null; render(); location.href = phoneLink(n); },
-  openMap: (w) => { const a = asgOf(curAsgId()); const q = encodeURIComponent(a.address); window.open(w === 'apple' ? `https://maps.apple.com/?q=${q}` : `https://www.google.com/maps/search/?api=1&query=${q}`, '_blank', 'noopener'); closeOverlay(); },
+  openMap: (w) => { S.mapApp = w; const a = asgOf(curAsgId()); const q = encodeURIComponent(a.address); window.open(w === 'apple' ? `https://maps.apple.com/?q=${q}` : `https://www.google.com/maps/search/?api=1&query=${q}`, '_blank', 'noopener'); closeOverlay(); },
   equip: () => { F.eqDesc = ''; F.eqType = 'Camera'; F.photoCount = 0; F.photoMB = 0; open('equip'); },
   eqType: (t) => { F.eqType = t; render(); }, eqClear: () => { F.photoCount = 0; F.photoMB = 0; render(); },
   eqPhotos: () => document.getElementById('eqFile').click(),
@@ -96,7 +96,7 @@ const ACT = {
   photoSheet: () => open('photoSheet'), photoDone: (m) => { S.overlay = null; flash(m, 'Your profile photo was updated.', 'none'); },
   toPw: () => { F.opw = F.npw = F.cpw = ''; push('pw'); }, updatePw: () => { const st = S.stacks[S.tab]; st[st.length - 1] = { n: 'pwDone' }; render(); }, pwDone: () => { S.stacks.Account = [{ n: 'account' }]; render(); },
   togglePw: (k) => { S.showPw = S.showPw || {}; S.showPw[k] = !S.showPw[k]; S.focusNext = k; render(); },
-  toAppearance: () => push('appearance'),
+  toAppearance: () => push('appearance'), toMaps: () => push('maps'), setMap: (w) => { S.mapApp = w; render(); },
   toNotif: () => push('notif'), notifMaster: () => { S.notif.on = !S.notif.on; render(); }, notifType: (k) => { S.notif.types[k] = !S.notif.types[k]; render(); },
   openSettings: () => { S.notif.denied = false; S.notif.on = true; render(); flash('Notifications on', 'Turned on in iPhone Settings (demo).', 'none'); },
   toggleIcons: () => { S.icons = !S.icons; render(); },
@@ -106,7 +106,7 @@ const ACT = {
 function afterEnter() { clearTimeout(S.bannerT); if (S.notif.on && S.notif.types.assignments) S.bannerT = setTimeout(() => { if (S.authed) flash('Schedule updated', 'Lincoln High School now starts at 7:30 AM.'); }, 3500); }
 function resetApp(o = {}) {
   clearInterval(S.upT); clearTimeout(S.bannerT); clearTimeout(flash.t);
-  const keep = { appearance: S.appearance, demoMode: S.demoMode, icons: S.icons };
+  const keep = { appearance: S.appearance, demoMode: S.demoMode, icons: S.icons, mapApp: S.mapApp };
   Object.keys(F).forEach((k) => delete F[k]);
   Object.assign(S, { authed: false, auth: ['welcome'], signingIn: false, tab: 'Schedule', stacks: { Schedule: [{ n: 'schedule' }], 'Time Off': [{ n: 'timeoff' }], Timesheets: [{ n: 'timesheets' }], Account: [{ n: 'account' }] },
     schedSeg: 'Upcoming', tsSeg: 'Open', period: 'p1', range: null, detailSeg: 'Details', notif: { on: true, denied: false, types: { assignments: true, soon: true, photos: true, approved: true, timeoff: true } },
