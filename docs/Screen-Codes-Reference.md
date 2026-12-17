@@ -63,17 +63,20 @@ Rule: a developer builds from the **canonical** frame and ignores the rest. Mark
 |---|---|---|
 | SC1, SC2 and SC1 Offline (Schedule) | Schedule | Light and Dark. |
 | S1 to S11 and their sheets, menus and alerts | Assignment Details: journey, other states, sheets and menus | |
-| Add note (Notes lead, empty, filled, saved) | Assignment Details: Add note (lead) | Copied December 17, 8 frames. |
+| Add note (sheet empty, sheet filled, Notes with saved note) | Assignment Details: Add note (lead) | Copied December 17, 6 frames. Add note – Notes (lead) moved to Reference (same as S4 Arrived – Notes tab). |
 | Upload photos, four steps (Assignment ended, 1 to 4, Category menu, Uploading, Photos uploaded) | Assignment Details: Upload photos, four steps | Copied December 17, 16 frames. |
-| S2c, S3c, S4b, S4l, S4m, S4n, S6b to S6h, S7c to S7e, S8c to S8e | Assignment Details: travel and other sheets | Copied December 17, 38 frames. S4h stays in Reference (same sheet as S2b). |
+| S2c, S3c, S4b, S4l, S4m, S4n, S6b, S6d, S6f to S6h, S7c to S7e, S8d | Assignment Details: travel and other sheets | Copied December 17, 30 frames. S4h, S6c, S6e, S8c and S8e are in Reference (same sheets as S2c and S3c). |
 | TS1 to TS8 (Timesheets) | Timesheets | Includes the Period and Date range sheets and the payment statement. |
-| TO1 to TO5 (Time Off) | Time Off | Includes TO1b Request sheet (native date picker) and the action sheets. |
-| A1, A1 scrolled | Account | |
+| TO1 to TO5 (Time Off) | Time Off | Includes TO1b Request sheet (native date picker) and the action sheets. The single-day variants (TO3, TO5, TO3c) are in Reference; they match the multi-day layout with one date. |
+| A1 | Account | The old "Account scrolled" frames moved to Reference; A1b is the scrolled screen. |
 | A1b to A10, A1d | Account: subpages and settings | Copied December 17, 30 frames. |
 | N1 to N5 (Notifications) | Account: Notifications | Copied December 17, 10 frames. |
 | SI1 to SI11 (Sign in and Register) | Sign in (new page) | Copied December 17, 24 frames. |
 | App icon and launch screen | App icon and launch screen | Placeholder logo until the real artwork arrives. |
 | S4, S1, N4, N5, Account in High Contrast | High Contrast (subset) | Evidence for Increase Contrast, not a second design. Use for colour and border values only. |
-| Proposal – Assignment header; Moved from Ready for dev | Not for build | History and evidence. |
+| Proposal – Assignment header; Assignment Journey – states (the Journey overview diagram, moved December 17); Moved from Ready for dev | Not for build | Under the REFERENCE divider. History, evidence and overview diagrams. |
 
 The copies are clones, so the Prototype originals are unchanged. A later change to a screen must be made on both, or the Prototype copy deleted once nobody clicks through it. The old note that "Account (A1 only) and the Prototype-only screens have no clean copy" no longer applies. Checked December 17: no overlaps, no leftover counters, triangles, hotspots or links on the new sections; screens viewed: SI1 Light, SI sheet of 24 at small size, Add note and Upload photos section at small size, A7 Dark, S6e Light. The other copied frames were not viewed one by one. The Dev Mode status is not set (Alan does that).
+
+## Moved to Reference on December 17, 2026
+Section "Moved December 17 – same layout as a kept screen" on the page "Moved from Ready for dev – redundant screens", Light and Dark, each with a note naming the screen it repeats: S6c and S8c (same sheet as S2c), S6e and S8e (same sheet as S3c), Add note – Notes (lead) (same as S4 Arrived – Notes tab), TO3 Approved single day, TO5 Time Off cancelled (single day) and TO3c Cancel Time Off – action sheet (single day) (same as the multi-day screens), Account scrolled (same as A1b). Also moved: Build Key – Assignment Details and a working note (section "Not screens"), and the page Assignment Journey – states (now under the REFERENCE divider). Node IDs did not change. Screens that look alike but differ in content stayed: S4j, S7c, S7d and TS7 (the Edit timesheet form has a Photography time field only before submission), S5c empty and filled, and the Schedule upload bar variants.
