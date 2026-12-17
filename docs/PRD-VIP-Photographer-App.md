@@ -4,7 +4,7 @@ Visual Image Photography (VIP) — Photographer Mobile App
 
 **Author:** Alan Porterfield — drafted with Claude
 **Status:** Draft (living document). Change history is in PRD-Changelog.md.
-**Last updated:** December 16, 2026 (decisions 87 to 122; Section 14, Development)
+**Last updated:** December 17, 2026 (decisions 87 to 123; Section 14, Development)
 **Source of truth:** this PRD for requirements; Nav-and-Flow-Map-VIP-App.md and the November addenda for the design decisions log. Decisions 87 to 121 were merged into this PRD on December 16, 2026 (see PRD-Changelog.md); the addenda in `docs/decisions/` keep the rationale. Items still open are marked as such, and Section 14 lists every developer resource.
 **Platforms:** iOS and Android (native or cross-platform, TBD — see Open Questions). Designs are currently iOS-first. **Devices (decision 122):** iPhone 13 and later, 375 to 440 pt wide; iPhone SE is not supported; **minimum iOS version 27 and distribution through MDM (decision 123).**
 **Priority vs. phase:** P0, P1 and P2 rank importance within the product. Section 12 sets the delivery phase. Where a section ships in a different phase than its label suggests, its heading says so.
