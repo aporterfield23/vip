@@ -80,7 +80,6 @@ When using the Figma MCP, link to one screen frame, not a section or page (a sec
 | Screen codes and where each screen lives in Figma | [Screen Codes Reference](Screen-Codes-Reference.md) |
 | App structure as a tree | [Sitemap](Sitemap-VIP-App.md) and the FigJam board above |
 | Navigation and the assignment journey | [Nav and Flow Map](Nav-and-Flow-Map-VIP-App.md) |
-| Why a design decision was made | [Decisions 87 to 123](decisions/) |
 | Add note and Upload photos journeys | [PRD Addendum](PRD-Addendum-Add-Note-and-SD-Upload-Journeys.md) |
 | Components and SwiftUI mapping | [Component Specs](https://vip-eta-six.vercel.app/component-specs.html) |
 | Colours, type, spacing | [VIP Design System](VIP-Design-System.md) and [Dark Neutrals](Dark-Neutrals-Update-VIP-Tokens.md) |
@@ -88,6 +87,7 @@ When using the Figma MCP, link to one screen frame, not a section or page (a sec
 | VoiceOver, Dynamic Type, High Contrast | [Accessibility Spec](accessibility-spec.md) and [Display Settings Spec](Display-Settings-Spec.md) |
 | What the app needs from the backend | [Backend Requirements](BACKEND-REQUIREMENTS.md) and [workbook](VIP-backend-needs.xlsx) |
 | SwiftUI notes for the Assignment Details header | [Implementation Notes](../ios/IMPLEMENTATION-NOTES.md) |
+| Why a design decision was made (background, read when something looks odd) | [Decisions 87 to 123](decisions/) and the [Nav and Flow Map](Nav-and-Flow-Map-VIP-App.md) for decisions 1 to 86 |
 
 ### Design write-ups (web)
 
