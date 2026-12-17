@@ -56,21 +56,24 @@ Entry frames of a prototype flow (Assignment Details Light, Time Off Light, Time
 ## Other Assignment Details codes on Prototype (December 16, 2026)
 S2c Start travel – confirm sheet, S3c Arrived – travel log sheet, S6b Upload skipped – start travel, S6c Start travel – confirm sheet, S6d Traveling after assignment, S6e Arrived – travel log sheet, S6f Edit travel log – current values, S6g Edit travel log – changes entered, S6h Arrived – travel log edited, S8c Start travel while uploading – confirm sheet, S8d Traveling while uploading, S8e Arrived – travel log sheet.
 
-## Where each screen lives in Figma, and which frame is canonical (draft, December 17, 2026)
-Rule: a developer builds from the **canonical** frame and ignores the rest. Mark only canonical frames (or their sections) "Ready for dev" in Dev Mode.
+## Where each screen lives in Figma, and which frame is canonical (December 17, 2026)
+Rule: a developer builds from the **canonical** frame and ignores the rest. Mark only canonical frames (or their sections) "Ready for dev" in Dev Mode. The canonical frames are clean: no screen counter, no navigation triangles, no Dynamic Island hotspot and no prototype links. The Prototype pages keep the clickable flow and are not for build.
 
-| Screens | Canonical page | Notes |
+| Screens | Canonical page and section | Notes |
 |---|---|---|
-| SC1, SC2 and SC1 Offline (Schedule) | Schedule | Light and Dark. The Prototype pages hold clickable copies with prototype aids (screen counter, navigation triangles); do not build from them. |
-| S1 to S11 and their sheets, menus and alerts (S2b, S3b, S4a, S4c to S4g, S4i to S4k, S4o, S4p, S5b to S5d, S7b, S8b) | Assignment Details | Three sections: journey, other states and tab variants, sheets and menus. |
+| SC1, SC2 and SC1 Offline (Schedule) | Schedule | Light and Dark. |
+| S1 to S11 and their sheets, menus and alerts | Assignment Details: journey, other states, sheets and menus | |
+| Add note (Notes lead, empty, filled, saved) | Assignment Details: Add note (lead) | Copied December 17, 8 frames. |
+| Upload photos, four steps (Assignment ended, 1 to 4, Category menu, Uploading, Photos uploaded) | Assignment Details: Upload photos, four steps | Copied December 17, 16 frames. |
+| S2c, S3c, S4b, S4l, S4m, S4n, S6b to S6h, S7c to S7e, S8c to S8e | Assignment Details: travel and other sheets | Copied December 17, 38 frames. S4h stays in Reference (same sheet as S2b). |
 | TS1 to TS8 (Timesheets) | Timesheets | Includes the Period and Date range sheets and the payment statement. |
 | TO1 to TO5 (Time Off) | Time Off | Includes TO1b Request sheet (native date picker) and the action sheets. |
+| A1, A1 scrolled | Account | |
+| A1b to A10, A1d | Account: subpages and settings | Copied December 17, 30 frames. |
+| N1 to N5 (Notifications) | Account: Notifications | Copied December 17, 10 frames. |
+| SI1 to SI11 (Sign in and Register) | Sign in (new page) | Copied December 17, 24 frames. |
 | App icon and launch screen | App icon and launch screen | Placeholder logo until the real artwork arrives. |
-| Account A1, A1 scrolled | Account | Only two frames live here. |
-| A1b to A10, A1d, N1 to N5 (Account subpages and Notifications) | **Prototype – Light and Dark only** | No feature-page copy. |
-| SI1 to SI11 (Sign in and Register) | **Prototype – Light and Dark only** | No feature-page copy. |
-| Add note sheets, Upload photos steps 1 to 4, S2c, S3c, S6b to S6e (travel sheets) | **Prototype – Light and Dark only** | No feature-page copy. |
 | S4, S1, N4, N5, Account in High Contrast | High Contrast (subset) | Evidence for Increase Contrast, not a second design. Use for colour and border values only. |
 | Proposal – Assignment header; Moved from Ready for dev | Not for build | History and evidence. |
 
-**Open decision for Alan:** the screens marked "Prototype only" have no clean copy. Either (a) copy them onto feature pages (suggested: a new Sign in page, Account and Notifications on the Account page, Add note and Upload photos on Assignment Details), then mark those copies Ready for dev; or (b) mark them Ready for dev in place on the Prototype pages and accept that a few frames carry the screen counter and triangles. Option (a) is cleaner for developers. Do not move frames until the choice is made; node IDs do not change when a frame moves, so sitemap and spec links keep working either way. This table was built from frame names on December 17 and has not been checked frame by frame.
+The copies are clones, so the Prototype originals are unchanged. A later change to a screen must be made on both, or the Prototype copy deleted once nobody clicks through it. The old note that "Account (A1 only) and the Prototype-only screens have no clean copy" no longer applies. Checked December 17: no overlaps, no leftover counters, triangles, hotspots or links on the new sections; screens viewed: SI1 Light, SI sheet of 24 at small size, Add note and Upload photos section at small size, A7 Dark, S6e Light. The other copied frames were not viewed one by one. The Dev Mode status is not set (Alan does that).
