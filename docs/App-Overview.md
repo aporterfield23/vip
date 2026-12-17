@@ -1,6 +1,6 @@
 # VIP Photographer App: overview for developers
 
-One page to see how big the app is and where everything lives. Counts were taken from the Figma pages on December 17, 2026. If the Figma file has changed since, the counts may be off; the Sitemap and Screen Codes Reference are the detailed sources.
+One page to see how big the app is and where everything lives. Counts were taken from the Figma pages on December 17, 2026 (updated after A1e Maps was added). If the Figma file has changed since, the counts may be off; the Sitemap and Screen Codes Reference are the detailed sources.
 
 ## Contents
 
@@ -45,10 +45,10 @@ A "design" is one screen state. Each is drawn twice (Light and Dark), so the fra
 | Assignment Details (includes Add note and Upload photos) | 59 | 118 | 22 |
 | Timesheets | 13 | 26 | 4 |
 | Time Off | 8 | 16 | 3 |
-| Account (includes Notifications) | 21 | 42 | 2 |
+| Account (includes Notifications and Maps) | 22 | 44 | 2 |
 | Sign in | 12 | 24 | 0 |
 | App icon and launch screen | 1 | 2 | 0 |
-| **Total to build from** | **120** | **240** | **31** |
+| **Total to build from** | **121** | **242** | **31** |
 
 The sheets, menus and alerts column counts frames named as a sheet, menu or alert, plus the Account sign-out alert. Banners and reminders (S4b, S4l) are counted as screens.
 

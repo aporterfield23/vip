@@ -306,6 +306,7 @@ Generated from the Figma panels (Light). Lines in brackets are shared components
 - Password, •••••••••• — Static text (one element)
 - Alerts and reminders, Notifications — Static text (one element)
 - System default, Appearance — Static text (one element)
+- Apple Maps, Maps — Static text (one element)
 - Sign out — Button
 - [Tab bar follows]
 
@@ -763,6 +764,7 @@ Action sheet. Only the sheet is exposed; the screen behind it is hidden from Voi
 - Timesheets — Tab · Button — Position: tab 3 of 4
 - Alerts and reminders, Notifications — Static text · one element — Reads label first, then value
 - System default, Appearance — Static text · one element — Reads label first, then value
+- Apple Maps, Maps — Static text · one element — Reads label first, then value
 - Show assignment icons — Toggle (switch) — Value: On; Hint: Double-tap to turn off
 - Sign out — Button
 
@@ -776,6 +778,7 @@ Action sheet. Only the sheet is exposed; the screen behind it is hidden from Voi
 - Password, •••••••••• — Static text · one element — Reads label first, then value
 - Alerts and reminders, Notifications — Static text · one element — Reads label first, then value
 - System default, Appearance — Static text · one element — Reads label first, then value
+- Apple Maps, Maps — Static text · one element — Reads label first, then value
 - Show assignment icons — Toggle (switch) — Value: On; Hint: Double-tap to turn off
 - Sign out — Button
 
@@ -1537,6 +1540,7 @@ Action sheet. Only the sheet is exposed; the screen behind it is hidden from Voi
 - App settings — Heading
 - Notifications, Alerts and reminders — Static text · one element — Reads label first, then value
 - Appearance, System default — Static text · one element — Reads label first, then value
+- Maps, Apple Maps — Static text · one element — Reads label first, then value
 - Show assignment icons, School and sports icons — Toggle (switch) — Value: On; Hint: Double-tap to turn off
 - Sign out — Button
 - Schedule — Tab · Button — Position: tab 1 of 4
@@ -1550,6 +1554,13 @@ Action sheet. Only the sheet is exposed; the screen behind it is hidden from Voi
 - System default, Match your iPhone setting — Static text · one element — Reads label first, then value
 - Light, Always use light — Static text · one element — Reads label first, then value
 - Dark, Always use dark — Static text · one element — Reads label first, then value
+- The choice applies to the whole app right away. — Static text
+
+#### A1e Maps – Light
+- Maps — Heading (navigation title)
+- [Back button]
+- Apple Maps, Open addresses in Apple Maps — Button · Selected (checkmark) · one element — Reads label first, then value
+- Google Maps, Open addresses in Google Maps — Button · one element — Reads label first, then value
 - The choice applies to the whole app right away. — Static text
 
 #### A2 Edit name – Light
@@ -1699,6 +1710,7 @@ Riverside Elementary · Joliet — Static text · one element — Reads label fi
 - App settings — Heading
 - Notifications, Alerts and reminders — Button
 - Appearance, System default — Static text · one element — Reads label first, then value
+- Maps, Apple Maps — Static text · one element — Reads label first, then value
 - Show assignment icons, School and sports icons — Toggle (switch) — Value: On; Hint: Double-tap to turn off
 - Sign out — Button
 - Schedule — Tab · Button — Position: tab 1 of 4

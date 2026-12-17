@@ -22,7 +22,7 @@ Status: Draft v3, updated October 31, 2026; December 15 additions: the Navigatio
 | Schedule (default) | Segmented control: Upcoming (week list grouped by date, including approved Time Off entries) and Past 5 days (for uploading or re-uploading photos); the control pins under the collapsed inline title when the list scrolls (decision 44) | 1 (Past 5 days: 2) |
 | Time Off | My requests with Pending / Approved / Denied / Cancelled status; New request sheet (next 14 days only); withdraw a pending request or cancel an approved one | 2 |
 | Timesheets | Entries from the last two years (Open / Approved / Paid), status chips, hours and miles; tap a row for the entry (Open entries have an Edit button that pushes the Edit timesheet form until the entry is paid, decision 114); Paid shows period choices, year to date and last year totals and the payment statement PDF; Current pay rates; the segmented control pins under the collapsed inline title when the list scrolls (decision 45) | 1 |
-| Account | Profile photo (Update photo), Profile rows (name, job title, phone number, email, address; each opens its own edit screen), password (Change password), App settings (Notifications, Appearance, Show assignment icons switch), sign out | 1 |
+| Account | Profile photo (Update photo), Profile rows (name, job title, phone number, email, address; each opens its own edit screen), password (Change password), App settings (Notifications, Appearance, Maps, Show assignment icons switch), sign out | 1 |
 
 Onboarding (invite code, create account, MFA) and the sign-in screens sit outside the tab bar; see the first block of the Navigation section.
 
@@ -71,6 +71,7 @@ Account tab: Account screen
 ├─ Password row → Change password (push): current, new and confirm fields with live requirement checks → Update password (disabled until valid) → Password updated (signs out other devices; Done returns to Account)
 ├─ Notifications → Notification settings (push): Allow notifications and five type toggles (new or changed assignments, assignment starting soon, photo upload reminders, timesheet approved, time-off decisions); when iOS permission is denied the toggles are dimmed and an Open Settings button shows (decision 81)
 ├─ Appearance → Appearance (push): System default · Light · Dark as a checked list, applied at once
+├─ Maps → Maps (push): Apple Maps · Google Maps as a checked list; the remembered app for address taps (decision 126)
 ├─ Show assignment icons: a switch on the Account screen (no sub-screen)
 └─ Sign out → Alert: "Sign out of VIP?" (Cancel · Sign out, destructive) → Sign in
 Sign in and Register (outside the tab bar; decision 80): Welcome → Enter invite code (empty · invalid-code error · valid code) → Create your account (name, email and mobile pre-filled from the invitation) → Create password (live requirement checks) → Verify it's you (text message) → Enter verification code → Stay up to date (notifications priming) → iOS notification permission alert → You're all set → Schedule. Anyone who signs out sees the sign-out alert ("To sign back in you'll need your email, password and a text-message code") and returns through Welcome → I already have an account → Sign in (email and password; Figma S11) → Verify it's you → Enter the code → Schedule. The code is asked for at every sign-in (decision 118).

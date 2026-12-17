@@ -59,7 +59,7 @@ Status as of December 16, 2026. Renamed from "Developer handoff checklist" on De
 - ~~Phase 1 tab count~~ Resolved (decision 122): Time Off and Notifications are Phase 1, four tabs.
 - Time zone rule for "midnight on the assignment day" and the early-start rule.
 - Offline: the notice and "Last synced on …" are decided (decision 122, PRD 8.16). Still open: whether time events, notes, timesheet edits and time-off requests queue and send later.
-- Map chooser: decided (decisions 124 and 125): action sheet on first use, the app remembers the choice, App Store opens if the chosen app is not installed. Open: where the photographer changes the remembered app (not designed).
+- Map chooser: decided (decisions 124 and 125): action sheet on first use, the app remembers the choice, App Store opens if the chosen app is not installed. Changed in Settings: Account → App settings → Maps (decision 126, A1e).
 - ~~Distribution~~ Resolved (decision 123): MDM. Still open: which MDM product and how apps and accounts are provisioned and revoked.
 
 ## Decided December 16 (decision 122)

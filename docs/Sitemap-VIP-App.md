@@ -11,7 +11,7 @@ The sitemap is a FigJam board laid out as a left-to-right tree: the app root, th
 - **Schedule (SC):** SC1 Upcoming and SC2 Past 5 days, then Assignment Details S1 to S11 as a vertical column (S8 Uploading before S7 Submit timesheet). Sheets, menus and alerts sit to the right of the state that opens them.
 - **Time Off:** TO1 to TO5 with TO1b, TO2b, TO3b.
 - **Timesheets:** TS1 to TS8 with TS3b and TS3c.
-- **Account:** A1 to A10, including A1d Notifications and its "off in iPhone Settings" variant.
+- **Account:** A1 to A10, including A1d Notifications and its "off in iPhone Settings" variant, and A1e Maps (decision 126).
 
 ## Rules for developers
 - One code is one screen. A letter after the number is a sheet, menu or alert opened from that state.
