@@ -81,6 +81,8 @@ The same tokens style a website. Everything is in `web/`:
 ## Screens and behaviour
 Screen list and codes: `docs/Screen-Codes-Reference.md`. SwiftUI notes for the Assignment Details header decisions and their open checks: `ios/IMPLEMENTATION-NOTES.md`. Behaviour and acceptance criteria: the PRD.
 
+When using the Figma MCP, link to one screen frame, not a section or page (a section can exceed 150k tokens). The sitemap links each screen code to a single frame.
+
 ## Accessibility
 - Full VoiceOver, Dynamic Type and High Contrast spec: `docs/accessibility-spec.md` (Part 3 is generated and unreviewed except Notifications; VoiceOver and large Dynamic Type are untested).
 - WCAG AA contrast checked in the Brand Token Spec
