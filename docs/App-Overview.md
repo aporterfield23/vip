@@ -75,8 +75,9 @@ Pages that are **not** for build:
 | Figma screens file | [Open](https://www.figma.com/design/JwPYZIyCV0DVkTjrR6EuCs) |
 | Figma library file | [Open](https://www.figma.com/design/UKJs1nj5C7wh3un3tjd4wm) |
 | FigJam sitemap (every screen code, each box links to its frame) | [Open](https://www.figma.com/board/iXfLZYFm7MJKrpjausURbk) |
-| Prototype – Light (clickable flow in Figma) | [Open page](https://www.figma.com/design/JwPYZIyCV0DVkTjrR6EuCs/?node-id=97-13318) |
-| Prototype – Dark | [Open page](https://www.figma.com/design/JwPYZIyCV0DVkTjrR6EuCs/?node-id=607-36921) |
+| Clickable prototype in Figma, Light (opens in present mode at Start demo) | [Run prototype](https://www.figma.com/proto/JwPYZIyCV0DVkTjrR6EuCs/?page-id=97%3A13318&node-id=204-14417&starting-point-node-id=204%3A14417&scaling=scale-down) |
+| Clickable prototype in Figma, Dark | [Run prototype](https://www.figma.com/proto/JwPYZIyCV0DVkTjrR6EuCs/?page-id=607%3A36921&node-id=607-36922&starting-point-node-id=607%3A36922&scaling=scale-down) |
+| Prototype pages as a canvas (all screens, not clickable) | [Light](https://www.figma.com/design/JwPYZIyCV0DVkTjrR6EuCs/?node-id=97-13318), [Dark](https://www.figma.com/design/JwPYZIyCV0DVkTjrR6EuCs/?node-id=607-36921) |
 | Clickable demo in a browser (working behaviour, Light and Dark, Jump menu) | [Open](https://vip-eta-six.vercel.app/) |
 
 Build pages in the screens file: [Schedule](https://www.figma.com/design/JwPYZIyCV0DVkTjrR6EuCs/?node-id=0-1), [Assignment Details](https://www.figma.com/design/JwPYZIyCV0DVkTjrR6EuCs/?node-id=31-810), [Timesheets](https://www.figma.com/design/JwPYZIyCV0DVkTjrR6EuCs/?node-id=78-10587), [Time Off](https://www.figma.com/design/JwPYZIyCV0DVkTjrR6EuCs/?node-id=81-2495), [Account](https://www.figma.com/design/JwPYZIyCV0DVkTjrR6EuCs/?node-id=91-12519), [Sign in](https://www.figma.com/design/JwPYZIyCV0DVkTjrR6EuCs/?node-id=1121-52796), [App icon and launch screen](https://www.figma.com/design/JwPYZIyCV0DVkTjrR6EuCs/?node-id=1109-53581).
