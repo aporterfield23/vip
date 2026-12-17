@@ -2,6 +2,19 @@
 
 One page to see how big the app is and where everything lives. Counts were taken from the Figma pages on December 17, 2026. If the Figma file has changed since, the counts may be off; the Sitemap and Screen Codes Reference are the detailed sources.
 
+## Contents
+
+- [What the app is](#what-the-app-is)
+- [App structure](#app-structure)
+- [Screen counts (Figma, Ready for dev pages)](#screen-counts-figma-ready-for-dev-pages)
+- [Components and tokens](#components-and-tokens)
+- [Where to find things](#where-to-find-things)
+  - [Figma and prototype](#figma-and-prototype)
+  - [Documents (repo)](#documents-repo)
+  - [Design write-ups (web)](#design-write-ups-web)
+- [Accessibility](#accessibility)
+- [Still open](#still-open)
+
 ## What the app is
 
 An iPhone app for VIP's field and lead photographers. They see their schedule, run an assignment from travel to timesheet, upload photos from a memory card, request time off, view timesheets and manage their account. Sign in is invite-only with multi-factor authentication.

@@ -2,6 +2,19 @@
 
 Status: Draft v3, updated October 31, 2026; December 15 additions: the Navigation section now shows the Account sub-screens, the Timesheets entry and edit screens, the sign-in flow and notifications (core flows 13 to 17), and the green Arrived button is now Confirm Arrival (decision 115; the Arrived event and state names are unchanged). Decisions 39–86 added October 31; decision 81 revised. Source: PRD v1 (updated October 8, 2026) plus the design decisions below. Design tokens come from VIP-Design-System.md.
 
+## Contents
+
+- [Decisions log](#decisions-log)
+- [Tabs](#tabs)
+- [Navigation](#navigation)
+- [Assignment journey: what Details shows at each step](#assignment-journey-what-details-shows-at-each-step)
+- [Can't attend action sheet](#cant-attend-action-sheet)
+- [Report issue action sheet](#report-issue-action-sheet)
+- [Equipment issue form](#equipment-issue-form)
+- [Upload status bar](#upload-status-bar)
+- [Core flows](#core-flows)
+- [Open items](#open-items)
+
 ## Decisions log
 
 1. Assignment Details is a pushed screen in the Schedule tab's navigation stack (not a sheet). Smaller tasks launched from it are sheets.
