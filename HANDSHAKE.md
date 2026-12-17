@@ -79,6 +79,8 @@ The same tokens style a website. Everything is in `web/`:
 - Text sizes are fixed pixel values from the iOS default size; use them with responsive units if the site needs to scale.
 
 ## Screens and behaviour
+Overview with screen counts and links to everything: `docs/App-Overview.md`.
+
 Screen list and codes: `docs/Screen-Codes-Reference.md`. SwiftUI notes for the Assignment Details header decisions and their open checks: `ios/IMPLEMENTATION-NOTES.md`. Behaviour and acceptance criteria: the PRD.
 
 When using the Figma MCP, link to one screen frame, not a section or page (a section can exceed 150k tokens). The sitemap links each screen code to a single frame.

@@ -15,6 +15,7 @@ Last updated December 16, 2026. Start with `../HANDSHAKE.md`. All documents here
 | Document | What it is |
 |---|---|
 | `PRD-VIP-Photographer-App.md` | Product requirements: stories, requirements 8.1–8.15 with acceptance criteria, data, metrics, open questions, phases, and Section 14 (every resource, with links). |
+| `App-Overview.md` | One page: app structure, screen counts, and links to the Figma files, prototype, demo and every document. |
 | `PRD-Changelog.md` | What changed in the PRD, newest first, and which decisions are not yet merged. |
 | `decisions/Nav-Decisions-Addendum-Nov-2026.md` | Decisions 87–102 (Account, Time Off header, QR card, short-form and long-form button rules, Timesheet entry). |
 | `decisions/Nav-Decisions-Addendum-Nov-2026-Part-2.md` | Decisions 103–105 (Timesheet sheet edit, people rows, no Start now dialog). |
@@ -36,4 +37,4 @@ These live in the Claude Project and are not needed to build: the other PRD adde
 
 ## Keeping this folder current
 
-The project copies were exported on December 16, 2026. If a project doc changes, re-export it here; until then the project copy is newer. `../web/prd.html` is an older copy of the PRD and should not be used.
+The project copies were exported on December 16, 2026. If a project doc changes, re-export it here; until then the project copy is newer. `../web/prd.html` is regenerated from the PRD with `../scripts/gen-prd-html.py`; if the two disagree, the Markdown wins.
