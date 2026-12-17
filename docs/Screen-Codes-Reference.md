@@ -23,7 +23,7 @@ Before December 15 this flow reused S1 to S10 (the Assignment Details codes) and
 
 ## Time Off (prefix TO)
 - **Journey:** TO1 Time Off (list), TO2 Pending request, TO3 Approved multi-day, TO4 Request withdrawn, TO5 Time Off cancelled.
-- **Other states (single-day variants):** TO3 Approved single day (was S12), TO5 Time Off cancelled (single day) (was S12c).
+- **Single-day variants (moved to Reference December 17):** TO3 Approved single day (was S12), TO5 Time Off cancelled (single day) (was S12c).
 - **Supporting:** TO1b Request sheet, TO2b Withdraw request – action sheet, TO3b Cancel Time Off – action sheet, TO3c Cancel Time Off – action sheet (single day) (was S12b).
 
 ## Timesheets (prefix TS)
@@ -42,18 +42,18 @@ Page: "Moved from Ready for dev – redundant screens", under the Reference divi
 | TS6 Paid entry – Rich Township | TS6 Paid entry – Elk Grove | Same |
 | TS3 Paid – last year | TS3 Paid – year to date | Numbers differ (Jan 1 – Dec 31 of last year) |
 | S4h Can't attend – action sheet (Assignment Details copy) | S2b Can't attend – action sheet | Opens from the S4a More menu; the prototype wires it |
-Candidates not moved: S4 Arrived – Schedule tab, S5c Equipment issue form (empty and filled, keep both for the Send button states), Time Off single-day variants, Schedule – Uploading photos and Upload failed.
+Candidates not moved: S4 Arrived – Schedule tab, S5c Equipment issue form (empty and filled, keep both for the Send button states), Schedule – Uploading photos and Upload failed. (The Time Off single-day variants moved on December 17, see the end of this file.)
 
-## Figma page order (December 15, 2026)
-Covers; READY FOR DEV (Schedule, Assignment Details, Timesheets, Time Off, Account); PROTOTYPE (Prototype – Light, Prototype – Dark); ACCESSIBILITY (High Contrast (subset); the VoiceOver Specs page was removed December 16, 2026, see docs/accessibility-spec.md); REFERENCE (Proposal – Assignment header, Moved from Ready for dev – redundant screens). Alan moved VoiceOver Specs and High Contrast under a new Accessibility divider; VoiceOver Specs was later removed (decision 121).
+## Figma page order (December 17, 2026)
+Covers; READY FOR DEV (Schedule, Assignment Details, Timesheets, Time Off, Account, Sign in, App icon and launch screen); PROTOTYPE (Prototype – Light, Prototype – Dark); ACCESSIBILITY (High Contrast (subset); the VoiceOver Specs page was removed December 16, 2026, see docs/accessibility-spec.md); REFERENCE (Proposal – Assignment header, Assignment Journey – states, Moved from Ready for dev – redundant screens). Alan moved VoiceOver Specs and High Contrast under a new Accessibility divider; VoiceOver Specs was later removed (decision 121).
 
 ## Account (prefix A, December 16, 2026)
-A1 Account, A1b Account – Settings (scrolled), A1c Appearance, A1d Notifications (and A1d Notifications – off in iPhone Settings), A2 Edit name, A3 Edit job title, A4 Edit phone number, A5 Edit email, A5b Confirm number, A5c Confirm email, A6 Edit address, A7 Change password, A8 Password updated, A9 Update photo sheet, A10 Sign out confirmation (alert). A1 is on the Account page; the rest are on Prototype – Light and Dark. A1d was added December 16, 2026 to match the demo; the Account walk on Prototype is now 16 screens (counters updated). The "off in iPhone Settings" variant is Prototype-only and has no counter or triangles.
+A1 Account, A1b Account – Settings (scrolled), A1c Appearance, A1d Notifications (and A1d Notifications – off in iPhone Settings), A2 Edit name, A3 Edit job title, A4 Edit phone number, A5 Edit email, A5b Confirm number, A5c Confirm email, A6 Edit address, A7 Change password, A8 Password updated, A9 Update photo sheet, A10 Sign out confirmation (alert). A1 is on the Account page and the rest are in its sections "Account – subpages and settings" and "Notifications" (clean copies made December 17); Prototype – Light and Dark keep the clickable originals. A1d was added December 16, 2026 to match the demo; the Account walk on Prototype is now 16 screens (counters updated). The "off in iPhone Settings" variant is Prototype-only and has no counter or triangles.
 
 ## Not coded
 Entry frames of a prototype flow (Assignment Details Light, Time Off Light, Timesheets Light) keep their own names. 
 
-## Other Assignment Details codes on Prototype (December 16, 2026)
+## Other Assignment Details codes (December 16, 2026; clean copies on the Assignment Details page since December 17)
 S2c Start travel – confirm sheet, S3c Arrived – travel log sheet, S6b Upload skipped – start travel, S6c Start travel – confirm sheet, S6d Traveling after assignment, S6e Arrived – travel log sheet, S6f Edit travel log – current values, S6g Edit travel log – changes entered, S6h Arrived – travel log edited, S8c Start travel while uploading – confirm sheet, S8d Traveling while uploading, S8e Arrived – travel log sheet.
 
 ## Where each screen lives in Figma, and which frame is canonical (December 17, 2026)

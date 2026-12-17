@@ -636,7 +636,7 @@ Everything a developer needs, in one place. Start with `HANDSHAKE.md` in the rep
 ### 14.2 What a developer can rely on
 
 - **Behaviour:** Sections 6 and 8 of this PRD, with acceptance criteria. Decisions 87 to 121 are merged into the sections above; a later decision overrides the text if they disagree.
-- **Screens:** Figma pages Schedule, Assignment Details, Timesheets, Time Off and Account, Light and Dark. Prototype – Light and Dark hold the clickable flow and the sheets, menus and alerts; the Account, Sign in and Notification screens live there. The clickable demo shows the same flows with working behaviour.
+- **Screens:** the Figma pages under the READY FOR DEV divider (Schedule, Assignment Details, Timesheets, Time Off, Account, Sign in, App icon and launch screen), Light and Dark, each screen once. They include the sheets, menus, alerts, Account subpages and Notifications. Prototype – Light and Dark hold the clickable flow only (screen counters and navigation triangles); do not build from them. Pages under REFERENCE are history and overview. The clickable demo shows the same flows with working behaviour.
 - **Look:** variables and tokens, never hard-coded values. Use system components first (Component Specs, Tier 1) and the eight custom components second.
 - **Accessibility:** WCAG AA, Light and Dark, High Contrast, VoiceOver, Dynamic Type, all in the accessibility spec. Dynamic Type at the largest sizes and VoiceOver on a device are not yet tested.
 - **Data and services:** backend requirements and workbook; open engineering questions are in Section 11 (SDK chip adapter, distance API, offline behaviour, QR code data, MFA session length).
