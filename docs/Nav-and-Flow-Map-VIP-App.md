@@ -162,7 +162,7 @@ Logged timestamps appear as a list from Start Travel onward.
 
 ## Open items
 
-- Assignment Details: note image storage and limits; where a photographer changes the remembered map app (decision 125: the app remembers the choice).
+- Assignment Details: note image storage and limits.
 - Time Off: can a photographer hold more than one pending or approved request at a time; can a cancelled request be re-submitted for dates still in the 14-day window (assumed yes, as a new request).
 - Real scheduler phone number (placeholder in designs); one line per time zone or the assigned scheduler's number.
 - Leave-by note: v2 placeholder; needs a traffic API and trip start point when scoped.

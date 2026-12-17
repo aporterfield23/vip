@@ -4,7 +4,7 @@ Moved out of the PRD header on November 17, 2026 so the PRD opens with a clean s
 
 ## December 17
 - **Decision 126:** Maps row under Account, App settings, and a pushed Maps screen (A1e) to change the remembered map app. Figma: row on 22 Account frames, A1e added; demo and docs updated; screen counts now 121 designs (242 frames).
-- **Decision 125:** the app remembers the chosen map app; if it is not installed, the App Store opens. Open: where to change the remembered app (not designed). PRD 8.3 and Open Questions, Nav and Flow Map and the checklist updated.
+- **Decision 125:** the app remembers the chosen map app; if it is not installed, the App Store opens. Where to change it: Account, Maps row (decision 126). PRD 8.3 and Open Questions, Nav and Flow Map and the checklist updated.
 - **Decision 124:** the map app chooser (Location row, Start travel map icon) is an action sheet titled Open in Maps, not a centered dialog. S3b rebuilt in Figma; PRD 8.3, Nav and Flow Map and the accessibility spec updated.
 
 ## December 16

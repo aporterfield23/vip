@@ -113,4 +113,4 @@ WCAG AA, Light and Dark, VoiceOver, Dynamic Type. The spec lists build screens o
 
 ## Still open
 
-Android scope, offline queueing, where to change the remembered map app, time-zone rule, real VIP logo artwork, Code Connect mappings (11 components not connected), Dynamic Type at large sizes, and marking final screens Ready for dev. The Handshake Checklist is the full list.
+Android scope, offline queueing, time-zone rule, real VIP logo artwork, Code Connect mappings (11 components not connected), Dynamic Type at large sizes, and marking final screens Ready for dev. The Handshake Checklist is the full list.

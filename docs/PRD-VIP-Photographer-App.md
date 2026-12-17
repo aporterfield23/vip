@@ -556,7 +556,7 @@ Prioritized using MoSCoW:
 
 ## 11. Open Questions
 
-- **Assignment Details content:** where are note images stored and what size limits apply? How does a photographer change the remembered map app (decision 125 says the app remembers the choice but does not yet say where to change it)?
+- **Assignment Details content:** where are note images stored and what size limits apply?
 - ~~**Previous / next order:**~~ **Resolved:** the chevrons move through the Past 5 days list followed by the Upcoming list in Schedule order, include approved Time Off entries, and skip days with no assignments (see 8.3). The Time Off detail screen is designed (see 8.13).
 - ~~**Distance capture method (Engineering):**~~ **Resolved (updated):** v1 uses a distance-only API estimate between the two addresses, with a manual fallback when it fails, and travel time from the Start Travel and Confirm Arrival taps rounded up to 15 minutes; both are editable with a reason (see 8.4). GPS tracking or a mapping API for travel time is deferred to a future milestone (see Section 13). Still open: the distance API provider and cost.
 - ~~**Leave-by note:**~~ **Resolved for scope:** shown in designs as a v2 placeholder; not in v1. Engineering to decide the traffic API and the trip start point when it is scoped (see Section 13).
